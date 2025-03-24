@@ -3,17 +3,17 @@ import ReactDOM from 'react-dom/client';
 import './index.css';
 import './App.css';
 import reportWebVitals from './reportWebVitals';
-import Home from './pages/Home';
+import Home from './pages/home/Home';
 import ErrorPage from './pages/ErrorPage';
-
+import Contact from './pages/Contact';
 
 import {
   createBrowserRouter,
   RouterProvider,
 } from "react-router-dom";
-import About from './pages/About';
+import About from './pages/about/About';
 import Experience from './pages/Experience';
-import Papers from './pages/Papers';
+import Papers from './pages/papers/Papers';
 import Projects from './pages/Projects';
 
 
@@ -43,6 +43,12 @@ const router = createBrowserRouter([
   {
     path: "/papers",
     element: <Papers />,
+    errorElement: <ErrorPage />,
+  },
+
+  {
+    path: "/contact",
+    element: <Contact />,
     errorElement: <ErrorPage />,
   },
 ]);

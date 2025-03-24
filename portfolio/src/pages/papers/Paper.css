@@ -1,0 +1,83 @@
+#PapersPage {
+    padding-top: 40px;
+    padding-left: 10px;
+    padding-right: 10px;
+
+}
+
+.Paper {
+    /* min-width: 450px; */
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    /* width: 42vw;
+    margin: 2vw; */
+    margin: 10px;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.Paper:hover {
+    cursor: pointer;
+}
+
+.PaperInfo {
+    font-family: 'Work Sans', sans-serif;
+    padding: 10px;
+    min-width: 200px;
+    max-width: 350px;
+    width: 350px;
+    height: 170px;
+    background-color: var(--page-secondary-background);
+    position: relative;
+    text-align: left;
+}
+
+.PaperInfo h1 {
+    /* font-weight: 400; */
+    font-size: 18px;
+    margin: 5px;
+}
+
+.PaperInfo h4 {
+    /* font-weight: 350; */
+    font-size: 16px;
+    margin: 10px;
+    color: var(--secondary-text-color);
+
+}
+
+.PaperInfo p {
+    position: absolute;
+    bottom: 0px;
+}
+
+
+.PaperInfo a {
+    color: var(--pink-accent);
+}
+
+
+.PaperInfo button:hover {
+    background-color: #3b3b3b;
+
+}
+
+.PaperImg {
+    /* border-radius: 10px; */
+    /* border: 1px solid var(--page-secondary-background);
+    box-shadow: -10px 10px var(--page-secondary-background); */
+
+    height: 190px;
+}
+
+
+.paperGrid {
+    width:90vw;
+    display:flex;
+    flex-direction:row;
+    flex-wrap:wrap;
+    margin:  0vw 5vw 0vw 5vw;
+    justify-content:flex-start
+}

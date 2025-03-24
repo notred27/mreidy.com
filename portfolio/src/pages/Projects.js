@@ -2,11 +2,11 @@ import Router from "../Router";
 
 import twoTris from '../assets/2tris.png';
 import aigc from '../assets/AIGC.png';
-import catan from '../assets/catan2.png';
-import urready from '../assets/urready2.png';
+import catan from '../assets/catan.png';
+import urready from '../assets/urready.png';
 import fone from '../assets/fone.png';
 import tt from '../assets/tt.png';
-import link from '../assets/projectLink.PNG'
+import link from '../assets/me.png'
 
 
 
@@ -57,6 +57,11 @@ function Projects() {
 
                 </div>
             </div>
+
+
+
+
+            have a section with all categories, and can click to highlight projects using that tech (e.g., java, python,...)
         </div>
         
     )
