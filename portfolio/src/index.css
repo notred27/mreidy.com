@@ -11,3 +11,24 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+
+:root {
+  --page-background-color: #090C08;;
+  --page-secondary-background: #202328 ;
+  --primary-text-color: #F2F5EA;
+  --secondary-text-color: #ccc8c8;
+  --purple-accent: #a134d4;
+  --pink-accent: #ee4266;
+  overscroll-behavior: none;
+}
+
+body {
+  background-color: var(--page-background-color);
+  color: var(--primary-text-color);
+
+}
+
+p {
+  font-family: 'Work Sans', sans-serif;
+}

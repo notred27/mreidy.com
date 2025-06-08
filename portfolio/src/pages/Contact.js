@@ -1,13 +1,13 @@
-import Router from "../Router";
+import Layout from '../components/Layout.js'; 
+
 
 export default function Contact() {
 
     return (
-        <div>
-            <Router pageIndex={5}/>
+         <Layout pageIndex={5}>
 
-            <div>error</div>
-        </div>
+            <div>contact</div>
+        </Layout>
         
     )
 }

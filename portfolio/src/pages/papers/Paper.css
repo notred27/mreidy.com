@@ -1,21 +1,18 @@
 #PapersPage {
-    padding-top: 40px;
-    padding-left: 10px;
-    padding-right: 10px;
-
+    min-height: 100vh;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .Paper {
-    /* min-width: 450px; */
     display: flex;
     flex-direction: row;
     justify-content: center;
-    /* width: 42vw;
-    margin: 2vw; */
     margin: 10px;
     justify-content: center;
     align-items: center;
-
 }
 
 .Paper:hover {
@@ -32,7 +29,10 @@
     background-color: var(--page-secondary-background);
     position: relative;
     text-align: left;
+    border-radius: 5px;
+    margin-left: 10px;
 }
+
 
 .PaperInfo h1 {
     /* font-weight: 400; */
@@ -44,7 +44,7 @@
     /* font-weight: 350; */
     font-size: 16px;
     margin: 10px;
-    color: var(--secondary-text-color);
+    /* color: #373532; */
 
 }
 
@@ -65,19 +65,57 @@
 }
 
 .PaperImg {
-    /* border-radius: 10px; */
-    /* border: 1px solid var(--page-secondary-background);
-    box-shadow: -10px 10px var(--page-secondary-background); */
+    border-radius: 5px;
+    border: 1px solid var(--pink-accent);
+    box-shadow: -10px 10px var(--pink-accent);
 
     height: 190px;
 }
 
 
 .paperGrid {
-    width:90vw;
-    display:flex;
-    flex-direction:row;
-    flex-wrap:wrap;
-    margin:  0vw 5vw 0vw 5vw;
-    justify-content:flex-start
+    width: 90vw;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin: 0vw 5vw 0vw 5vw;
+    justify-content: flex-start
 }
+
+
+.author {
+    font-family: 'Work Sans', sans-serif;
+    font-size: 14px;
+    color: var(--secondary-text-color);
+    margin-top: 5px;
+    color: var(--pink-accent);
+    background-color: #ffbecb;
+    border-radius: 3px;
+
+}
+
+
+.paperSubsection {
+    max-width: 800px;
+    padding: 20px;
+}
+
+.paperSubsection h1 {
+    text-decoration: underline;
+    text-decoration-color: var(--pink-accent);
+}
+
+.paperSectionContainer {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* @media (max-width: 1440px) {
+    .paperSubsection {
+    order: -1;
+    }
+} */

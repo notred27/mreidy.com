@@ -1,0 +1,34 @@
+.gradient-green {
+  background: #80c5b3;
+  background: -webkit-linear-gradient(40deg, #80c5b3 19%, #9bd24c 96%);
+  background: linear-gradient(40deg, #80c5b3 19%, #9bd24c 96%);
+
+  --shadow-color: #80c5b3b3;
+}
+
+.gradient-purple {
+  background: #f772a6;
+  background: -webkit-linear-gradient(40deg, #f772a6 20%, #9571f1 93%);
+  background: linear-gradient(40deg, #f772a6 20%, #9571f1 93%);
+
+  --shadow-color: #f772a6b3;
+}
+
+
+.gradient-lime {
+  background: #f967c2;
+  background: -webkit-linear-gradient(40deg, #f967c2 29%, #a9cf19 81%);
+  background: linear-gradient(40deg, #f967c2 29%, #a9cf19 81%);
+
+  --shadow-color: #f967c2b3;
+
+}
+
+.gradient-blue {
+  background: #7f3c9f;
+  background: -webkit-linear-gradient(40deg, #7f3c9f 20%, #1a22d1 90%);
+  background: linear-gradient(40deg, #7f3c9f 20%, #1a22d1 90%);
+
+  --shadow-color: #7f3c9fb3;
+
+}

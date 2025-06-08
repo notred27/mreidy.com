@@ -1,8 +1,6 @@
 
 
 
-import tmp from '../../assets/2tris.png'
-
 
 function HorizontalInfo() {
 
@@ -28,7 +26,7 @@ function HorizontalInfo() {
                 </div>
 
                 <div className = "aboutItem">
-                    <img src = {tmp} style={{width:"25vw", minWidth:"200px"}}></img>
+                    {/* <img src = {tmp} style={{width:"25vw", minWidth:"200px"}}></img> */}
                 </div>
 
 
@@ -67,7 +65,7 @@ function HorizontalInfo() {
 
             <div>
                 <div className = "aboutItem">
-                    <img src = {tmp} style={{width:"25vw", minWidth:"200px"}}></img>
+                    {/* <img src = {tmp} style={{width:"25vw", minWidth:"200px"}}></img> */}
 
                 </div>
 

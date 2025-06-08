@@ -1,14 +1,12 @@
-import Router from "../Router";
+import Layout from '../components/Layout.js'; 
 
 function Experience() {
 
     return (
-        <div>
-            <Router pageIndex={2}/>
+         <Layout pageIndex={2}>
 
             <div>experience</div>
-        </div>
-        
+        </Layout>
     )
 }
 

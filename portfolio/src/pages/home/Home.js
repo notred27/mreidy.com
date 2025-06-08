@@ -1,107 +1,107 @@
-import Router from "../../Router";
-import profilePic from "../../assets/me.png"
-// import name from "../assets/name.png"
-import { Link } from "react-router-dom";
-import linkedin from "../../assets/logos/linkedin.png"
-import github from "../../assets/logos/github.png"
-import email from "../../assets/logos/email.png"
+import { Link } from 'react-router-dom';
+
+import Layout from '../../components/Layout.js'; 
+import InfoCard from './InfoCard.js';
+
+import profilePic from '../../assets/me.png'
+import linkedin from '../../assets/logos/linkedin.webp'
+import github from '../../assets/logos/github.webp'
+import orcid from '../../assets/logos/ORCID.png'
+
+import resumeFile from '../../assets/files/resume.pdf'
+
+import './home.css';
+import './gradient.css';
 
 
-
-import InfoCard from "./InfoCard.js";
 
 function Home() {
 
     return (
-        <div style={{ height: "100vh", alignItems: "center" }}>
-            <Router pageIndex={0} />
+        <Layout pageIndex={0}>
 
-
-            <div class="landing-container noise" >
-                <img src={profilePic} alt="Profile" class="landing-image" />
-                <div class="landing-text">
-
+            <div class='landing-container noise' >
+                <img src={profilePic} alt='landing portrait' class='landing-image' />
+                
+                <div class='landing-text'>
 
                     <h3>Hi, I'm</h3>
-
                     <h1>Michael Reidy</h1>
                     <p>I'm a software engineer creating everything from full-stack web applications to end-to-end AI systems. I specialize in Python, React, and Java, and I’m always open to exploring new technologies to solve problems.</p>
 
-                    <div style={{ maxWidth: "480px" }}>
+                    <div id='heroLinks'>
+                        <a href='https://github.com/notred27' >
+                            <img src={github} alt='github' className='heroLinkIcon' />
+                        </a>
 
-                        <img src={github} alt="linkedin" style={{ height: "40px" }}></img>
-                        <img src={linkedin} alt="linkedin" style={{ height: "40px" }}></img>
-                        <img src={email} alt="linkedin" style={{ height: "40px" }}></img>
+                        <a href='https://www.linkedin.com/in/michael-reidy-122024254/'>
+                            <img src={linkedin} alt='linkedin' className='heroLinkIcon' />
+                        </a>
 
+                        <a href='https://orcid.org/0009-0002-6850-032X'>
+                            <img src={orcid} alt='orcid' className='heroLinkIcon' />
+                        </a>
 
-                        <Link className="routerLink" to={'/about'}>
+                        <a href={resumeFile}>
+                            <ion-icon name='document-text-outline' style={{ fontSize: '40px', color:'white' }} />
+                        </a>
 
+                        <Link className='routerLink learnMoreBtn' to="/about">
                             <button>Learn More</button>
                         </Link>
-
-
-                        {/* <Link className="routerLink" to={'/contact'}>
-                            <button>Contact Me</button>
-
-                        </Link> */}
-
-
                     </div>
-
                 </div>
             </div>
 
-
             <section>
+                <h1 className='homeHeader' >Some areas I'm passionate about are:</h1>
 
-
-
-                <h1>Some things I'm passionate about are</h1>
-
-
-
-                <div className="homeCardContainer">
-                    <div className="sectionCard gradient-purple">
-                        <h2>Deep-Learning</h2>
-                    </div>
-
+                <div className='homeCardContainer'>
                     <InfoCard
-                        title={"Game Design"}
-                        desc={"Author of papers on electoral control!"}
-                        linkText={"Explore My Papers"}
-                        linkDir={"/papers"}
-                        bg={"gradient-blue"}
+                        title="Deep Learning"
+                        desc="Creator of AI systems and author of papers on AIGC detection!"
+                        linkText="Explore My Projects"
+                        linkDir="/projects"
+                        bg="gradient-purple"
                     />
 
                     <InfoCard
-                        title={"Game Design"}
-                        desc={"Creator of multiple first-place game jam projects, and more!"}
-                        linkText={"Explore My Games"}
-                        linkDir={"/projects"}
-                        bg={"gradient-green"}
+                        title="Game Design"
+                        desc="Creator of multiple first-place game jam projects, and more!"
+                        linkText="Explore My Games"
+                        linkDir="/projects"
+                        bg="gradient-green"
                     />
-
 
                     <InfoCard
-                        title={"Web Dev"}
-                        desc={""}
-                        linkText={"Explore My Websites"}
-                        linkDir={"/projects"}
-                        bg={"gradient-lime"}
+                        title="Computational Complexity"
+                        desc="Author of papers on electoral control and critiques of P versus NP"
+                        linkText="Explore My Papers"
+                        linkDir="/papers"
+                        bg="gradient-blue"
                     />
 
+                    <InfoCard
+                        title="Web Dev"
+                        desc="Designer of multiple websites and applications!"
+                        linkText="Explore My Websites"
+                        linkDir="/projects"
+                        bg="gradient-lime"
+                    />
                 </div>
-
             </section>
 
+            <section >
+                <h1 className='homeHeader' >My Latest Projects</h1>
 
-            <footer>
+             
+            </section>
 
-                Created by Michael Reidy, 2025
-            </footer>
+            <section >
+                <h1 className='homeHeader'>Contact Me</h1>
+            </section>
 
-
-        </div>
+        </Layout>
 
     )
 }

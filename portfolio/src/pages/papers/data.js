@@ -16,7 +16,7 @@ export const PaperData = [
         image:"paper_placeholder.png",
         authors:["Michael\xA0Reidy", "Daniel\xA0Reilly"],
         link:"",
-        description:[],
+        description:["Created a real-time bot detector for social media using machine learning and html injection.",],
         appearsIn:"Currently in progress",
         location:""
     },
@@ -44,7 +44,7 @@ export const PaperData = [
         image:"paper_placeholder.png",
         authors:["M.\xA0Chavrimootoo", "G.\xA0Erdélyi", "E.\xA0Hemaspaandra", "L.\xA0Hemaspaandra", "M.\xA0Kotler-Berkowitz", "Z.\xA0Nie", "M.\xA0Reidy", "E.\xA0Smith"],
         link:"",
-        description:[],
+        description:["Explores teh computational complexity of partitioning candidates and voters to address current gaps in the literature.",],
         appearsIn:"Currently in progress",
         location:""
     },
@@ -73,12 +73,12 @@ export const PaperData = [
     },
     {
         title:"A Critique of Lin's \"On NP versus coNP and Frege Systems\"",
-        image:"paper_placeholder.png",
+        image:"lin_critique.png",
         authors:["Nicholas\xA0DeJesse", "Spencer\xA0Lyudovyk", "Dhruv\xA0Pai", "Michael\xA0Reidy"],
-        link:"",
-        description:[],
-        appearsIn:"Currently in progress",
-        location:""
+        link:"https://arxiv.org/abs/2505.05658",
+        description:["A critique of a paper by Yanjun Lin that inaccurately claims that NP is closed under infinite union.",],
+        appearsIn:"Located in",
+        location:"arxiv's cs.CC"
     },
 
     
