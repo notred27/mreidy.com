@@ -8,7 +8,8 @@ export const PaperData = [
                      "Tested our models on a sparse dataset of human faces and a diverse dataset of faces, cats, and dogs to test model generalizability.",
                      "When tested on our diverse dataset, our CNN's achieved an accuracy of 83.15%, and our shallow CFA thresholding models achieved an accuracy of 73.55%."],
         appearsIn:"Published in",
-        location:"IEEE 2023 International Conference on Big Data"
+        location:"ieee",
+        slug:"identifying-aigc-with-cfa"
     },
 
     {
@@ -18,7 +19,9 @@ export const PaperData = [
         link:"",
         description:["Created a real-time bot detector for social media using machine learning and html injection.",],
         appearsIn:"Currently in progress",
-        location:""
+        location:"",
+        slug:"urabot"
+
     },
     {
         title:"The Mind in the Machine: Imitating the Brain's Functions to Approach AGI",
@@ -27,7 +30,9 @@ export const PaperData = [
         link:"",
         description:[],
         appearsIn:"Currently in progress",
-        location:""
+        location:"",
+        slug:"mind-in-the-machine"
+
     },
     {
         title:"Expansions on AIGC Detection",
@@ -36,7 +41,9 @@ export const PaperData = [
         link:"",
         description:[],
         appearsIn:"Currently in progress",
-        location:""
+        location:"",
+        slug:"zero-shot-aigc"
+
     },
 
     {
@@ -46,7 +53,9 @@ export const PaperData = [
         link:"",
         description:["Explores teh computational complexity of partitioning candidates and voters to address current gaps in the literature.",],
         appearsIn:"Currently in progress",
-        location:""
+        location:"",
+        slug:"natural-partition-models"
+
     },
 
     {
@@ -58,7 +67,9 @@ export const PaperData = [
                     "We argue that Czerwinski's Corollary 1 is false through Turing reductions, and thus disprove the author's separation argument.",
                     "We rework some of Czerwinski's original proofs to show that despite their technical flaws, the author's underlying idea cannot prove the separation."],
         appearsIn:"Located in",
-        location:"arxiv's cs.CC"
+        location:"arxiv",
+        slug:"czerwinski-critique"
+
     },
     {
         title:"A Critique of Chen's \"The 2‑MAXSAT Problem Can Be Solved in Polynomial Time\"",
@@ -69,7 +80,9 @@ export const PaperData = [
                     "Provide 4 counterexamples where the author's algorithm fails to give proper solutions, thus proving that their algorithm is invalid.",
                     "Point out concerns that the author's definitions are ambiguous and inconsistent."],
         appearsIn:"Located in",
-        location:"arxiv's cs.CC"
+        location:"arxiv",
+        slug:"chen-critique"
+
     },
     {
         title:"A Critique of Lin's \"On NP versus coNP and Frege Systems\"",
@@ -78,7 +91,9 @@ export const PaperData = [
         link:"https://arxiv.org/abs/2505.05658",
         description:["A critique of a paper by Yanjun Lin that inaccurately claims that NP is closed under infinite union.",],
         appearsIn:"Located in",
-        location:"arxiv's cs.CC"
+        location:"arxiv",
+        slug:"lin-critique"
+
     },
 
     

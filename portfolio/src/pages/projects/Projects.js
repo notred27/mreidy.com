@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { applications, websites, games } from './ProjectData.js';
 import TagFilter from "./TagFilter";
-import Project from "./Project";
+import ProjectBanner from "./ProjectBanner.js";
 import Layout from '../../components/Layout.js'; 
 
 import "./Projects.css";
@@ -59,24 +59,24 @@ function Projects() {
                 <>
                     <h1 className="projectTitle">Matches ({filteredAllProjects.length})</h1>
                     <div className="projectSectionContainer">
-                        {filteredAllProjects.map(project => <Project {...project} />)}
+                        {filteredAllProjects.map(project => <ProjectBanner {...project} />)}
                     </div>
                 </>
             ) : (
                 <>
                     <h1 className="projectTitle">My Applications</h1>
                     <div className="projectSectionContainer">
-                        {applications.map(project => <Project {...project} />)}
+                        {applications.map(project => <ProjectBanner {...project} />)}
                     </div>
 
                     <h1 className="projectTitle">My Websites</h1>
                     <div className="projectSectionContainer">
-                        {websites.map(project => <Project {...project} />)}
+                        {websites.map(project => <ProjectBanner {...project} />)}
                     </div>
 
                     <h1 className="projectTitle">My Games</h1>
                     <div className="projectSectionContainer">
-                        {games.map(project => <Project {...project} />)}
+                        {games.map(project => <ProjectBanner {...project} />)}
                     </div>
                 </>
             )}

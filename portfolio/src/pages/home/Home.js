@@ -1,9 +1,8 @@
 import { Link } from 'react-router-dom';
 
-import Layout from '../../components/Layout.js'; 
+import Layout from '../../components/Layout.js';
 import InfoCard from './InfoCard.js';
 
-import profilePic from '../../assets/me.png'
 import linkedin from '../../assets/logos/linkedin.webp'
 import github from '../../assets/logos/github.webp'
 import orcid from '../../assets/logos/ORCID.png'
@@ -21,20 +20,33 @@ function Home() {
         <Layout pageIndex={0}>
 
             <div class='landing-container noise' >
-                <img src={profilePic} alt='landing portrait' class='landing-image' />
-                
+
+                <img
+                    src="/images/me.webp"
+                    alt="Hero"
+                    class='landing-image'
+                />
+
+
                 <div class='landing-text'>
 
-                    <h3>Hi, I'm</h3>
+                    <h3 className='hero-float-text'>Hi, I'm</h3>
                     <h1>Michael Reidy</h1>
+
+                    <h3 className='jobText'>
+                        <ion-icon name='briefcase-outline' /> Agency Lending Team SWE, Goldman Sachs
+                        {/* | <ion-icon name='location-sharp'  /> Boston, MA */}
+                    </h3>
+
                     <p>I'm a software engineer creating everything from full-stack web applications to end-to-end AI systems. I specialize in Python, React, and Java, and I’m always open to exploring new technologies to solve problems.</p>
+
 
                     <div id='heroLinks'>
                         <a href='https://github.com/notred27' >
                             <img src={github} alt='github' className='heroLinkIcon' />
                         </a>
 
-                        <a href='https://www.linkedin.com/in/michael-reidy-122024254/'>
+                        <a href='https://www.linkedin.com/in/michael-p-reidy/'>
                             <img src={linkedin} alt='linkedin' className='heroLinkIcon' />
                         </a>
 
@@ -43,7 +55,7 @@ function Home() {
                         </a>
 
                         <a href={resumeFile}>
-                            <ion-icon name='document-text-outline' style={{ fontSize: '40px', color:'white' }} />
+                            <ion-icon name='document-text-outline' style={{ fontSize: '40px', color: 'white' }} />
                         </a>
 
                         <Link className='routerLink learnMoreBtn' to="/about">
@@ -94,7 +106,7 @@ function Home() {
             <section >
                 <h1 className='homeHeader' >My Latest Projects</h1>
 
-             
+
             </section>
 
             <section >

@@ -1,9 +1,15 @@
-import Layout from '../../components/Layout.js'; 
+import { Link } from 'react-router-dom';
+
+import Layout from '../../components/Layout.js';
 import Carousel from '../../hooks/Carousel.js';
 
 import { PaperData } from './data';
 
 import './Paper.css'
+
+
+import ieee from '../../assets/logos/ieee.png';
+import arxiv from '../../assets/logos/arxiv.png';
 
 
 function Papers() {
@@ -18,13 +24,13 @@ function Papers() {
      * @param {string} location - Location of the paper (e.g., journal, conference).
      * * @returns {JSX.Element} A JSX element representing the paper card.
      * */
-    function makePaper(key, image, title, authors, link, located_text, location) {
+    function makePaper(key, image, title, authors, link, located_text, location, slug) {
 
         return (
-            <div className='Paper' key={key}>
+            <div className='Paper ' key={key}>
                 <img className='PaperImg' alt='paper_preview' src={require('../../assets/paper_images/' + image)} />
 
-                <div className='PaperInfo'>
+                <div className='PaperInfo text-overlay'>
                     <h1>{title}</h1>
 
                     <h4>
@@ -36,13 +42,45 @@ function Papers() {
                         })}
                     </h4>
 
-                    <p>{located_text} <a href={link}>{location}</a></p>
+                    <span className='paperBtnContainer' >
+                        {/* {located_text} <a href={link}>{location}</a> */}
+
+                        <Link className='routerLink learnMoreBtn' to={`/papers/${slug}`}>
+                            <button>Learn More</button>
+                        </Link>
+
+
+                        {location == "arxiv" &&
+                            <span className='routerLink learnMoreBtn' >
+                                <a href={link}> Read at <img src={arxiv} style={{ height: "12px" }} /></a>
+                            </span>
+                        }
+
+                        {location == "ieee" &&
+                            <span className='routerLink learnMoreBtn' >
+                                <a href={link}> Read at <img src={ieee} style={{ height: "12px" }} /></a>
+                            </span>
+                        }
+
+                        {location == "" &&
+                            <div className='inProgress'>
+
+                                In Progress
+
+                            </div>
+                        }
+
+
+                    </span>
+
                 </div>
+
+
             </div>
         )
     };
 
-    const data = PaperData.map((p, idx) => makePaper(idx, p.image, p.title, p.authors, p.link, p.appearsIn, p.location))
+    const data = PaperData.map((p, idx) => makePaper(idx, p.image, p.title, p.authors, p.link, p.appearsIn, p.location, p.slug))
 
     return (
         <Layout pageIndex={4}>
@@ -68,8 +106,10 @@ function Papers() {
                     </ul>
                 </div>
 
+                <div className='noise paperContainer' >
+                    <Carousel items={data.slice(0, 3)} />
 
-                <Carousel items={data.slice(0, 4)} />
+                </div>
             </div>
 
             <div className='paperSectionContainer' >
@@ -103,7 +143,10 @@ function Papers() {
                     </ul>
                 </div>
 
-                <Carousel items={data.slice(4)} />
+                <div className='noise paperContainer' >
+
+                    <Carousel items={data.slice(4)} />
+                </div>
             </div>
 
 

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-function Project({ image, title, path }) {
+function ProjectBanner({ image, title, path }) {
     const navigate = useNavigate();
     const [loaded, setLoaded] = useState(false);
 
@@ -26,4 +26,4 @@ function Project({ image, title, path }) {
 }
 
 
-export default Project;
+export default ProjectBanner;

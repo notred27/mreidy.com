@@ -13,6 +13,16 @@
     margin: 10px;
     justify-content: center;
     align-items: center;
+    flex-wrap: wrap;
+
+}
+
+.paperContainer {
+    width: 90vw;
+    display: flex;
+    justify-content: center;
+    padding-top: 20px;
+    padding-bottom: 20px;
 }
 
 .Paper:hover {
@@ -23,10 +33,10 @@
     font-family: 'Work Sans', sans-serif;
     padding: 10px;
     min-width: 200px;
-    max-width: 350px;
+    max-width: min(400px, 88vw);
     width: 350px;
-    height: 170px;
-    background-color: var(--page-secondary-background);
+    height: 200px;
+    /* background-color: var(--page-secondary-background); */
     position: relative;
     text-align: left;
     border-radius: 5px;
@@ -35,7 +45,7 @@
 
 
 .PaperInfo h1 {
-    /* font-weight: 400; */
+    font-weight: 800;
     font-size: 18px;
     margin: 5px;
 }
@@ -45,12 +55,38 @@
     font-size: 16px;
     margin: 10px;
     /* color: #373532; */
+    color: #f2f2f2;
 
 }
 
-.PaperInfo p {
+.paperBtnContainer {
     position: absolute;
-    bottom: 0px;
+    bottom: -10px;
+    left: -35px;
+    width: 360px;
+
+}
+
+
+.inProgress {
+    border: 2px solid white;
+
+    cursor: pointer;
+    font-family: 'Work Sans', sans-serif;
+    float: right;
+
+    font-size: 20px;
+    font-weight: bold;
+    /* color: var(--primary-text-color); */
+    /* background-color: var(--page-background-color); */
+    padding: 8px;
+    /* border: 0px; */
+    border-radius: 4px;
+    margin: 10px;
+
+    transition-duration: 250ms;
+    text-align: center;
+    width: 120px;
 }
 
 
@@ -119,3 +155,26 @@
     order: -1;
     }
 } */
+
+
+.text-overlay {
+    background-color: rgba(0, 0, 0, 0.4);
+    /* semi-transparent black */
+    /* padding: 1rem; */
+    border-radius: 0.5rem;
+    /* optional rounded corners */
+}
+
+
+
+p, ul, h4 {
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 400;
+}
+
+h1,
+h2,
+h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+}

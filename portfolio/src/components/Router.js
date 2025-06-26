@@ -1,7 +1,8 @@
+import { useState } from "react";
 
 import { Link } from "react-router-dom";
-import useWindow from "./hooks/useWindow";
-import { useState } from "react";
+
+import useWindow from "../hooks/useWindow";
 
 function Router({ pageIndex }) {
     const window = useWindow();

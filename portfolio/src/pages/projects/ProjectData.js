@@ -20,21 +20,21 @@ import twoTris from '../../assets/projectPreview/tris-logo.png';
 import catan from '../../assets/projectPreview/catan.png';
 
 export const applications = [
-  { path: "urabot", image: urabot, title: "URaBot", tags: ["ManifestV3", "Flask", "Pytorch", "Docker"] },
-  { path: "aigc", image: aigc, title: "AI Image Classifier", tags: ["MATLAB", "Resnet-50 (CNN)"] },
-  { path: "urready", image: urready, title: "URReady", tags: ["Python", "Selenium", "Tkinter"] },
-  { path: "fileshare", image: fileshare, title: "Simple Fileshare", tags: ["Python", "HTML/CSS", "TCP/IP Sockets"] },
+  { path: "urabot", image: urabot, title: "URaBot", tags: ["ManifestV3", "Flask", "Pytorch", "Docker", "HuggingFace", "HTML/CSS", "JavaScript", "Web Scraping"] },
+  { path: "aigc", image: aigc, title: "AI Image Classifier", tags: ["MATLAB", "Resnet-50 (CNN)", "Deep Learning"] },
+  { path: "urready", image: urready, title: "URReady", tags: ["Python", "Selenium", "Tkinter", "Web Scraping"] },
+  { path: "fileshare", image: fileshare, title: "Simple Fileshare", tags: ["Python", "HTML/CSS", "TCP/IP Sockets", "Figma"] },
   { path: "graph", image: graph, title: "Percolation Visualizer", tags: ["Python", "Matplotlib"] },
   { path: "mandelbrot", image: placeholder, title: "Mandelbrot Visualizer", tags: ["Java", "Swing"] },
   { path: "notes-app", image: placeholder, title: "Notes App", tags: ["Java", "Swing"] },
 ];
 
 export const websites = [
-  { path: "fone", image: fone, title: "Fone", tags: ["React", "Firebase", "Google Auth"] },
-  { path: "maggle", image: maggle, title: "Maggle", tags: ["React", "Spotify API", "Figma"] },
-  { path: "rifting-wrapped", image: wrapped, title: "Rifting Wrapped", tags: ["React", "MongoDB (Atlas)", "Riot API"] },
-  { path: "movie-mash", image: placeholder, title: "Movie Mash", tags: ["PHP", "MySQL"] },
-  { path: "mreidy", image: mreidy, title: "mreidy.com", tags: ["React", "AWS Amplify", "Figma"] },
+  { path: "fone", image: fone, title: "Fone", tags: ["React", "Firebase", "Google Auth", "HTML/CSS", "JavaScript", "Figma"] },
+  { path: "maggle", image: maggle, title: "Maggle", tags: ["React", "Spotify API", "Figma", "HTML/CSS", "JavaScript"] },
+  { path: "rifting-wrapped", image: wrapped, title: "Rifting Wrapped", tags: ["React", "MongoDB (Atlas)", "Riot API", "Figma", "HTML/CSS", "JavaScript"] },
+  { path: "movie-mash", image: placeholder, title: "Movie Mash", tags: ["PHP", "MySQL", "Figma", "JavaScript", "HTML/CSS"] },
+  { path: "mreidy", image: mreidy, title: "mreidy.com", tags: ["React", "AWS Amplify", "Figma", "HTML/CSS", "JavaScript"] },
 ];
 
 export const games = [
@@ -43,5 +43,5 @@ export const games = [
   { path: "under-pressure", image: underPressure, title: "Under Pressure", tags: ["Godot", "GDScript", "Blender"] },
   { path: "turing-trouble", image: turingTrouble, title: "Turing Trouble", tags: ["Unity", "C#"] },
   { path: "two-tris", image: twoTris, title: "2-Tris", tags: ["Python", "PyGame"] },
-  { path: "catan", image: catan, title: "Catan", tags: ["Python", "PyGame", "Sockets"] },
+  { path: "catan", image: catan, title: "Catan", tags: ["Python", "PyGame", "TCP/IP Sockets", "Figma"] },
 ];
