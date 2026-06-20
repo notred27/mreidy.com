@@ -3,7 +3,6 @@ import aigc from '../../assets/projectPreview/AIGC.png';
 import urready from '../../assets/projectPreview/urready.png';
 import fileshare from '../../assets/projectPreview/fileshare.PNG';
 import graph from '../../assets/projectPreview/graph.png';
-import placeholder from '../../assets/projectPreview/name.png';
 
 import fone from '../../assets/projectPreview/fone.png';
 import maggle from '../../assets/projectPreview/maggle.png';
@@ -16,6 +15,22 @@ import underPressure from '../../assets/projectPreview/under-pressure.gif';
 import turingTrouble from '../../assets/projectPreview/tt.png';
 import twoTris from '../../assets/projectPreview/tris-logo.png';
 import catan from '../../assets/projectPreview/catan.png';
+
+import mmash from '../../assets/projectPreview/movie-mash.png'
+import nw from '../../assets/projectPreview/nw.png'
+import tir from '../../assets/projectPreview/tir.png'
+import sts2 from '../../assets/projectPreview/sts2.png'
+import mtg from '../../assets/projectPreview/mtg-bot.png'
+import invoice from '../../assets/projectPreview/invoice.png'
+import mandel from '../../assets/projectPreview/mandel.png'
+import notes from '../../assets/projectPreview/notes.png'
+
+
+
+
+
+
+
 
 // ─── APPLICATIONS ────────────────────────────────────────────────────────────
 
@@ -34,7 +49,7 @@ export const applications = [
             'Supports local Docker deployment or remote Hugging Face Spaces API',
             'Manifest V3 Chrome extension with seamless in-page UI',
         ],
-        tags: ['JavaScript', 'Python', 'Flask', 'PyTorch', 'HuggingFace', 'Docker', 'ManifestV3', 'Web Scraping'],
+        tags: ['JavaScript', 'Python', 'Flask', 'PyTorch', 'HuggingFace', 'Docker', 'ManifestV3', 'Web Scraping', 'Deep Learning'],
     },
     {
         path: 'aigc',
@@ -55,7 +70,7 @@ export const applications = [
     {
         path: 'mtg-bot',
         title: 'MTG Ranking Bot',
-        image: placeholder,
+        image: mtg,
         year: 2026,
         github: 'https://github.com/notred27/MTG-Ranking-Bot',
         live: null,
@@ -87,7 +102,7 @@ export const applications = [
     {
         path: 'invoice',
         title: 'Invoice Constructor',
-        image: placeholder,
+        image: invoice,
         year: 2026,
         github: "https://github.com/notred27/Invoice-Constructor",
         live: null,
@@ -98,7 +113,7 @@ export const applications = [
             'TypeScript for type-safe form state management',
             'Built with Vite for fast dev and optimized builds',
         ],
-        tags: ['TypeScript', 'React', 'Vite'],
+        tags: ['TypeScript', 'React', 'Vite', 'HTML/CSS'],
     },
     {
         path: 'graph',
@@ -117,7 +132,7 @@ export const applications = [
     },
     {
         path: 'urready',
-        title: 'You\'reReady',
+        title: 'You\'re Ready',
         image: urready,
         year: 2023,
         github: "https://github.com/notred27/YoureReady",
@@ -134,7 +149,7 @@ export const applications = [
     {
         path: 'mandelbrot',
         title: 'Mandelbrot Visualizer',
-        image: placeholder,
+        image: mandel,
         year: 2022,
         github: "https://github.com/notred27/mandel",
         live: null,
@@ -142,14 +157,14 @@ export const applications = [
             'Interactive Mandelbrot set explorer built with Java Swing. Supports panning and zooming into the fractal with real-time rendering.',
         highlights: [
             'Real-time Mandelbrot rendering with configurable iteration depth',
-            'Pan and zoom navigation via mouse input',
+            'Pan and zoom navigation via slider inputs',
         ],
         tags: ['Java', 'Swing'],
     },
     {
         path: 'notes-app',
         title: 'Notes App',
-        image: placeholder,
+        image: notes,
         year: 2022,
         github: "https://github.com/notred27/NotesApp",
         live: null,
@@ -157,7 +172,7 @@ export const applications = [
             'Simple desktop notes application built with Java Swing. Supports creating, editing, saving, and deleting notes with persistent local storage.',
         highlights: [
             'CRUD note management with local file persistence',
-            'Clean Swing UI with keyboard shortcuts',
+            'Create connections between nodes, store information, and view node relations',
         ],
         tags: ['Java', 'Swing'],
     },
@@ -181,12 +196,12 @@ export const websites = [
             'Automated match scraping pipeline via GitHub Actions cron jobs',
             'Interactive heatmaps, champion stats, and performance breakdowns',
         ],
-        tags: ['React', 'Flask', 'MongoDB', 'Riot API', 'AWS Amplify', 'GitHub Actions', 'JavaScript'],
+        tags: ['React', 'Flask', 'MongoDB', 'Riot API', 'AWS Amplify', 'GitHub Actions', 'JavaScript', 'HTML/CSS'],
     },
 	  {
         path: 'movie-mash',
         title: 'Movie Mash',
-        image: placeholder,
+        image: mmash,
         year: 2025,
         github: "https://github.com/notred27/MovieMash",
         live: null,
@@ -196,15 +211,15 @@ export const websites = [
             'Server-side rendering with PHP and a MySQL relational database',
             'Designed in Figma with a cinematic visual style',
         ],
-        tags: ['PHP', 'MySQL', 'JavaScript', 'HTML/CSS', 'Figma'],
+        tags: ['PHP', 'MySQL', 'JavaScript', 'HTML/CSS', 'Figma', 'Docker'],
     },
     {
         path: 'fone',
         title: 'Fone',
         image: fone,
         year: 2023,
-        github: null,
-        live: null,
+        github: "https://github.com/notred27/Fone",
+        live: "https://main.dtrjhr0w2mwu1.amplifyapp.com/",
         description:
             'Social music sharing app built with React and Firebase. Users can sign in with Google, post what they\'re listening to, and browse friends\' recent tracks in a real-time feed.',
         highlights: [
@@ -218,8 +233,8 @@ export const websites = [
         title: 'Maggle',
         image: maggle,
         year: 2023,
-        github: null,
-        live: null,
+        github: "https://github.com/notred27/Maggle",
+        live: "https://aws-deployment.dhqsr5m8z3m6j.amplifyapp.com/login",
         description:
             'A Heardle-like game based on your Spotify playlists! Users guess songs from their Spotify playlists by listening to progressively longer segments of a track.  ',
         highlights: [
@@ -251,10 +266,43 @@ export const websites = [
 // ─── GAMES ───────────────────────────────────────────────────────────────────
 
 export const games = [
+  
+    
     {
+        path: 'trauma-informed-responses',
+        title: 'Trauma Informed Responses',
+        image: tir,
+        year: 2025,
+        github: null,
+        live: null,
+        description:
+            'Unreal Engine 5 training simulation in development for social work education, targeting an Epic MegaGrant proposal. Features scenario-based learning with branching decision trees for experiential training.',
+        highlights: [
+            'Developed by Waffle Works Games as part of an Epic MegaGrant proposal',
+            'Scenario-based branching simulation for social work training',
+            'Built with Unreal Engine 5 with custom 3D environments',
+        ],
+        tags: ['Unreal Engine 5', 'C#', 'Blender'],
+    },
+{
+        path: 'neighborhood-watch',
+        title: 'Neighborhood Watch',
+        image: nw,
+        year: 2025,
+        github: null,
+        live: null,
+        description:
+            'A Godot-based narrative game developed at Waffle Works Games. Features dialogue-driven gameplay with a branching story system and custom 2D assets.',
+        highlights: [
+            'Dialogue engine with branching narrative logic',
+            'Custom 3D assets modeled and rigged in Blender',
+        ],
+        tags: ['Godot', 'C#', 'Blender', 'GDScript'],
+    },
+	  {
         path: 'sts2-mod',
         title: 'Slay The Spire 2 Mod',
-        image: placeholder,
+        image: sts2,
         year: 2025,
         github: "https://github.com/notred27/sts2_damage_tracker",
         live: null,
@@ -265,37 +313,6 @@ export const games = [
             'Compatible with multiplayer (as of v0.101.0-beta).',
         ],
         tags: ['Godot', 'C#', 'Harmony', '.NET'],
-    },
-    {
-        path: 'neighborhood-watch',
-        title: 'Neighborhood Watch',
-        image: placeholder,
-        year: 2025,
-        github: null,
-        live: null,
-        description:
-            'A Godot-based narrative game developed at Waffle Works Games. Features dialogue-driven gameplay with a branching story system and custom 2D assets.',
-        highlights: [
-            'Dialogue engine with branching narrative logic',
-            'Custom 3D assets modeled and rigged in Blender',
-        ],
-        tags: ['Godot', 'C#', 'Blender'],
-    },
-    {
-        path: 'trauma-informed-responses',
-        title: 'Trauma Informed Responses',
-        image: placeholder,
-        year: 2025,
-        github: null,
-        live: null,
-        description:
-            'Unreal Engine 5 training simulation in development for social work education, targeting an Epic MegaGrant proposal. Features scenario-based learning with branching decision trees for experiential training.',
-        highlights: [
-            'Developed as part of an Epic MegaGrant proposal',
-            'Scenario-based branching simulation for social work training',
-            'Built with Unreal Engine 5 with custom 3D environments',
-        ],
-        tags: ['Unreal Engine 5', 'C#', 'Blender'],
     },
     {
         path: 'coremera',
@@ -310,7 +327,7 @@ export const games = [
             'Custom gameplay systems built in C# with Godot',
             'Original 3D models and animations from Blender',
         ],
-        tags: ['Godot', 'C#', 'Blender'],
+        tags: ['Godot', 'C#', 'Blender', "GDScript"],
     },
     {
         path: 'flames-legacy',

@@ -50,7 +50,7 @@ function About() {
                             choice through an NSF REU. On the side I built tools, apps, and games,
                             one of which has 200+ active users.
                         </p>
-                        <br/>
+                        <br />
                         <p className="about-seeking">
                             <span className="seeking-dot" aria-hidden="true" />
                             Open to full-time SWE roles - Boston, MA · New York, NY · Remote
@@ -68,27 +68,34 @@ function About() {
 
                 <div className="areas-grid">
                     <div className="area-card">
-                        <span className="area-title">Deep Learning / Vision</span>
+                        <span className="area-title">Applied Machine Learning</span>
                         <p className="area-desc">
-                            Creating shallow and deep learning architectures to identify AI-generated content.
+                            Built AIGC detection classifiers achieving above-human accuracy,
+                            published at IEEE BigData 2023. Fine-tuned transformer models
+                            for real-time bot detection with 85% accuracy on 37k+ tweets.
                         </p>
                     </div>
                     <div className="area-card">
                         <span className="area-title">Full-Stack Development</span>
                         <p className="area-desc">
-                            Building powerful applications that are satisfying to use.
+                            Shipped production apps used by 200+ people from a Riot-approved
+                            League of Legends stats platform to freelance client sites with
+                            SEO optimization and analytics pipelines.
                         </p>
                     </div>
                     <div className="area-card">
-                        <span className="area-title">Computational Complexity</span>
+                        <span className="area-title">Game Development</span>
                         <p className="area-desc">
-                            Analyzing and classifying the runtime of algorithms.
+                            Technical lead at Waffle Works Games, building narrative systems
+                            in Godot and Unreal Engine 5. Four-time hackathon winner across
+                            DandyHacks and Excalibur Game Jam.
                         </p>
                     </div>
                     <div className="area-card">
-                        <span className="area-title">Web Development</span>
+                        <span className="area-title">Systems & Architecture</span>
                         <p className="area-desc">
-
+                            Designed TCP/IP file transfer tools, containerized ML backends
+                            with Docker, and built persistent Discord bots with SQLite.
                         </p>
                     </div>
                 </div>
@@ -130,7 +137,7 @@ function About() {
                             </div>
 
 
-            
+
                         </div>
 
 

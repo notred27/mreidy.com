@@ -10,7 +10,7 @@ import About from './pages/about/About';
 import Experience from './pages/Experience';
 import Papers from './pages/papers/Papers';
 import Projects from './pages/projects/Projects';
-// import ProjectPage from './pages/projects/ProjectPage.js';
+import ProjectPage from './pages/projects/ProjectPage.js';
 import ErrorPage from './pages/errors/ErrorPage';
 
 import UnderConstructionPage from './pages/errors/UnderConstructionPage.js';
@@ -61,8 +61,8 @@ const router = createBrowserRouter([
   },
   {
     path: "/projects/:slug",
-    // element:<ProjectPage />,
-    element: <UnderConstructionPage />,
+    element:<ProjectPage />,
+    // element: <UnderConstructionPage />,
 
   },
   {

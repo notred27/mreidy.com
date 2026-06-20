@@ -12,17 +12,24 @@ import resumeFile from '../../assets/files/resume.pdf';
 import './home.css';
 import './gradient.css';
 
-import heroImage from "./../../assets/images/fallback/me_transparent.png";
-import nn_image from "./../../assets/images/fallback/neuralnet.jpg"
+
+
 
 
 const LATEST_PROJECTS = [
+    {
+        tag: 'Web · React',
+        title: 'Rifting Wrapped',
+        desc: 'React app with 200+ users for tracking your League of Legends statistics and trends. Riot approved.',
+        techs: ['React', 'MongoDB', 'Render'],
+        href: '/projects/rifting-wrapped',
+    },
     {
         tag: 'ML · Research',
         title: 'AI-Generated Image Classifiers',
         desc: 'Deep learning + CFA interpolation classifiers for identifying AIGC. Published at IEEE BigData.',
         techs: ['Python', 'MATLAB', 'IEEE'],
-        href: '/projects/ai-image-classifiers',
+        href: '/projects/aigc',
     },
     {
         tag: 'Chrome · ML',
@@ -38,13 +45,7 @@ const LATEST_PROJECTS = [
         techs: ['Python', 'SQLite', 'Docker'],
         href: '/projects/mtg-bot',
     },
-    {
-        tag: 'Web · React',
-        title: 'Rifting Wrapped',
-        desc: 'React app with 200+ users for tracking your League of Legends statistics and trends. Riot approved.',
-        techs: ['React', 'MongoDB', 'Render'],
-        href: '/projects/invoice-constructor',
-    },
+    
 ];
 
 
@@ -83,7 +84,7 @@ function Home() {
                 <div className="hero-inner" ref={heroRef}>
 
                     <img
-                        src={heroImage}
+                        src='/images/hero.webp'
                         alt="Michael Reidy"
                         className="hero-photo"
                     />
@@ -132,7 +133,6 @@ function Home() {
                 <div className="passion-grid">
                     <InfoCard
                         title="Machine Learning"
-                        image={nn_image}
                         desc="AIGC detection, image classifiers, and IEEE publications."
                         linkText="Explore projects"
                         linkDir="/projects"

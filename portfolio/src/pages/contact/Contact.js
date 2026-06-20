@@ -3,6 +3,8 @@ import Layout from '../../components/Layout.js';
 import LazyImg from '../../components/LazyImg.js';
 import './Contact.css';
 
+import arxiv from './../../assets/logos/arxiv.svg'
+
 const REASONS = [
     "Job opportunity",
     "Research collaboration",
@@ -23,10 +25,29 @@ export default function Contact() {
     const handleSubmit = async () => {
         if (!form.name || !form.email || !form.message) return;
         setLoading(true);
-        // Replace with your actual form submission endpoint (e.g. Formspree, EmailJS)
-        await new Promise((r) => setTimeout(r, 900));
-        setLoading(false);
-        setSubmitted(true);
+
+        try {
+            const res = await fetch("https://formspree.io/f/mwvjgapd", {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                body: JSON.stringify({
+                    name: form.name,
+                    email: form.email,
+                    reason: form.reason,
+                    message: form.message,
+                }),
+            });
+
+            if (res.ok) {
+                setSubmitted(true);
+            } else {
+                alert("Something went wrong. Please try again.");
+            }
+        } catch {
+            alert("Network error. Please try again.");
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
@@ -37,7 +58,7 @@ export default function Contact() {
                 {/* ── HERO ── */}
                 <div className="contact-hero noise">
                     <div className="contact-hero-inner">
-                        <div style={{maxWidth:"640px"}}>
+                        <div style={{ maxWidth: "640px" }}>
                             <p className="contact-hero-eyebrow">Get in touch</p>
                             <h1 className="contact-hero-title">Let's build something together.</h1>
                             <p className="contact-hero-sub">
@@ -157,6 +178,14 @@ export default function Contact() {
                                 <div className="contact-link-info">
                                     <span className="contact-link-label">GitHub</span>
                                     <span className="contact-link-handle">notred27</span>
+                                </div>
+                            </a>
+
+                            <a href="https://arxiv.org/search/cs?searchtype=author&query=Reidy%2C+M" className="contact-link-row" target="_blank" rel="noreferrer">
+                                <img className="contact-link-icon" src={arxiv} />
+                                <div className="contact-link-info">
+                                    <span className="contact-link-label">arXiv</span>
+                                    <span className="contact-link-handle">Michael Reidy</span>
                                 </div>
                             </a>
 

@@ -1,86 +1,176 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 import { applications, websites, games } from './ProjectData.js';
-import TagFilter from "./TagFilter";
-import ProjectBanner from "./ProjectBanner.js";
-import Layout from '../../components/Layout.js'; 
+import Layout from '../../components/Layout.js';
 
 import "./Projects.css";
 
-// Get all unique tags
+// ── TAG FILTERING ─────────────────────────────────────────────
+
 function getAllTags() {
     const tagSet = new Set();
-    [...applications, ...websites, ...games].forEach((project) =>
-        project.tags.forEach((tag) => tagSet.add(tag))
+    [...applications, ...websites, ...games].forEach(p =>
+        p.tags.forEach(t => tagSet.add(t))
     );
     return Array.from(tagSet).sort();
 }
 
+function filterAndSort(projects, selectedTags) {
+    if (selectedTags.length === 0) return projects;
+    return projects
+        .filter(p => selectedTags.some(t => p.tags.includes(t)))
+        .sort((a, b) => {
+            const aM = a.tags.filter(t => selectedTags.includes(t)).length;
+            const bM = b.tags.filter(t => selectedTags.includes(t)).length;
+            return bM - aM;
+        });
+}
 
+// ── PROJECT CARD ──────────────────────────────────────────────
+
+function ProjectCard({ path, image, title, tags, year }) {
+    return (
+        <Link to={`/projects/${path}`} className="proj-card">
+            <div className="proj-card-img-wrap">
+                <img
+                    src={image}
+                    alt={title}
+                    className="proj-card-img"
+                    loading="lazy"
+                />
+            </div>
+            <div className="proj-card-body">
+                {/* <div className="proj-card-meta">
+                    {year && <span className="proj-card-year">{year}</span>}
+                </div> */}
+                <h3 className="proj-card-title">{title}</h3>
+                <div className="proj-card-tags">
+                    {tags.slice(0, 4).map(t => (
+                        <span className="tech-pill" key={t}>{t}</span>
+                    ))}
+                    {tags.length > 4 && (
+                        <span className="tech-pill proj-card-more">+{tags.length - 4}</span>
+                    )}
+                </div>
+            </div>
+        </Link>
+    );
+}
+
+// ── TAG FILTER ────────────────────────────────────────────────
+
+function TagFilter({ allTags, selectedTags, setSelectedTags }) {
+    const toggle = tag =>
+        setSelectedTags(prev =>
+            prev.includes(tag) ? prev.filter(t => t !== tag) : [...prev, tag]
+        );
+
+    return (
+        <div className="tag-filter-wrap">
+            {allTags.map(tag => (
+                <button
+                    key={tag}
+                    className={`tag-filter-btn ${selectedTags.includes(tag) ? 'active' : ''}`}
+                    onClick={() => toggle(tag)}
+                >
+                    {tag}
+                </button>
+            ))}
+        </div>
+    );
+}
+
+// ── SECTION ───────────────────────────────────────────────────
+
+function ProjectSection({ eyebrow, title, projects }) {
+    if (projects.length === 0) return null;
+    return (
+        <section className="proj-section">
+            <p className="section-eyebrow">{eyebrow}</p>
+            <h2 className="section-title">{title}</h2>
+            <div className="proj-grid">
+                {projects.map(p => <ProjectCard key={p.path} {...p} />)}
+            </div>
+        </section>
+    );
+}
+
+// ── PAGE ──────────────────────────────────────────────────────
 
 function Projects() {
     const [selectedTags, setSelectedTags] = useState([]);
     const allTags = getAllTags();
 
-    
-
-
-
-
-    const filterAndSortProjects = (projects, selectedTags) => {
-        if (selectedTags.length === 0) return projects;
-
-        const filtered = projects.filter((p) =>
-            selectedTags.some((tag) => p.tags.includes(tag))
-        );
-
-        filtered.sort((a, b) => {
-            const aMatches = a.tags.filter(tag => selectedTags.includes(tag)).length;
-            const bMatches = b.tags.filter(tag => selectedTags.includes(tag)).length;
-            return bMatches - aMatches;
-        });
-
-        return filtered;
-    };
-
-
-
-    // Combined filtered projects for when tags are selected
+    const isFiltering = selectedTags.length > 0;
     const allProjects = [...applications, ...websites, ...games];
-    const filteredAllProjects = filterAndSortProjects(allProjects, selectedTags);
-
+    const filtered    = filterAndSort(allProjects, selectedTags);
 
     return (
         <Layout pageIndex={3}>
+            <div className="proj-outer">
 
-            <TagFilter allTags={allTags} selectedTags={selectedTags} setSelectedTags={setSelectedTags} />
+                {/* ── HEADER ───────────────────────────────── */}
+                <div className="proj-header">
+                    <p className="section-eyebrow">What I've built</p>
+                    <h1 className="proj-page-title">Projects</h1>
+                    <p className="proj-page-sub">
+                        {allProjects.length} projects across applications, websites, and games.
+                    </p>
+                </div>
 
-            {selectedTags.length > 0 ? (
-                <>
-                    <h1 className="projectTitle">Matches ({filteredAllProjects.length})</h1>
-                    <div className="projectSectionContainer">
-                        {filteredAllProjects.map(project => <ProjectBanner {...project} />)}
-                    </div>
-                </>
-            ) : (
-                <>
-                    <h1 className="projectTitle">My Applications</h1>
-                    <div className="projectSectionContainer gradient-purple">
-                        {applications.map(project => <ProjectBanner {...project} />)}
-                    </div>
+                {/* ── TAG FILTER ───────────────────────────── */}
+                <TagFilter
+                    allTags={allTags}
+                    selectedTags={selectedTags}
+                    setSelectedTags={setSelectedTags}
+                />
 
-                    <h1 className="projectTitle">My Websites</h1>
-                    <div className="projectSectionContainer gradient-lime">
-                        {websites.map(project => <ProjectBanner {...project} />)}
-                    </div>
+                {/* ── RESULTS ──────────────────────────────── */}
+                {isFiltering ? (
+                    <section className="proj-section">
+                        <p className="section-eyebrow">
+                            {filtered.length} match{filtered.length !== 1 ? 'es' : ''}
+                        </p>
+                        <h2 className="section-title">
+                            Filtered results
+                            <button
+                                className="proj-clear-btn"
+                                onClick={() => setSelectedTags([])}
+                            >
+                                Clear filters ×
+                            </button>
+                        </h2>
+                        <div className="proj-grid">
+                            {filtered.map(p => <ProjectCard key={p.path} {...p} />)}
+                        </div>
+                    </section>
+                ) : (
+                    <>
+                        <ProjectSection
+                            eyebrow="Tools & research"
+                            title="Applications"
+                            projects={applications}
+                        />
 
-                    <h1 className="projectTitle">My Games</h1>
-                    <div className="projectSectionContainer gradient-green">
-                        {games.map(project => <ProjectBanner {...project} />)}
-                    </div>
-                </>
-            )}
+                        <hr/>
 
+                        <ProjectSection
+                            eyebrow="Full-stack & frontend"
+                            title="Websites"
+                            projects={websites}
+                        />
+
+                        <hr/>
+
+                        <ProjectSection
+                            eyebrow="Game jams & side projects"
+                            title="Games"
+                            projects={games}
+                        />
+                    </>
+                )}
+            </div>
         </Layout>
     );
 }
