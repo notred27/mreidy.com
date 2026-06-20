@@ -1,13 +1,18 @@
 #routerLogo {
   font-size: 2rem;
+  font-weight: 700;
   margin: 0px;
   text-decoration: none;
   color: white;
 }
 
 .headerItem {
-  font-weight: 400;
-  color: var(--primary-text-color);
+  font-weight: 600;
+  color: #aaaaaa;
+}
+
+.headerItem:hover {
+  color: white;
 }
 
 .selectedHeaderItem {
@@ -25,25 +30,37 @@
   margin-left: auto;
 }
 
-#router_header {
+
+#router-header-wrapper {
   z-index: 100;
-  /* position: fixed; */
   top: 0;
-  width: 100%;
-  max-width: 100%;
-  height: 80px;
   color: var(--secondary-text-color);
   background-color: var(--page-background-color);
-  padding: 0px;
-  margin: 0px;
-  display: flex;
+  padding: 0 5vw;
   overflow: hidden;
+  align-items: center;
+  background-color: var(--page-secondary-background);
+  position: sticky;
+  backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+
+#router_header {
+  min-height: 80px;
 
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: var(--page-secondary-background);
+  max-width: 1040px;
+  margin: auto;
+  margin-top: 0px;
+  margin-bottom: 0px;
+
 }
+
+
 
 .routerLink {
   color: white;
@@ -267,6 +284,15 @@ footer {
   flex-grow: 1;
 }
 
+
+.main-content-container {
+  max-width: 1040px;
+  margin: 0px auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
 @media (max-width: 800px) {
 
 
@@ -308,7 +334,6 @@ footer {
   background: linear-gradient(to right, #b8cbb8 0%, #b8cbb8 0%, #b465da 0%, #cf6cc9 33%, #ee609c 66%, #ee609c 100%);
 
   /* background-image: linear-gradient(-20deg, #e9defa 0%, #fbfcdb 100%); */
-  border-radius: 12px;
 }
 
 .noise::before {
@@ -324,53 +349,43 @@ footer {
   border-radius: inherit;
 }
 
+.gradientnoise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(https://grainy-gradients.vercel.app/noise.svg);
+  background-size: cover;
+  opacity: 0.3;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+  /* z-index: -1;  */
+  border-radius: inherit;
+}
 
-.learnMoreBtn button {
-  cursor: pointer;
-  font-family: 'Work Sans', sans-serif;
-  float: right;
 
-  font-size: 20px;
-  font-weight: bold;
+
+
+
+
+.section-title {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.5px;
   color: var(--primary-text-color);
-  background-color: var(--page-background-color);
+  margin: 0 0 2.0rem;
+  font-family: 'Montserrat', sans-serif;
+  text-decoration: underline;
+  text-decoration-color: var(--pink-accent);
+  text-decoration-thickness: 4px;
+  text-transform: capitalize;
+}
+
+
+.noise-window {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(20deg, #b8cbb8 0%, #b8cbb8 0%, #b465da 0%, #cf6cc9 33%, #ee609c 66%, #ee609c 100%);
   padding: 10px;
-  border: 0px;
-  border-radius: 4px;
-  margin: 10px;
+  border-radius: 10px;
 
-  transition-duration: 250ms;
-}
-
-.learnMoreBtn a {
-  cursor: pointer;
-  font-family: 'Work Sans', sans-serif;
-  float: right;
-
-  font-size: 20px;
-  font-weight: bold;
-  color: var(--primary-text-color);
-  background-color: var(--page-background-color);
-  padding: 10px;
-  border: 0px;
-  border-radius: 4px;
-  margin: 10px;
-
-  transition-duration: 250ms;
-  color: white;
-  text-decoration: none;
-}
-
-.learnMoreBtn a:visited {
-  color: white;
-}
-
-.learnMoreBtn button:hover {
-  background-color: var(--page-secondary-background);
-  font-size: 21px;
-}
-
-.learnMoreBtn a:hover {
-  background-color: var(--page-secondary-background);
-  font-size: 21px;
 }

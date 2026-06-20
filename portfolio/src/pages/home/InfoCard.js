@@ -1,21 +1,26 @@
 import { Link } from "react-router-dom";
 
 
-export default function InfoCard({title, desc, linkText, linkDir, bg}) {
+export default function InfoCard({ title, desc, linkText, linkDir, bg, image }) {
 
     return (
-        <div className={`sectionCard ${bg}`}>
-            <h2>{title}</h2>
-            <p>{desc}</p>
-            <Link className='routerLink' to={linkDir}>
-                <div className='infoBtn'>
-                    <p className='infoBtnText'>
+
+        <div className="card">
+            <div className={`card-image ${bg} `} />
+            <div className="card-content">
+                {/* <img src={image} /> */}
+                <h2>{title}</h2>
+                <p className="card-desc">{desc}</p>
+                <p className="card-link">
+                    <Link to={linkDir}>
                         {linkText}
-                    </p>
-                    <ion-icon name='arrow-forward-outline'/>
-                </div>
-            </Link>
+                        <ion-icon name="arrow-forward-outline" />
+                    </Link>
+                </p>
+            </div>
         </div>
+
+
     );
 }
 

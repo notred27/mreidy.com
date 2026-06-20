@@ -1,0 +1,103 @@
+/* ─────────────────────────────────────────────────────────────
+   EXPERIENCE SNAPSHOT
+   Inherits: .about-section, .section-eyebrow, .section-title,
+             .tech-pill, .outline-btn, .section-cta-row
+───────────────────────────────────────────────────────────── */
+
+.exp-list {
+    display: flex;
+    flex-direction: column;
+    margin-top: 2rem;
+    border-left: 2px solid rgba(255, 255, 255, 0.08);
+}
+
+.exp-item {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 1.5rem;
+    padding: 0 0 2.5rem 2rem;
+    position: relative;
+}
+
+/* Timeline dot */
+.exp-item::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 5px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--pink-accent);
+    border: 2px solid var(--page-background-color);
+}
+
+.exp-item:last-child {
+    padding-bottom: 0;
+}
+
+.exp-meta {
+    padding-top: 3px;
+}
+
+.exp-dates {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: rgba(242, 245, 234, 0.4);
+    font-family: 'Work Sans', sans-serif;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.exp-header {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 0.5rem;
+}
+
+.exp-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--primary-text-color);
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.exp-company {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--pink-accent);
+    font-family: 'Work Sans', sans-serif;
+    letter-spacing: 0.02em;
+}
+
+.exp-desc {
+    font-size: 0.82rem;
+    line-height: 1.65;
+    color: rgba(242, 245, 234, 0.6);
+    margin: 0 0 0.75rem;
+    font-family: 'Work Sans', sans-serif;
+    max-width: 560px;
+}
+
+.exp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* ── RESPONSIVE ─────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+    .exp-item {
+        grid-template-columns: 1fr;
+        gap: 0.3rem;
+        padding-left: 1.5rem;
+        padding-bottom: 2rem;
+    }
+
+    .exp-dates {
+        font-size: 0.68rem;
+    }
+}

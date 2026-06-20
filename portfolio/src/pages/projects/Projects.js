@@ -65,17 +65,17 @@ function Projects() {
             ) : (
                 <>
                     <h1 className="projectTitle">My Applications</h1>
-                    <div className="projectSectionContainer">
+                    <div className="projectSectionContainer gradient-purple">
                         {applications.map(project => <ProjectBanner {...project} />)}
                     </div>
 
                     <h1 className="projectTitle">My Websites</h1>
-                    <div className="projectSectionContainer">
+                    <div className="projectSectionContainer gradient-lime">
                         {websites.map(project => <ProjectBanner {...project} />)}
                     </div>
 
                     <h1 className="projectTitle">My Games</h1>
-                    <div className="projectSectionContainer">
+                    <div className="projectSectionContainer gradient-green">
                         {games.map(project => <ProjectBanner {...project} />)}
                     </div>
                 </>

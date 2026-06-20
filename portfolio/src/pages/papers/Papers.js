@@ -1,12 +1,9 @@
 import { Link } from 'react-router-dom';
 
 import Layout from '../../components/Layout.js';
-import Carousel from '../../hooks/Carousel.js';
-
 import { PaperData } from './data';
 
 import './Paper.css'
-
 
 import ieee from '../../assets/logos/ieee.png';
 import arxiv from '../../assets/logos/arxiv.png';
@@ -14,146 +11,124 @@ import arxiv from '../../assets/logos/arxiv.png';
 
 function Papers() {
 
-    /** * Creates a paper card with the given details.
-     * @param {number} key - Unique key for the paper.  
-     * @param {string} image - Image filename for the paper preview.
-     * @param {string} title - Title of the paper.
-     *  @param {Array<string>} authors - List of authors of the paper.
-     * @param {string} link - Link to the paper.
-     * @param {string} located_text - Text indicating where the paper is located.
-     * @param {string} location - Location of the paper (e.g., journal, conference).
-     * * @returns {JSX.Element} A JSX element representing the paper card.
-     * */
     function makePaper(key, image, title, authors, link, located_text, location, slug) {
+        const isPublished = location !== "";
 
         return (
-            <div className='Paper ' key={key}>
-                <img className='PaperImg' alt='paper_preview' src={require('../../assets/paper_images/' + image)} />
+            <div className="Paper" key={key}>
+                <img
+                    className='PaperImg'
+                    alt='paper preview'
+                    src={require('../../assets/paper_images/' + image)}
+                />
 
-                <div className='PaperInfo text-overlay'>
+                <div className='PaperInfo'>
                     <h1>{title}</h1>
 
                     <h4>
-                        <span className='author'>Authors:</span>&nbsp;
-                        {authors.map((name, idx) => {
-                            return <span key={`${key}_${idx}`} style={{ fontWeight: `${name.includes('Reidy') ? 'bold' : 'normal'}` }}>
-                                {(idx ? ', ' : '')}{name}
+                        <span className='author'>Authors</span>&nbsp;
+                        {authors.map((name, idx) => (
+                            <span
+                                key={`${key}_${idx}`}
+                                style={{ fontWeight: name.includes('Reidy') ? '700' : '400' }}
+                            >
+                                {idx ? ', ' : ''}{name}
                             </span>
-                        })}
+                        ))}
                     </h4>
 
-                    <span className='paperBtnContainer' >
-                        {/* {located_text} <a href={link}>{location}</a> */}
-
-                        <Link className='routerLink learnMoreBtn' to={`/papers/${slug}`}>
-                            <button>Learn More</button>
+                    <div className='paperBtnContainer'>
+                        <Link className='learnMoreBtn' to={`/papers/${slug}`}>
+                            Learn More
                         </Link>
 
+                        {location === "arxiv" && (
+                            <a className='learnMoreBtn' href={link} target="_blank" rel="noopener noreferrer">
+                                Read at <img src={arxiv} alt='arxiv' style={{ height: '11px' }} />
+                            </a>
+                        )}
 
-                        {location == "arxiv" &&
-                            <span className='routerLink learnMoreBtn' >
-                                <a href={link}> Read at <img src={arxiv} style={{ height: "12px" }} /></a>
-                            </span>
-                        }
+                        {location === "ieee" && (
+                            <a className='learnMoreBtn' href={link} target="_blank" rel="noopener noreferrer">
+                                Read at <img src={ieee} alt='ieee' style={{ height: '11px' }} />
+                            </a>
+                        )}
 
-                        {location == "ieee" &&
-                            <span className='routerLink learnMoreBtn' >
-                                <a href={link}> Read at <img src={ieee} style={{ height: "12px" }} /></a>
-                            </span>
-                        }
-
-                        {location == "" &&
-                            <div className='inProgress'>
-
-                                In Progress
-
-                            </div>
-                        }
-
-
-                    </span>
-
+                        {location === "" && (
+                            <span className='inProgress'>In Progress</span>
+                        )}
+                    </div>
                 </div>
-
-
             </div>
-        )
-    };
+        );
+    }
 
-    const data = PaperData.map((p, idx) => makePaper(idx, p.image, p.title, p.authors, p.link, p.appearsIn, p.location, p.slug))
+    const data = PaperData.map((p, idx) =>
+        makePaper(idx, p.image, p.title, p.authors, p.link, p.appearsIn, p.location, p.slug)
+    );
 
     return (
         <Layout pageIndex={4}>
 
+            <div className='main-content-container'>
 
-            <div className='paperSectionContainer' >
+            {/* ── Deep Learning Section ── */}
+            <div className='paperSectionContainer'>
                 <div className='paperSubsection'>
-                    <h1>Deep-Learning Papers</h1>
-
+                    <h2 className="section-title">Deep-Learning Research</h2>
                     <p>
-                        My primary research in deep learning focuses on <strong>AI-generated content (AIGC) detection</strong>. I have:
+                        My primary academic research focuses on identifying <strong>AI-generated content (AIGC) detection</strong>. To realize this, I have:
                     </p>
                     <ul>
                         <li>
-                            Developed novel techniques to identify AIGC images by detecting the <em>absence of camera-based artifacts</em>, which are typically present in real photos.
+                            Developed novel techniques to identify AIGC images by detecting the camera-based artifacts that are typically present in genuine photos.
                         </li>
                         <li>
-                            Published this work in an <strong>IEEE journal</strong> and presented our results at the international <strong>BigData 2025</strong> conference.
+                            Published and presented this work at the <strong>2023 IEEE International Conference on Big Data</strong>.
                         </li>
                         <li>
-                            Built practical tools such as a <strong>social media bot detector</strong> that uses a fine-tuned transformer encoder to evaluate how likely a piece of text is human-written.
+                            Built practical tools such as a <strong>social media bot detector</strong> that uses a fine-tuned transformer encoder to evaluate how likely a piece of text was produced by a bot.
                         </li>
                     </ul>
                 </div>
 
-                <div className='noise paperContainer' >
-                    <Carousel items={data.slice(0, 3)} />
-
+                <div className='paperGrid noise'>
+                    {data.slice(0, 4)}
                 </div>
             </div>
 
-            <div className='paperSectionContainer' >
-                <div className='paperSubsection'>
-                    <h1>
-                        Computational Social Choice Research
-                    </h1>
+            <hr/>
 
+            {/* ── COMSOC Section ── */}
+            <div className='paperSectionContainer'>
+                <div className='paperSubsection'>
+                    <h2 className="section-title">COMSOC Research</h2>
                     <p>
                         I also specialize in <strong>computational social choice (COMSOC)</strong>, with a focus on the complexity of manipulating election systems. My work includes:
                     </p>
-
                     <ul>
                         <li>
                             Analyzing control strategies such as <em>adding, deleting, or partitioning</em> candidates or voters to determine their impact on election outcomes.
                         </li>
                         <li>
-                            Studying whether it's <strong>computationally feasible</strong> for a chair to rig an election by:
-                            <ul>
-                                <li>Designing <strong>polynomial-time algorithms</strong> for manipulation</li>
-                                <li>Proving <strong>NP-completeness</strong> to show resistance to control</li>
-                            </ul>
+                            Studying whether it's <strong>computationally feasible</strong> for a chair to rig an election by designing polynomial-time algorithms for manipulation and proving NP-completeness to show resistance to control.
                         </li>
                         <li>
-                            Publishing critical evaluations of proposed solutions to the <strong>P vs. NP</strong> problem by:
-                            <ul>
-                                <li>Assessing the validity and soundness of their proofs</li>
-                                <li>Formally refuting flawed arguments made by original authors</li>
-                            </ul>
+                            Publishing critical evaluations of proposed solutions to the <strong>P vs. NP</strong> problem that assess the validity of proposed proofs and formally refute flawed arguments.
                         </li>
                     </ul>
                 </div>
 
-                <div className='noise paperContainer' >
-
-                    <Carousel items={data.slice(4)} />
+                <div className='paperGrid noise'>
+                    {data.slice(4)}
                 </div>
+            </div>
+
             </div>
 
 
         </Layout>
-
-
-    )
+    );
 }
 
 export default Papers;

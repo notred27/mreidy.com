@@ -15,13 +15,19 @@ export default function Layout({ children, pageIndex }) {
                 {children}
             </main>
 
+            <hr/>
+
             <footer>
+                
+                <div className='footer-wrapper'>
+                    <p style={{ color: 'white', fontSize: '14px', textAlign: 'center', display: 'block' }}>
+                        <Link to="/contact" className='footer-link'>Contact</Link> | <a href='https://www.linkedin.com/in/michael-p-reidy/' className='footer-link'>Linkedin</a> | <a href='https://github.com/notred27' className='footer-link'>GitHub </a>
+                    </p>
+                    <p>© 2026 Michael Reidy. Made with caffeine.</p>
+                    
+                </div>
 
-                <span style={{ color: 'white', fontSize: '14px', textAlign: 'center', display: 'block' }}>
-                    <Link to="/contact" style={{ color: "white" }}>Contact Me</Link> | <a href='https://www.linkedin.com/in/michael-p-reidy/' style={{ color: "white" }}>Linkedin</a> | <a href='https://github.com/notred27' style={{ color: "white" }}>GitHub </a>
 
-                </span>
-                &copy; 2025 — Michael Reidy
             </footer>
         </div>
     );

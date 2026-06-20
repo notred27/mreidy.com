@@ -14,9 +14,11 @@ code {
 
 
 :root {
-  --page-background-color: #090C08;;
-  --page-secondary-background: #202328 ;
+  --page-background-color: #090C08;
+  ;
+  --page-secondary-background: #090c08;
   --primary-text-color: #F2F5EA;
+  --faded-text-color: #aaa;
   --secondary-text-color: #ccc8c8;
   --purple-accent: #a134d4;
   --pink-accent: #ee4266;
@@ -31,4 +33,34 @@ body {
 
 p {
   font-family: 'Work Sans', sans-serif;
+}
+
+
+footer {
+
+  margin: 2rem 5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.footer-wrapper {
+  max-width: 1040px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--faded-text-color);
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.footer-link {
+  color: var(--faded-text-color);
+}
+
+hr {
+  border: none;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 2rem auto;
+  max-width: 1000px;
+  width: 100%;
 }

@@ -1,0 +1,119 @@
+/* ─────────────────────────────────────────────────────────────
+   PUBLICATION CALLOUT
+   Inherits: .about-section, .section-eyebrow, .section-title,
+             .outline-btn, .section-cta-row
+───────────────────────────────────────────────────────────── */
+
+.pub-card {
+    margin-top: 2rem;
+    background: var(--page-secondary-background);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 2rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+}
+
+.pub-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--purple-accent), var(--pink-accent));
+}
+
+.pub-card:hover {
+    border-color: rgba(238, 96, 156, 0.3);
+}
+
+.pub-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: rgba(238, 96, 156, 0.12);
+    color: var(--pink-accent);
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+}
+
+.pub-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--primary-text-color);
+    margin: 0 0 0.4rem;
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.4;
+    max-width: 680px;
+}
+
+.pub-authors {
+    font-size: 0.78rem;
+    color: rgba(242, 245, 234, 0.45);
+    margin: 0 0 0.75rem;
+    font-family: 'Work Sans', sans-serif;
+    font-style: italic;
+}
+
+.pub-summary {
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: rgba(242, 245, 234, 0.65);
+    margin: 0 0 1.5rem;
+    font-family: 'Work Sans', sans-serif;
+    max-width: 600px;
+}
+
+.pub-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.pub-btn-primary {
+    display: inline-block;
+    background: var(--pink-accent);
+    color: #fff;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 0.02em;
+    transition: opacity 0.2s;
+}
+
+.pub-btn-primary:hover {
+    opacity: 0.85;
+}
+
+.pub-btn-secondary {
+    display: inline-block;
+    padding: 8px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary-text-color);
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.pub-btn-secondary:hover {
+    border-color: var(--pink-accent);
+    background: rgba(238, 96, 156, 0.08);
+}
+
+@media (max-width: 640px) {
+    .pub-card {
+        padding: 1.5rem;
+    }
+}

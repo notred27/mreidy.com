@@ -13,6 +13,8 @@ export async function loadImage(imageKey) {
       return (await import("./images/webP/xcal.webp")).default;
     case "hackathon":
       return (await import("./images/webP/hackathon.webp")).default;
+    case "galla":
+      return (await import("./images/webP/galla.webp")).default;
     default:
       return (await import("./images/webP/snowman.webp")).default;
   }

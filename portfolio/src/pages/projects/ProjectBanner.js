@@ -20,7 +20,10 @@ function ProjectBanner({ image, title, path }) {
                 style={{ display: loaded ? 'block' : 'none' }}
                 onLoad={() => setLoaded(true)}
             />
-            <h1>{title}</h1>
+            <div style={{backgroundColor:"#f2f5ea", width:"100%"}}>
+                <h1>{title}</h1>
+
+            </div>
         </article>
     );
 }
