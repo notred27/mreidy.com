@@ -153,6 +153,8 @@ function Projects() {
                             projects={applications}
                         />
 
+                        <span id="websites"  />
+
                         <hr/>
 
                         <ProjectSection
@@ -161,9 +163,11 @@ function Projects() {
                             projects={websites}
                         />
 
-                        <hr/>
+                        <span id="games"  />
+                        <hr />
 
                         <ProjectSection
+                        
                             eyebrow="Game jams & side projects"
                             title="Games"
                             projects={games}

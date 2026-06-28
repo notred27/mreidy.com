@@ -38,9 +38,9 @@ function Papers() {
                     </h4>
 
                     <div className='paperBtnContainer'>
-                        <Link className='learnMoreBtn' to={`/papers/${slug}`}>
+                        {/* <Link className='learnMoreBtn' to={`/papers/${slug}`}>
                             Learn More
-                        </Link>
+                        </Link> */}
 
                         {location === "arxiv" && (
                             <a className='learnMoreBtn' href={link} target="_blank" rel="noopener noreferrer">

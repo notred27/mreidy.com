@@ -489,3 +489,19 @@ background: linear-gradient(
     opacity: 1;
     transform: none;
 }
+
+.info-card-image-wrap {
+    width: 100%;
+    height: 160px;        /* adjust to taste */
+    overflow: hidden;
+    border-radius: 8px;   /* match your card's border-radius if any */
+    margin-bottom: 1rem;
+}
+
+.info-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;     /* crops to fill, no stretching */
+    object-position: center; /* change to "top" or "left" etc. to control crop focus */
+    display: block;
+}

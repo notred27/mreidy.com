@@ -8,6 +8,8 @@ import linkedin from '../../assets/logos/linkedin.webp';
 import github from '../../assets/logos/github.webp';
 import orcid from '../../assets/logos/ORCID.png';
 import resumeFile from '../../assets/files/resume.pdf';
+import nn_img from '../../assets/images/nn.png';
+import pth_img from '../../assets/images/pth.png';
 
 import './home.css';
 import './gradient.css';
@@ -137,20 +139,23 @@ function Home() {
                         linkText="Explore projects"
                         linkDir="/projects"
                         bg="gradient-purple"
+                        image={nn_img}
                     />
                     <InfoCard
                         title="Game Design"
                         desc="4x first-place hackathon projects and more."
                         linkText="Explore games"
-                        linkDir="/projects"
+                        linkDir="/projects#games"
                         bg="gradient-green"
+                        // image={github}
                     />
                     <InfoCard
                         title="Web Development"
                         desc="Full-stack apps, PWAs, and real-time tools."
                         linkText="Explore websites"
-                        linkDir="/projects"
+                        linkDir="/projects#websites"
                         bg="gradient-lime"
+                        // image={github}
                     />
                     <InfoCard
                         title="Computational Complexity"
@@ -158,6 +163,7 @@ function Home() {
                         linkText="Explore papers"
                         linkDir="/papers"
                         bg="gradient-blue"
+                        image={pth_img}
                     />
                 </div>
             </section>
