@@ -56,19 +56,19 @@ export default function Contact() {
 
 
                 {/* ── HERO ── */}
-                <div className="contact-hero noise">
-                    <div className="contact-hero-inner">
-                        <div style={{ maxWidth: "640px" }}>
-                            <p className="contact-hero-eyebrow">Get in touch</p>
-                            <h1 className="contact-hero-title">Let's build something together.</h1>
-                            <p className="contact-hero-sub">
-                                Thanks for taking the time to visit my site! Feel free to reach out
-                                if you have a project in mind, a research idea, or just want to connect.
+                <div className="contact-hero page-hero noise">
+                    <div className="contact-page-header">
+                        <div style={{ maxWidth: "80%", zIndex: "2" }}>
+                            <p className="section-eyebrow">Get in touch</p>
+                            <h1 className="contact-hero-title" style={{minWidth:"200px"}}>Let's build together!</h1>
+                            <p className="exp-page-sub">
+                                Thanks for visiting my site! Feel free to reach out
+                                if you have a project in mind or want to connect.
                             </p>
                         </div>
                         <LazyImg
                             imageKey="snowman"
-                            style={{ height: "400px", paddingLeft: "50px", paddingRight: "50px" }}
+                            style={{ width: "100%", maxWidth:"100px", minWidth:"140px", aspectRatio: "0.6", objectFit: "cover", objectPosition: "center top", zIndex: "1" }}
                             alt="Me building a snowman"
                         />
                     </div>

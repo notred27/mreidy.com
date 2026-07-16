@@ -1,6 +1,6 @@
 .lazyimg-wrap {
   position: relative;
-  overflow: hidden;
+  /* overflow: hidden; */
 }
 
 .lazyimg-skeleton {

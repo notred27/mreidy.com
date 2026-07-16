@@ -38,7 +38,7 @@ p {
 
 footer {
   text-align: center;
-  padding: 2rem;
+  padding: clamp(10px, 2rem, 4vw);
   margin: 0;
   font-size: smaller;
   background: var(--page-background-color) url('./assets/icons/blob-scene-haikei-footer.svg') no-repeat center center / cover;
@@ -51,20 +51,23 @@ footer {
 
 .footer-wrapper {  
   max-width: 1040px;
-  display: flex;
   justify-content: space-between;
   color: var(--faded-text-color);
   width: 100%;
-  flex-wrap: wrap;
   color: white;
+  position: relative;
 }
 
 .footer-wrapper > div:first-child {
-  align-self: flex-start;
+  position: absolute;
+  top: 0px;
+  left: 0px;
 }
 
 .footer-wrapper > div:last-child {
-  align-self: flex-end;
+  position: absolute;
+  right: 0px;
+  bottom: 0px;
 }
 
 .footer-link {

@@ -34,9 +34,7 @@ export default function Layout({ children, pageIndex }) {
 
                     </div>
                     <div>
-   <p style={{textAlign:"right"}}>© 2026 Michael Reidy. 
-                            <br/>
-                            Created with LOTS of caffeine.</p>
+
 
                         <div className="hero-links" style={{ justifyContent: "right" }}>
                             <a href="https://github.com/notred27" className="hero-icon-link" aria-label="GitHub">
@@ -53,8 +51,12 @@ export default function Layout({ children, pageIndex }) {
                             </a>
 
                         </div>
+                        <p style={{ textAlign: "right" }}>
+                            <i>Created with A LOT of caffeine.</i>
+                            <br />
+                            © 2026 Michael Reidy.
+                        </p>
 
-                     
 
                     </div>
 

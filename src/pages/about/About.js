@@ -25,39 +25,52 @@ function About() {
         <Layout pageIndex={1}>
 
             {/* ── INTRO ──────────────────────────────────────────── */}
-            <section className="about-section about-hero noise">
-                <div className="about-hero-inner">
+            <section className="about-hero page-hero noise">
+                <div className="about-page-header">
 
-                    
 
-                    <div className="about-hero-text">
+
+                    <div >
                         <p className="section-eyebrow">Who I am</p>
                         <h1 className="about-hero-name">Hi, I'm Michael.</h1>
-                        <p className="about-hero-bio">
-                            New-grad software engineer focused on full-stack development and applied ML.
-                            I spent most of college doing AI image detection research (published at
-                            IEEE BigData 2023) and proving complexity results in computational social
-                            choice through an NSF REU. On the side I built tools, apps, and games,
-                            one of which has 200+ active users.
-                        </p>
-                        <br />
-                        <p className="about-seeking">
+
+                        <p className="exp-page-sub">
                             <span className="seeking-dot" aria-hidden="true" />
-                            Open to full-time SWE roles - Boston, MA · New York, NY · Remote
+                            Open to full-time SWE roles
+
+                            <br />
+
+                            Boston, MA · New York, NY · Remote
                         </p>
-                   
+
                     </div>
 
                     <LazyImg
-                        imageKey="galla"
+                        imageKey="bench"
                         className="about-hero-photo"
-                        alt="Me building a snowman"
+                        alt="Me sitting on a bench"
                         isBackgroundFilled={false}
-                        style={{ height: "clamp(260px, 26vw, 340px)", boxShadow:"none", borderRadius:"0px", alignSelf:"flex-end"}}
+                        style={{ width: "200px", boxShadow: "none", borderRadius: "0px"}}
                     />
 
                 </div>
             </section>
+
+            <hr />
+
+
+            <section className="about-section">
+
+                <h2 className="section-title">Who Am I?</h2>
+
+                I'm a software engineer focused on full-stack development and applied ML.
+                I spent most of college doing AI image detection research (published at
+                IEEE BigData 2023) and proving complexity results in computational social
+                choice through an NSF REU. On the side I built tools, apps, and games,
+                one of which has 200+ active users.
+            </section>
+
+
 
             <hr />
 
