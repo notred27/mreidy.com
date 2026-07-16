@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 
 import useWindow from "../hooks/useWindow";
+import "./Router.css";
 
 function Router({ pageIndex }) {
     const window = useWindow();

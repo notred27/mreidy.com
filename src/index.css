@@ -15,13 +15,14 @@ code {
 
 :root {
   --page-background-color: #090C08;
-  ;
   --page-secondary-background: #090c08;
   --primary-text-color: #F2F5EA;
   --faded-text-color: #aaa;
   --secondary-text-color: #ccc8c8;
   --purple-accent: #a134d4;
+  --purple-accent-rgb: 161, 52, 212;
   --pink-accent: #ee4266;
+  --pink-accent-rgb: 238, 66, 102;
   overscroll-behavior: none;
 }
 

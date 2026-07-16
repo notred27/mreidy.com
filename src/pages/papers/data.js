@@ -51,7 +51,7 @@ export const PaperData = [
         image:"paper_placeholder.png",
         authors:["M.\xA0Chavrimootoo", "G.\xA0Erdélyi", "E.\xA0Hemaspaandra", "L.\xA0Hemaspaandra", "M.\xA0Kotler-Berkowitz", "Z.\xA0Nie", "M.\xA0Reidy", "E.\xA0Smith"],
         link:"",
-        description:["Explores teh computational complexity of partitioning candidates and voters to address current gaps in the literature.",],
+        description:["Explores the computational complexity of partitioning candidates and voters to address current gaps in the literature.",],
         appearsIn:"Currently in progress",
         location:"",
         slug:"natural-partition-models"

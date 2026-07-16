@@ -61,7 +61,7 @@ const router = createBrowserRouter([
   },
   {
     path: "/projects/:slug",
-    element:<ProjectPage />,
+    element: <ProjectPage />,
     // element: <UnderConstructionPage />,
 
   },

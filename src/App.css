@@ -1,279 +1,3 @@
-#routerLogo {
-  font-size: 2rem;
-  font-weight: 700;
-  margin: 0px;
-  text-decoration: none;
-  color: white;
-}
-
-.headerItem {
-  font-weight: 600;
-  color: #aaaaaa;
-}
-
-.headerItem:hover {
-  color: white;
-}
-
-.selectedHeaderItem {
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-color: var(--pink-accent);
-  text-decoration-thickness: 2px;
-}
-
-
-
-.headerEnd {
-  margin: 0px;
-  margin-right: 2vw;
-  margin-left: auto;
-}
-
-
-#router-header-wrapper {
-  z-index: 100;
-  top: 0;
-  color: var(--secondary-text-color);
-  background-color: var(--page-background-color);
-  padding: 0 5vw;
-  /* overflow: hidden; */  /* ← remove this */
-  align-items: center;
-  background-color: var(--page-secondary-background);
-  position: sticky;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-
-#router_header {
-  min-height: 80px;
-
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  max-width: 1040px;
-  margin: auto;
-  margin-top: 0px;
-  margin-bottom: 0px;
-
-}
-
-
-
-.routerLink {
-  color: white;
-  text-decoration: none;
-  font-size: large;
-  margin: 0px;
-  padding: 10px;
-}
-
-
-
-
-#homeHeader {
-  color: white;
-  background-color: #1F271B;
-  font-size: xx-large;
-  font-weight: 700;
-  text-align: left;
-}
-
-
-#scroll-container {
-  border: 3px solid black;
-  border-radius: 5px;
-  height: 100px;
-  overflow: hidden;
-}
-
-.scroll-text {
-
-  position: absolute;
-  top: 0px;
-  left: 0px;
-  overflow: hidden;
-  white-space: nowrap;
-  animation: bannermove 12s linear infinite;
-
-}
-
-.scroll-text2 {
-
-  -moz-transform: translateY(-200%);
-  -webkit-transform: translateY(-200%);
-  transform: translateY(-200%);
-  position: absolute;
-  top: 0px;
-  left: 0px;
-  overflow: hidden;
-  white-space: nowrap;
-  animation: bannermove2 12s linear infinite;
-
-
-}
-
-
-.projectItem {
-  width: 200px;
-  margin: 20px;
-  border-radius: 15px;
-  border: solid #1F271B 2px;
-  box-shadow: -10px 10px #EE4266;
-  min-height: 100px;
-}
-
-
-
-@keyframes bannermove {
-  0% {
-    transform: translate(0, 0);
-  }
-
-  100% {
-    transform: translate(0, 100%);
-  }
-}
-
-@keyframes bannermove2 {
-  0% {
-    transform: translate(0, -100%);
-  }
-
-  100% {
-    transform: translate(0, 0%);
-  }
-}
-
-
-.aboutItem {
-  text-align: left;
-  color: white;
-  background-color: #1F271B;
-  margin: 2vw;
-  padding: 20px;
-  border-radius: 20px;
-  box-shadow: -15px 15px #718FFB;
-  font-size: large;
-  height: fit-content;
-  min-width: 225px;
-  width: 25vw;
-}
-
-.aboutItem li {
-  list-style-position: inside;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-.homeCardContainer {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 20px;
-  justify-content: center;
-}
-
-.sectionCard {
-  margin: 0 auto;
-  width: clamp(160px, 25vw, 300px);
-  height: clamp(180px, 20vw, 300px);
-
-  /* background-color: green; */
-  text-align: center;
-  border-radius: 10px;
-  /* background-color: #212121; */
-  position: relative;
-  display: grid;
-  grid-template-rows: 1fr 1fr 1fr;
-  justify-items: center;
-
-}
-
-
-
-
-.sectionCard p {
-  /* width: 80%; */
-  font-size: clamp(0.85rem, 1.5vw, 1rem);
-}
-
-.sectionCard h2 {
-  margin-bottom: 0px;
-}
-
-.sectionCard {
-  transition: transform 0.3s ease-in-out, box-shadow 0.3s;
-}
-
-.sectionCard:hover {
-  transform: scale(1.03);
-  box-shadow: -12px 12px var(--shadow-color);
-}
-
-
-
-/* .sectionCard::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: inherit;
-  filter: blur(12px);
-  opacity: 0.2;
-  z-index: -1;
-  border-radius: inherit;
-} */
-
-
-.infoBtn {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  height: 30px;
-  gap: 5px;
-  width: fit-content;
-  position: absolute;
-  bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  /* background-color: #090C08; */
-  padding: 5px;
-  border-radius: 4px;
-  text-decoration: underline 2px;
-  transition: font-size 0.2s ease-in-out;
-}
-
-.infoBtnText {
-  margin: 0px;
-  font-weight: bolder;
-  width: fit-content;
-  justify-self: right;
-  white-space: nowrap;
-}
-
-
-.infoBtn ion-icon {
-  font-size: 20px;
-}
-
-.sectionCard:hover .infoBtn {
-  /* transform: scale(1.2); */
-  font-size: large;
-}
-
 footer {
   text-align: center;
   padding: 1rem;
@@ -284,7 +8,6 @@ footer {
   flex-grow: 1;
 }
 
-
 .main-content-container {
   max-width: 1040px;
   margin: 0px auto;
@@ -293,47 +16,10 @@ footer {
   justify-content: center;
 }
 
-@media (max-width: 800px) {
-
-
-  /* .homeCardContainer {
-    flex-direction: column;
-    align-items: center;
-  } */
-
-  .headerItem {
-    margin: 0px;
-  }
-
-  .selectedHeaderItem {
-    margin: 0px;
-
-  }
-
-
-
-  .sectionCard h2 {
-    /* margin: 2px; */
-    font-size: 1.3rem;
-    margin-bottom: 4px;
-  }
-
-  .sectionCard p {
-    margin: 2px;
-    font-size: small;
-  }
-
-
-}
-
-
-
 .noise {
   position: relative;
   overflow: hidden;
   background: linear-gradient(to right, #b8cbb8 0%, #b8cbb8 0%, #b465da 0%, #cf6cc9 33%, #ee609c 66%, #ee609c 100%);
-
-  /* background-image: linear-gradient(-20deg, #e9defa 0%, #fbfcdb 100%); */
 }
 
 .noise::before {
@@ -345,27 +31,8 @@ footer {
   opacity: 0.3;
   mix-blend-mode: soft-light;
   pointer-events: none;
-  /* z-index: -1;  */
   border-radius: inherit;
 }
-
-.gradientnoise::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url(https://grainy-gradients.vercel.app/noise.svg);
-  background-size: cover;
-  opacity: 0.3;
-  mix-blend-mode: soft-light;
-  pointer-events: none;
-  /* z-index: -1;  */
-  border-radius: inherit;
-}
-
-
-
-
-
 
 .section-title {
   font-size: clamp(1.6rem, 3vw, 2.2rem);
@@ -380,12 +47,10 @@ footer {
   text-transform: capitalize;
 }
 
-
 .noise-window {
   position: relative;
   overflow: hidden;
   background: linear-gradient(20deg, #b8cbb8 0%, #b8cbb8 0%, #b465da 0%, #cf6cc9 33%, #ee609c 66%, #ee609c 100%);
   padding: 10px;
   border-radius: 10px;
-
 }

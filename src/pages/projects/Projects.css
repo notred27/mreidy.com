@@ -1,22 +1,9 @@
-/* ─────────────────────────────────────────────────────────────
-   PROJECTS PAGE
-   Inherits from home.css / about.css:
-     .section-eyebrow, .section-title, .tech-pill
-   CSS variables from index.css:
-     --page-background-color, --page-secondary-background,
-     --primary-text-color, --pink-accent, --purple-accent
-───────────────────────────────────────────────────────────── */
-
-/* ── OUTER WRAPPER ──────────────────────────────────────────── */
-
 .proj-outer {
     max-width: 1040px;
     margin: 0 auto;
     padding: 4rem 5vw 6rem;
 }
 
-
-/* ── PAGE HEADER ────────────────────────────────────────────── */
 
 .proj-header {
     margin-bottom: 2.5rem;
@@ -37,9 +24,6 @@
     font-family: 'Work Sans', sans-serif;
     margin: 0;
 }
-
-
-/* ── TAG FILTER ─────────────────────────────────────────────── */
 
 .tag-filter-wrap {
     display: flex;
@@ -71,13 +55,10 @@
 }
 
 .tag-filter-btn.active {
-    background: rgba(187, 75, 228, 0.18);
-    border-color: rgba(187, 75, 228, 0.5);
+    background: rgba(var(--purple-accent-rgb), 0.18);
+    border-color: rgba(var(--purple-accent-rgb), 0.5);
     color: var(--purple-accent);
 }
-
-
-/* ── SECTIONS ───────────────────────────────────────────────── */
 
 .proj-section {
     margin-bottom: 4rem;
@@ -94,7 +75,6 @@
     flex-wrap: wrap;
 }
 
-/* Clear filter inline button */
 .proj-clear-btn {
     font-size: 0.72rem;
     font-weight: 700;
@@ -115,18 +95,12 @@
     border-color: var(--pink-accent);
 }
 
-
-/* ── PROJECT GRID ───────────────────────────────────────────── */
-
 .proj-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 16px;
     margin-top: 1.5rem;
 }
-
-
-/* ── PROJECT CARD ───────────────────────────────────────────── */
 
 .proj-card {
     display: flex;
@@ -141,7 +115,7 @@
 }
 
 .proj-card:hover {
-    border-color: rgba(238, 96, 156, 0.45);
+    border-color: rgba(var(--pink-accent-rgb), 0.45);
     transform: translateY(-3px);
 }
 
@@ -173,21 +147,6 @@
     flex: 1;
 }
 
-.proj-card-meta {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 20px;
-}
-
-.proj-card-year {
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: rgba(242, 245, 234, 0.35);
-    font-family: 'Montserrat', sans-serif;
-}
-
 .proj-card-title {
     font-size: 0.95rem;
     font-weight: 700;
@@ -206,27 +165,8 @@
 
 .proj-card-more {
     background: rgba(255, 255, 255, 0.04);
-    color: rgba(242, 245, 234, 0.3);
+    color: rgba(242, 245, 234, 0.5);
 }
-
-
-/* ── SPINNER (kept for any lazy img use) ────────────────────── */
-
-.spinner {
-    border: 4px solid rgba(0, 0, 0, 0.1);
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border-left-color: var(--purple-accent);
-    animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-    to { transform: rotate(360deg); }
-}
-
-
-/* ── RESPONSIVE ─────────────────────────────────────────────── */
 
 @media (max-width: 600px) {
     .proj-grid {

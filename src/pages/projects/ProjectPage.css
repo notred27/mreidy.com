@@ -1,22 +1,9 @@
-/* ─────────────────────────────────────────────────────────────
-   PROJECT PAGE
-   Inherits from home.css / about.css:
-     .section-eyebrow, .project-tag, .tech-pill
-   CSS variables from index.css:
-     --page-background-color, --page-secondary-background,
-     --primary-text-color, --pink-accent, --purple-accent
-───────────────────────────────────────────────────────────── */
-
-/* ── OUTER WRAPPER ──────────────────────────────────────────── */
-
 .pp-outer {
     max-width: 1040px;
     margin: 0 auto;
     padding: 0 5vw 6rem;
 }
 
-
-/* ── HERO ───────────────────────────────────────────────────── */
 
 .pp-hero {
     position: relative;
@@ -35,7 +22,6 @@
     display: block;
 }
 
-/* dark gradient over the image so text is readable */
 .pp-hero-fade {
     position: absolute;
     inset: 0;
@@ -90,13 +76,15 @@
 }
 
 
-/* ── BODY LAYOUT ────────────────────────────────────────────── */
-
 .pp-body {
     display: grid;
     grid-template-columns: 1fr 260px;
     gap: 3rem;
     align-items: start;
+}
+
+.pp-main {
+    min-width: 0;
 }
 
 .pp-section {
@@ -108,8 +96,6 @@
 }
 
 
-/* ── DESCRIPTION ────────────────────────────────────────────── */
-
 .pp-description {
     font-size: 0.95rem;
     line-height: 1.75;
@@ -118,9 +104,6 @@
     margin: 0.6rem 0 0;
     max-width: 600px;
 }
-
-
-/* ── HIGHLIGHTS ─────────────────────────────────────────────── */
 
 .pp-highlights {
     list-style: none;
@@ -150,14 +133,12 @@
 }
 
 
-/* ── SIDEBAR ────────────────────────────────────────────────── */
-
 .pp-sidebar {
     display: flex;
     flex-direction: column;
     gap: 1.8rem;
     position: sticky;
-    top: 80px; /* clear sticky header */
+    top: 80px;
 }
 
 .pp-sidebar-block {
@@ -171,7 +152,7 @@
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(242, 245, 234, 0.35);
+    color: rgba(242, 245, 234, 0.5);
     font-family: 'Montserrat', sans-serif;
     margin: 0;
 }
@@ -183,7 +164,7 @@
     margin: 0;
 }
 
-/* Link buttons */
+
 .pp-link-stack {
     display: flex;
     flex-direction: column;
@@ -226,7 +207,7 @@
 
 .pp-no-links {
     font-size: 0.75rem;
-    color: rgba(242, 245, 234, 0.3);
+    color: rgba(242, 245, 234, 0.5);
     font-family: 'Work Sans', sans-serif;
     font-style: italic;
 }
@@ -238,8 +219,6 @@
     gap: 6px;
 }
 
-
-/* ── PAGINATION ─────────────────────────────────────────────── */
 
 .pp-pagination {
     display: grid;
@@ -262,8 +241,12 @@
 }
 
 .pp-page-link:hover {
-    border-color: rgba(238, 96, 156, 0.4);
+    border-color: rgba(var(--pink-accent-rgb), 0.4);
     transform: translateY(-2px);
+}
+
+.pp-page-prev {
+    text-align: left;
 }
 
 .pp-page-next {
@@ -287,8 +270,6 @@
 }
 
 
-/* ── RESPONSIVE ─────────────────────────────────────────────── */
-
 @media (max-width: 740px) {
     .pp-body {
         grid-template-columns: 1fr;
@@ -297,7 +278,6 @@
 
     .pp-sidebar {
         position: static;
-        /* show links and tags inline below main content */
         flex-direction: row;
         flex-wrap: wrap;
         gap: 1.5rem;

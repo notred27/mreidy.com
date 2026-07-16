@@ -26,14 +26,6 @@ import mandel from '../../assets/projectPreview/mandel.png'
 import notes from '../../assets/projectPreview/notes.png'
 
 
-
-
-
-
-
-
-// ─── APPLICATIONS ────────────────────────────────────────────────────────────
-
 export const applications = [
     {
         path: 'urabot',

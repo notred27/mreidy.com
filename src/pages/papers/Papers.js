@@ -15,7 +15,7 @@ function Papers() {
         const isPublished = location !== "";
 
         return (
-            <div className="Paper" key={key}>
+            <div className={`Paper${!isPublished ? ' Paper--in-progress' : ''}`} key={key}>
                 <img
                     className='PaperImg'
                     alt='paper preview'
@@ -23,7 +23,7 @@ function Papers() {
                 />
 
                 <div className='PaperInfo'>
-                    <h1>{title}</h1>
+                    <h3>{title}</h3>
 
                     <h4>
                         <span className='author'>Authors</span>&nbsp;
@@ -69,6 +69,12 @@ function Papers() {
 
     return (
         <Layout pageIndex={4}>
+
+            <div className="papers-header">
+                <p className="section-eyebrow">What I've published</p>
+                <h1 className="papers-page-title">Publications</h1>
+                <p className="papers-page-sub">{PaperData.length} papers across AI-generated content detection and computational social choice.</p>
+            </div>
 
             <div className='main-content-container'>
 

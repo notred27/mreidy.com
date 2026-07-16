@@ -1,6 +1,6 @@
 import './tech-stack.css';
 
-// Using devicons CDN SVGs — all logos are free/open source
+
 const TECH = [
     // Languages
     { name: 'Python',      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg',         group: 'Languages' },

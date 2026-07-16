@@ -40,6 +40,10 @@
     padding-top: 3px;
 }
 
+.exp-body {
+    min-width: 0;
+}
+
 .exp-dates {
     font-size: 0.72rem;
     font-weight: 600;

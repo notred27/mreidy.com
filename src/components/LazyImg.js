@@ -1,53 +1,48 @@
 import { useEffect, useState } from "react";
 import { loadImage } from "../assets/loadImage";
+import "./LazyImg.css";
 
-export default function LazyImg({ imageKey, alt = "", style = {}, isBackgroundFilled = false}) {
-	const [srcs, setSrcs] = useState(null);
-	const [isFullLoaded, setIsFullLoaded] = useState(false);
+export default function LazyImg({ imageKey, alt = "", style = {}, className = "", isBackgroundFilled = false }) {
+	const [src, setSrc] = useState(null);
+	const [isLoaded, setIsLoaded] = useState(false);
 
 	useEffect(() => {
-		loadImage(imageKey).then(setSrcs).catch(console.error);
+		let cancelled = false;
+		setSrc(null);
+		setIsLoaded(false);
+
+		loadImage(imageKey)
+			.then((resolved) => {
+				if (!cancelled) setSrc(resolved);
+			})
+			.catch(console.error);
+
+		return () => {
+			cancelled = true;
+		};
 	}, [imageKey]);
 
-	const previewSrc = `/placeholder/${imageKey}-small.png`; // assumes public/placeholder/...
+	const imgClassName = [
+		"lazyimg-img",
+		isLoaded && "lazyimg-img--visible",
+		isBackgroundFilled && "noise-window",
+		className,
+	].filter(Boolean).join(" ");
 
 	return (
-		<div  style={{ position: "relative", width:"fit-content" }}>
-			{/* Blurred preview */}
-			<img
-				src={previewSrc}
-				loading="eager"
-				alt=""
-				style={{
-					...style,
-					filter: "blur(10px)",
-					opacity: isFullLoaded ? 0 : 1,
-					transition: "opacity 0.3s ease",
-					position: "absolute",
-					top: 0,
-					left: 0,
-					zIndex: 1,
-				}}
-			/>
+		<div className="lazyimg-wrap" style={style}>
+			<div className={`lazyimg-skeleton${isLoaded ? " lazyimg-skeleton--hidden" : ""}`} aria-hidden="true" />
 
-			{/* Full image */}
-			{srcs && (
-
+			{src && (
 				<img
-					src={srcs}
+					src={src}
 					alt={alt}
 					loading="lazy"
-					onLoad={() => setIsFullLoaded(true)}
-					style={{
-						...style,
-						opacity: isFullLoaded ? 1 : 0,
-						transition: "opacity 0.4s ease",
-						zIndex: 2,
-		
-					}}
-					className={isBackgroundFilled ? "noise-window" : ""}
+					decoding="async"
+					onLoad={() => setIsLoaded(true)}
+					style={style}
+					className={imgClassName}
 				/>
-
 			)}
 		</div>
 	);

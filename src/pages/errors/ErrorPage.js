@@ -6,7 +6,7 @@ function ErrorPage() {
     return (
         <Layout pageIndex={-1}>
             <h1 className='errorcodeText'>404</h1>
-            <h1 className='errorcodeSubtitle'>Whoops, looks like something went wrong...</h1>
+            <p className='errorcodeSubtitle'>Whoops, looks like something went wrong...</p>
         </Layout>
     );
 }

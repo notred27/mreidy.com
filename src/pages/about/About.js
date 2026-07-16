@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import Layout from '../../components/Layout.js';
@@ -22,8 +21,6 @@ import './about.css';
 
 
 function About() {
-    const [isShowingAwards, setIsShowingAwards] = useState(false);
-
     return (
         <Layout pageIndex={1}>
 
@@ -55,47 +52,9 @@ function About() {
                             <span className="seeking-dot" aria-hidden="true" />
                             Open to full-time SWE roles - Boston, MA · New York, NY · Remote
                         </p>
-                    </div>
-                </div>
-            </section>
-
-            <hr />
-
-            {/* ── AREAS OF INTEREST ──────────────────────────────── */}
-            <section className="about-section">
-                <p className="section-eyebrow">What drives me</p>
-                <h2 className="section-title">Areas of interest</h2>
-
-                <div className="areas-grid">
-                    <div className="area-card">
-                        <span className="area-title">Applied Machine Learning</span>
-                        <p className="area-desc">
-                            Built AIGC detection classifiers achieving above-human accuracy,
-                            published at IEEE BigData 2023. Fine-tuned transformer models
-                            for real-time bot detection with 85% accuracy on 37k+ tweets.
-                        </p>
-                    </div>
-                    <div className="area-card">
-                        <span className="area-title">Full-Stack Development</span>
-                        <p className="area-desc">
-                            Shipped production apps used by 200+ people from a Riot-approved
-                            League of Legends stats platform to freelance client sites with
-                            SEO optimization and analytics pipelines.
-                        </p>
-                    </div>
-                    <div className="area-card">
-                        <span className="area-title">Game Development</span>
-                        <p className="area-desc">
-                            Technical lead at Waffle Works Games, building narrative systems
-                            in Godot and Unreal Engine 5. Four-time hackathon winner across
-                            DandyHacks and Excalibur Game Jam.
-                        </p>
-                    </div>
-                    <div className="area-card">
-                        <span className="area-title">Systems & Architecture</span>
-                        <p className="area-desc">
-                            Designed TCP/IP file transfer tools, containerized ML backends
-                            with Docker, and built persistent Discord bots with SQLite.
+                        <br />
+                        <p className="about-seeking">
+                            U.S. citizen - No visa sponsorship required
                         </p>
                     </div>
                 </div>
@@ -185,40 +144,47 @@ function About() {
 
 
 
-            {/* ── CAMPUS LIFE ────────────────────────────────────── */}
+            {/* ── OUTSIDE THE CLASSROOM ────────────────────────────── */}
             <section className="about-section">
                 <p className="section-eyebrow">Beyond the classroom</p>
-                <h2 className="section-title">Campus life</h2>
+                <h2 className="section-title">Life outside of code</h2>
                 <p className="about-body-text">
                     I was part of the <span className="accent-purple">Music Interest Floor</span> and the{' '}
                     <span className="accent-blue">Rochester Design Hub</span> — two communities that shaped
-                    how I think about creativity and collaboration.
+                    how I think about creativity and collaboration. Outside of that, I'm usually:
                 </p>
 
-                <div className="photo-row">
-                    <figure className="photo-figure">
+                <ul className="hobbies-list">
+                    <li>Listening to music — especially Jazz &amp; Indie Pop</li>
+                    <li>Reading sci-fi books</li>
+                    <li>Creating art: sketches, 3D models, UI layouts</li>
+                    <li>Building side projects for my friends and me to use</li>
+                </ul>
 
+                <div className="photo-row" style={{ marginTop: '2rem' }}>
+                    <figure className="photo-figure">
                         <LazyImg imageKey="people"
                             className="photo-img"
                             isBackgroundFilled={true}
-
                             alt="Friends and I in the snow"
                             style={{ width: "clamp(200px, 26vw, 340px)", height: "clamp(200px, 26vw, 340px)" }}
                         />
-
                     </figure>
                     <figure className="photo-figure">
-
-
                         <LazyImg imageKey="people2"
                             className="photo-img"
                             isBackgroundFilled={true}
-
                             alt="Music Interest floor formal"
                             style={{ width: "clamp(200px, 26vw, 340px)", height: "clamp(200px, 26vw, 340px)" }}
                         />
-
-
+                    </figure>
+                    <figure className="photo-figure">
+                        <LazyImg imageKey="out"
+                            className="photo-img"
+                            isBackgroundFilled={true}
+                            alt="3D render I made"
+                            style={{ width: "clamp(200px, 26vw, 340px)", height: "clamp(200px, 26vw, 340px)" }}
+                        />
                     </figure>
                 </div>
             </section>
@@ -268,28 +234,6 @@ function About() {
                         />
                         <figcaption className="photo-caption">Excalibur Game Jam 2025 — Flame's Legacy</figcaption>
                     </figure>
-                </div>
-            </section>
-
-            <hr />
-
-            {/* ── PERSONAL ───────────────────────────────────────── */}
-            <section className="about-section about-personal">
-                <div className="about-personal-inner">
-                    <LazyImg imageKey="out" className="about-personal-photo" alt="3D render I made"
-                        style={{ height: "clamp(260px, 26vw, 340px)" }}
-                        isBackgroundFilled={true}
-                    />
-                    <div>
-                        <p className="section-eyebrow">Outside of work</p>
-                        <h2 className="section-title" style={{ marginTop: '0.3rem' }}>Hobbies &amp; interests</h2>
-                        <ul className="hobbies-list">
-                            <li>Listening to music — especially Jazz &amp; Indie Pop</li>
-                            <li>Reading sci-fi books</li>
-                            <li>Creating art: sketches, 3D models, UI layouts</li>
-                            <li>Side projects for my friends and me to use</li>
-                        </ul>
-                    </div>
                 </div>
             </section>
 

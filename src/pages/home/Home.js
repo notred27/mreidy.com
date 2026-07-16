@@ -8,8 +8,10 @@ import linkedin from '../../assets/logos/linkedin.webp';
 import github from '../../assets/logos/github.webp';
 import orcid from '../../assets/logos/ORCID.png';
 import resumeFile from '../../assets/files/resume.pdf';
-import nn_img from '../../assets/images/nn.png';
-import pth_img from '../../assets/images/pth.png';
+import neuralNetIcon from '../../assets/icons/neural-net.svg';
+import gameControllerIcon from '../../assets/icons/game-controller.svg';
+import browserIcon from '../../assets/icons/browser.svg';
+import complexityHierarchyIcon from '../../assets/icons/complexity-hierarchy.svg';
 
 import './home.css';
 import './gradient.css';
@@ -89,6 +91,8 @@ function Home() {
                         src='/images/hero.webp'
                         alt="Michael Reidy"
                         className="hero-photo"
+                        fetchpriority="high"
+                        decoding="async"
                     />
 
                     <div className="hero-text">
@@ -97,9 +101,9 @@ function Home() {
                         <p className="hero-eyebrow">Software Engineer</p>
 
                         <p className="hero-bio">
-                            Creating everything from full-stack web apps to end-to-end AI systems.
-                            I specialize in Python, React, and Java. I'm always open to exploring new
-                            technologies to solve real problems. Feel free to reach out and connect with me!
+                            I build full-stack web apps and applied ML systems, from research
+                            prototypes to tools people actually use. Python, React, and Java
+                            are my daily drivers — I'm always chasing the next interesting problem.
                         </p>
 
                         <div className="hero-links">
@@ -139,7 +143,7 @@ function Home() {
                         linkText="Explore projects"
                         linkDir="/projects"
                         bg="gradient-purple"
-                        image={nn_img}
+                        image={neuralNetIcon}
                     />
                     <InfoCard
                         title="Game Design"
@@ -147,7 +151,7 @@ function Home() {
                         linkText="Explore games"
                         linkDir="/projects#games"
                         bg="gradient-green"
-                        // image={github}
+                        image={gameControllerIcon}
                     />
                     <InfoCard
                         title="Web Development"
@@ -155,7 +159,7 @@ function Home() {
                         linkText="Explore websites"
                         linkDir="/projects#websites"
                         bg="gradient-lime"
-                        // image={github}
+                        image={browserIcon}
                     />
                     <InfoCard
                         title="Computational Complexity"
@@ -163,7 +167,7 @@ function Home() {
                         linkText="Explore papers"
                         linkDir="/papers"
                         bg="gradient-blue"
-                        image={pth_img}
+                        image={complexityHierarchyIcon}
                     />
                 </div>
             </section>

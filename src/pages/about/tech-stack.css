@@ -1,8 +1,3 @@
-/* ─────────────────────────────────────────────────────────────
-   TECH STACK
-   Inherits: .about-section, .section-eyebrow, .section-title
-───────────────────────────────────────────────────────────── */
-
 .tech-groups {
     display: flex;
     flex-direction: column;
@@ -15,7 +10,7 @@
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(242, 245, 234, 0.35);
+    color: rgba(242, 245, 234, 0.5);
     font-family: 'Montserrat', sans-serif;
     margin: 0 0 1rem;
 }
@@ -41,7 +36,7 @@
 }
 
 .tech-icon-item:hover {
-    border-color: rgba(238, 96, 156, 0.4);
+    border-color: rgba(var(--pink-accent-rgb), 0.4);
     transform: translateY(-3px);
 }
 
@@ -52,7 +47,6 @@
     display: block;
 }
 
-/* Flask icon is white — make it visible on dark bg */
 .tech-icon-img[alt="Flask"] {
     filter: brightness(0) invert(1) opacity(0.8);
 }
@@ -66,8 +60,6 @@
     letter-spacing: 0.01em;
     line-height: 1.2;
 }
-
-/* ── RESPONSIVE ─────────────────────────────────────────────── */
 
 @media (max-width: 640px) {
     .tech-icon-item {

@@ -148,16 +148,6 @@ export default function Contact() {
 
                     {/* Sidebar */}
                     <aside className="contact-sidebar">
-                        {/* <div className="sidebar-card">
-            <p className="sidebar-card-title">Availability</p>
-            <p className="availability-text">
-              <span className="availability-dot" />
-              Open to new opportunities and collaborations.
-            </p>
-          </div> */}
-
-
-
                         <div className="sidebar-card">
                             <p className="sidebar-card-title">Find me online</p>
 
@@ -182,7 +172,7 @@ export default function Contact() {
                             </a>
 
                             <a href="https://arxiv.org/search/cs?searchtype=author&query=Reidy%2C+M" className="contact-link-row" target="_blank" rel="noreferrer">
-                                <img className="contact-link-icon" src={arxiv} />
+                                <img className="contact-link-icon" src={arxiv} alt="" />
                                 <div className="contact-link-info">
                                     <span className="contact-link-label">arXiv</span>
                                     <span className="contact-link-handle">Michael Reidy</span>
