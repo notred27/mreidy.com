@@ -61,22 +61,44 @@ function ProjectCard({ path, image, title, tags, year }) {
 // ── TAG FILTER ────────────────────────────────────────────────
 
 function TagFilter({ allTags, selectedTags, setSelectedTags }) {
+    const [isOpen, setIsOpen] = useState(false);
+
     const toggle = tag =>
         setSelectedTags(prev =>
             prev.includes(tag) ? prev.filter(t => t !== tag) : [...prev, tag]
         );
 
     return (
-        <div className="tag-filter-wrap">
-            {allTags.map(tag => (
-                <button
-                    key={tag}
-                    className={`tag-filter-btn ${selectedTags.includes(tag) ? 'active' : ''}`}
-                    onClick={() => toggle(tag)}
-                >
-                    {tag}
-                </button>
-            ))}
+        <div className="tag-filter">
+            <button
+                type="button"
+                className="tag-filter-toggle"
+                onClick={() => setIsOpen(o => !o)}
+                aria-expanded={isOpen}
+            >
+                Filter by tag
+                {selectedTags.length > 0 && (
+                    <span className="tag-filter-count">{selectedTags.length}</span>
+                )}
+                <ion-icon
+                    name="chevron-down-outline"
+                    className={`tag-filter-chevron ${isOpen ? 'is-open' : ''}`}
+                />
+            </button>
+
+            {isOpen && (
+                <div className="tag-filter-wrap">
+                    {allTags.map(tag => (
+                        <button
+                            key={tag}
+                            className={`tag-filter-btn ${selectedTags.includes(tag) ? 'active' : ''}`}
+                            onClick={() => toggle(tag)}
+                        >
+                            {tag}
+                        </button>
+                    ))}
+                </div>
+            )}
         </div>
     );
 }

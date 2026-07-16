@@ -45,7 +45,7 @@ footer {
   display: flex;
   justify-content: center;
   min-height: 240px;
-  margin-top: 160px;
+  margin-top: clamp(20px, 10dvh, 160px);
 }
 
 

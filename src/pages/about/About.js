@@ -29,13 +29,12 @@ function About() {
                 <div className="about-page-header">
 
 
-
+{/* style={{minWidth:"270px"}} */}
                     <div >
-                        <p className="section-eyebrow">Who I am</p>
-                        <h1 className="about-hero-name">Hi, I'm Michael.</h1>
+                        <p className="section-eyebrow" >Who I am</p>
+                        <h1 className="about-hero-name">Hi, I'm Michael!</h1>
 
                         <p className="exp-page-sub">
-                            <span className="seeking-dot" aria-hidden="true" />
                             Open to full-time SWE roles
 
                             <br />
@@ -50,7 +49,7 @@ function About() {
                         className="about-hero-photo"
                         alt="Me sitting on a bench"
                         isBackgroundFilled={false}
-                        style={{ width: "200px", boxShadow: "none", borderRadius: "0px"}}
+                        style={{ width: "220px", boxShadow: "none", borderRadius: "0px", marginLeft:"auto", transform:"translateY(-16px)"}}
                     />
 
                 </div>
@@ -61,7 +60,6 @@ function About() {
 
             <section className="about-section">
 
-                <h2 className="section-title">Who Am I?</h2>
 
                 I'm a software engineer focused on full-stack development and applied ML.
                 I spent most of college doing AI image detection research (published at
@@ -74,17 +72,14 @@ function About() {
 
             <hr />
 
-            {/* ── TECH STACK ─────────────────────────────────────── */}
-            <TechStack />
-
-            <hr />
+         
 
 
+{/* ── FEATURED PUBLICATION ───────────────────────────── */}
+            {/* <PublicationCallout />
 
-            {/* ── EXPERIENCE ─────────────────────────────────────── */}
-            <ExperienceSnapshot />
-
-            <hr />
+            <hr /> */}
+            
 
 
 
@@ -154,54 +149,12 @@ function About() {
 
             <hr />
 
+               {/* ── EXPERIENCE ─────────────────────────────────────── */}
+            <ExperienceSnapshot />
 
+            
 
-            {/* ── OUTSIDE THE CLASSROOM ────────────────────────────── */}
-            <section className="about-section">
-                <p className="section-eyebrow">Beyond the classroom</p>
-                <h2 className="section-title">Life outside of code</h2>
-                <p className="about-body-text">
-                    I was part of the <span className="accent-purple">Music Interest Floor</span> and the{' '}
-                    <span className="accent-blue">Rochester Design Hub</span> — two communities that shaped
-                    how I think about creativity and collaboration. Outside of that, I'm usually:
-                </p>
-
-                <ul className="hobbies-list">
-                    <li>Listening to music — especially Jazz &amp; Indie Pop</li>
-                    <li>Reading sci-fi books</li>
-                    <li>Creating art: sketches, 3D models, UI layouts</li>
-                    <li>Building side projects for my friends and me to use</li>
-                </ul>
-
-                <div className="photo-row" style={{ marginTop: '2rem' }}>
-                    <figure className="photo-figure">
-                        <LazyImg imageKey="people"
-                            className="photo-img"
-                            isBackgroundFilled={true}
-                            alt="Friends and I in the snow"
-                            style={{ width: "clamp(200px, 26vw, 340px)", height: "clamp(200px, 26vw, 340px)" }}
-                        />
-                    </figure>
-                    <figure className="photo-figure">
-                        <LazyImg imageKey="people2"
-                            className="photo-img"
-                            isBackgroundFilled={true}
-                            alt="Music Interest floor formal"
-                            style={{ width: "clamp(200px, 26vw, 340px)", height: "clamp(200px, 26vw, 340px)" }}
-                        />
-                    </figure>
-                    <figure className="photo-figure">
-                        <LazyImg imageKey="out"
-                            className="photo-img"
-                            isBackgroundFilled={true}
-                            alt="3D render I made"
-                            style={{ width: "clamp(200px, 26vw, 340px)", height: "clamp(200px, 26vw, 340px)" }}
-                        />
-                    </figure>
-                </div>
-            </section>
-
-            <hr />
+            < hr/>
 
             {/* ── HACKATHONS ─────────────────────────────────────── */}
             <section className="about-section">
@@ -251,10 +204,56 @@ function About() {
 
             <hr />
 
-            {/* ── FEATURED PUBLICATION ───────────────────────────── */}
-            <PublicationCallout />
+
+
+            {/* ── OUTSIDE THE CLASSROOM ────────────────────────────── */}
+            <section className="about-section">
+                <p className="section-eyebrow">Beyond the classroom</p>
+                <h2 className="section-title">Life outside of code</h2>
+                <p className="about-body-text">
+                    I was part of the <span className="accent-purple">Music Interest Floor</span> and the{' '}
+                    <span className="accent-blue">Rochester Design Hub</span> — two communities that shaped
+                    how I think about creativity and collaboration. Outside of that, I'm usually:
+                </p>
+
+                <ul className="hobbies-list">
+                    <li>Listening to music — especially Jazz &amp; Indie Pop</li>
+                    <li>Reading sci-fi books</li>
+                    <li>Creating art: sketches, 3D models, UI layouts</li>
+                    <li>Building side projects for my friends and I to use</li>
+                </ul>
+
+                <div className="photo-row" style={{ marginTop: '2rem' }}>
+                    <figure className="photo-figure">
+                        <LazyImg imageKey="people"
+                            className="photo-img"
+                            isBackgroundFilled={true}
+                            alt="Friends and I in the snow"
+                            style={{ width: "clamp(200px, 26vw, 340px)", height: "clamp(200px, 26vw, 340px)" }}
+                        />
+                    </figure>
+                    <figure className="photo-figure">
+                        <LazyImg imageKey="people2"
+                            className="photo-img"
+                            isBackgroundFilled={true}
+                            alt="Music Interest floor formal"
+                            style={{ width: "clamp(200px, 26vw, 340px)", height: "clamp(200px, 26vw, 340px)" }}
+                        />
+                    </figure>
+                    <figure className="photo-figure">
+                        <LazyImg imageKey="out"
+                            className="photo-img"
+                            isBackgroundFilled={true}
+                            alt="3D render I made"
+                            style={{ width: "clamp(200px, 26vw, 340px)", height: "clamp(200px, 26vw, 340px)" }}
+                        />
+                    </figure>
+                </div>
+            </section>
 
             <hr />
+
+            
 
             {/* ── CTA CARDS ──────────────────────────────────────── */}
             <section className="about-section">
