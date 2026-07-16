@@ -7,7 +7,6 @@ import { applications, websites, games } from './ProjectData.js';
 
 import './ProjectPage.css';
 
-// Determine which category a project belongs to for the back-link label
 function getCategory(project) {
 	if (applications.find(p => p.path === project.path)) return { label: 'Applications', anchor: 'applications' };
 	if (websites.find(p => p.path === project.path)) return { label: 'Websites', anchor: 'websites' };

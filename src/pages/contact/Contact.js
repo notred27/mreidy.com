@@ -68,10 +68,9 @@ export default function Contact() {
                         </div>
                         <LazyImg
                             imageKey="snowman"
-                            style={{ height: "300px", paddingLeft: "50px", paddingRight: "50px" }}
+                            style={{ height: "400px", paddingLeft: "50px", paddingRight: "50px" }}
                             alt="Me building a snowman"
                         />
-                        <div className="contact-hero-fade" aria-hidden="true" />
                     </div>
 
                 </div>

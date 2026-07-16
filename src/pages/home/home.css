@@ -2,6 +2,14 @@
     position: relative;
     overflow: hidden;
     padding-bottom: 80px;
+    min-height: 60dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-outer.noise {
+    background: var(--page-background-color) url('../../assets/icons/blob-scene-haikei.svg') no-repeat center center / cover;
 }
 
 .hero-inner {
@@ -16,13 +24,14 @@
 }
 
 .hero-photo {
-    width: clamp(260px, 26vw, 340px);
-    height: clamp(260px, 26vw, 340px);
-    border-radius: 160px;
+    width: clamp(320px, 26vw, 400px);
+    height: clamp(320px, 26vw,400px);
+    border-radius: 63% 37% 54% 46% / 43% 37% 63% 57%;
     object-fit: cover;
     object-position: center top;
     box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
     border: none;
+    background-color: #ee609c;
 }
 
 .hero-text {
@@ -118,21 +127,10 @@
 }
 
 .hero-cta:hover {
-    opacity: 0.88;
+    opacity: 0.82;
 }
 
-.hero-fade {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 20px;
-    background: linear-gradient(to bottom,
-            transparent 0%,
-            rgba(0, 0, 0, 0.15) 40%,
-            var(--page-background-color) 100%);
-    pointer-events: none;
-}
+
 
 .home-section {
     max-width: 1040px;

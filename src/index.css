@@ -19,9 +19,9 @@ code {
   --primary-text-color: #F2F5EA;
   --faded-text-color: #aaa;
   --secondary-text-color: #ccc8c8;
-  --purple-accent: #a134d4;
+  --purple-accent: #a35195;
   --purple-accent-rgb: 161, 52, 212;
-  --pink-accent: #ee4266;
+  --pink-accent: #ee609c;
   --pink-accent-rgb: 238, 66, 102;
   overscroll-behavior: none;
 }
@@ -36,21 +36,35 @@ p {
   font-family: 'Work Sans', sans-serif;
 }
 
-
 footer {
-
-  margin: 2rem 5rem;
+  text-align: center;
+  padding: 2rem;
+  margin: 0;
+  font-size: smaller;
+  background: var(--page-background-color) url('./assets/icons/blob-scene-haikei-footer.svg') no-repeat center center / cover;
   display: flex;
   justify-content: center;
+  min-height: 240px;
+  margin-top: 160px;
 }
 
-.footer-wrapper {
+
+.footer-wrapper {  
   max-width: 1040px;
   display: flex;
   justify-content: space-between;
   color: var(--faded-text-color);
   width: 100%;
   flex-wrap: wrap;
+  color: white;
+}
+
+.footer-wrapper > div:first-child {
+  align-self: flex-start;
+}
+
+.footer-wrapper > div:last-child {
+  align-self: flex-end;
 }
 
 .footer-link {

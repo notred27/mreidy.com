@@ -108,9 +108,8 @@ function Projects() {
 
     return (
         <Layout pageIndex={3}>
-            <div className="proj-outer">
-
-                {/* ── HEADER ───────────────────────────────── */}
+            {/* ── HERO ─────────────────────────────────── */}
+            <div className="proj-hero page-hero noise">
                 <div className="proj-header">
                     <p className="section-eyebrow">What I've built</p>
                     <h1 className="proj-page-title">Projects</h1>
@@ -118,6 +117,9 @@ function Projects() {
                         {allProjects.length} projects across applications, websites, and games.
                     </p>
                 </div>
+            </div>
+
+            <div className="proj-outer">
 
                 {/* ── TAG FILTER ───────────────────────────── */}
                 <TagFilter

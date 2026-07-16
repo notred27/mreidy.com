@@ -155,10 +155,12 @@ function Experience() {
 
     return (
         <Layout pageIndex={2}>
-            <div className="exp-page-header">
-                <p className="section-eyebrow">Where I've worked</p>
-                <h1 className="exp-page-title">Experience</h1>
-                <p className="exp-page-sub">{data.length} roles across research, freelance work, and game development.</p>
+            <div className="exp-hero page-hero noise">
+                <div className="exp-page-header">
+                    <p className="section-eyebrow">Where I've worked</p>
+                    <h1 className="exp-page-title">Experience</h1>
+                    <p className="exp-page-sub">{data.length} roles across research, freelance work, and game development.</p>
+                </div>
             </div>
             <div className="timeline-container">
                 {Object.entries(groupedData)

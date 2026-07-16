@@ -49,7 +49,7 @@ const LATEST_PROJECTS = [
         techs: ['Python', 'SQLite', 'Docker'],
         href: '/projects/mtg-bot',
     },
-    
+
 ];
 
 
@@ -87,6 +87,7 @@ function Home() {
             <div className="hero-outer noise">
                 <div className="hero-inner" ref={heroRef}>
 
+
                     <img
                         src='/images/hero.webp'
                         alt="Michael Reidy"
@@ -107,6 +108,12 @@ function Home() {
                         </p>
 
                         <div className="hero-links">
+                            <Link to="/about" className="hero-cta">
+                                Learn More →
+                            </Link>
+                            {/* <Link to="/about" className="hero-cta">
+                                Learn More →
+                            </Link> */}
                             <a href="https://github.com/notred27" className="hero-icon-link" aria-label="GitHub">
                                 <img src={github} alt="" className="hero-icon-img" />
                             </a>
@@ -119,15 +126,12 @@ function Home() {
                             <a href={resumeFile} className="hero-icon-link" aria-label="Resume">
                                 <ion-icon name="document-text-outline" style={{ fontSize: '24px', color: 'white' }} />
                             </a>
-                            <Link to="/about" className="hero-cta">
-                                Learn More →
-                            </Link>
+
                         </div>
                     </div>
-                </div>
 
-                {/* Fade hero into page background */}
-                <div className="hero-fade" aria-hidden="true" />
+
+                </div>
             </div>
 
 

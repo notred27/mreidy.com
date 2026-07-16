@@ -13,10 +13,14 @@ h3 {
     font-weight: 600;
 }
 
+.papers-hero.noise {
+    background: var(--page-background-color) url('../../assets/icons/publications-blob.svg') no-repeat center center / cover;
+}
+
 .papers-header {
     max-width: 1040px;
     margin: 0 auto;
-    padding: 4rem 5vw 0;
+    width: 100%;
 }
 
 .papers-page-title {

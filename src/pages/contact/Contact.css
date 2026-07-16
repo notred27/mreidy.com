@@ -14,6 +14,10 @@
   background: linear-gradient(135deg, #b465da 0%, #cf6cc9 33%, #ee609c 66%, #ff6b6b 100%);
 }
 
+.contact-hero.noise {
+    background: var(--page-background-color) url('../../assets/icons/contact-blob.svg') no-repeat center center / cover;
+}
+
 .contact-hero-inner {
   display: flex;
   flex-direction: row;

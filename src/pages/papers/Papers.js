@@ -70,10 +70,12 @@ function Papers() {
     return (
         <Layout pageIndex={4}>
 
-            <div className="papers-header">
-                <p className="section-eyebrow">What I've published</p>
-                <h1 className="papers-page-title">Publications</h1>
-                <p className="papers-page-sub">{PaperData.length} papers across AI-generated content detection and computational social choice.</p>
+            <div className="papers-hero page-hero noise">
+                <div className="papers-header">
+                    <p className="section-eyebrow">What I've published</p>
+                    <h1 className="papers-page-title">Publications</h1>
+                    <p className="papers-page-sub">{PaperData.length} papers across AI-generated content detection and computational social choice.</p>
+                </div>
             </div>
 
             <div className='main-content-container'>

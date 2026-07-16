@@ -1,12 +1,17 @@
 .proj-outer {
     max-width: 1040px;
     margin: 0 auto;
-    padding: 4rem 5vw 6rem;
+    padding: 3rem 5vw 6rem;
 }
 
+.proj-hero.noise {
+    background: var(--page-background-color) url('../../assets/icons/projects-blob.svg') no-repeat center center / cover;
+}
 
 .proj-header {
-    margin-bottom: 2.5rem;
+    max-width: 1040px;
+    margin: 0 auto;
+    width: 100%;
 }
 
 .proj-page-title {

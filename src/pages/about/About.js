@@ -25,17 +25,10 @@ function About() {
         <Layout pageIndex={1}>
 
             {/* ── INTRO ──────────────────────────────────────────── */}
-            <section className="about-section about-hero">
+            <section className="about-section about-hero noise">
                 <div className="about-hero-inner">
 
-                    <LazyImg
-                        imageKey="galla"
-                        className="about-hero-photo"
-                        alt="Me building a snowman"
-                        isBackgroundFilled={true}
-                        style={{ height: "clamp(260px, 26vw, 340px)" }}
-                    />
-
+                    
 
                     <div className="about-hero-text">
                         <p className="section-eyebrow">Who I am</p>
@@ -52,11 +45,17 @@ function About() {
                             <span className="seeking-dot" aria-hidden="true" />
                             Open to full-time SWE roles - Boston, MA · New York, NY · Remote
                         </p>
-                        <br />
-                        <p className="about-seeking">
-                            U.S. citizen - No visa sponsorship required
-                        </p>
+                   
                     </div>
+
+                    <LazyImg
+                        imageKey="galla"
+                        className="about-hero-photo"
+                        alt="Me building a snowman"
+                        isBackgroundFilled={false}
+                        style={{ height: "clamp(260px, 26vw, 340px)", boxShadow:"none", borderRadius:"0px", alignSelf:"flex-end"}}
+                    />
+
                 </div>
             </section>
 

@@ -1,8 +1,4 @@
-footer {
-  text-align: center;
-  padding: 1rem;
-  font-size: smaller;
-}
+
 
 .growToEnd {
   flex-grow: 1;
@@ -16,7 +12,7 @@ footer {
   justify-content: center;
 }
 
-.noise {
+/* .noise {
   position: relative;
   overflow: hidden;
   background: linear-gradient(to right, #b8cbb8 0%, #b8cbb8 0%, #b465da 0%, #cf6cc9 33%, #ee609c 66%, #ee609c 100%);
@@ -32,7 +28,7 @@ footer {
   mix-blend-mode: soft-light;
   pointer-events: none;
   border-radius: inherit;
-}
+} */
 
 .section-title {
   font-size: clamp(1.6rem, 3vw, 2.2rem);
@@ -53,4 +49,17 @@ footer {
   background: linear-gradient(20deg, #b8cbb8 0%, #b8cbb8 0%, #b465da 0%, #cf6cc9 33%, #ee609c 66%, #ee609c 100%);
   padding: 10px;
   border-radius: 10px;
+}
+
+/* Standardized secondary-page hero banner — shared by Experience, Projects,
+   and Papers so their hero heights match exactly. Each page supplies its
+   own background-image via a `.<page>-hero.noise` rule in its own CSS. */
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  min-height: 240px;
+  display: flex;
+  align-items: center;
+  padding: 3rem 5vw;
 }
