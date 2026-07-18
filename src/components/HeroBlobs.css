@@ -1,0 +1,44 @@
+.hero-blob-scene {
+    position: absolute;
+    top: -10%;
+    left: -10%;
+    width: 120%;
+    height: 120%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.hero-blob {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    will-change: transform;
+}
+
+.hero-blob-1 { animation: heroBlobDriftA 24s ease-in-out infinite; }
+.hero-blob-2 { animation: heroBlobDriftB 20s ease-in-out infinite; animation-delay: -6s; }
+.hero-blob-3 { animation: heroBlobDriftC 16s ease-in-out infinite; animation-delay: -3s; }
+.hero-blob-4 { animation: heroBlobDriftB 26s ease-in-out infinite; animation-delay: -12s; }
+.hero-blob-5 { animation: heroBlobDriftA 22s ease-in-out infinite; animation-delay: -8s; }
+.hero-blob-6 { animation: heroBlobDriftC 18s ease-in-out infinite; animation-delay: -10s; }
+
+@keyframes heroBlobDriftA {
+    0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+    50% { transform: translate(-16px, 12px) rotate(3deg) scale(1.03); }
+}
+
+@keyframes heroBlobDriftB {
+    0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+    50% { transform: translate(14px, -14px) rotate(-4deg) scale(1.02); }
+}
+
+@keyframes heroBlobDriftC {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-10px, -8px) scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-blob {
+        animation: none;
+    }
+}

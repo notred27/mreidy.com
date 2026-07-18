@@ -273,7 +273,7 @@ function About() {
                         desc="AI detection, computational social choice, and critiques."
                         linkText="Explore papers"
                         linkDir="/papers"
-                        bg="gradient-green"
+                        bg="gradient-navy"
                     />
                 </div>
             </section>

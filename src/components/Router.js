@@ -33,9 +33,9 @@ function Router({ pageIndex }) {
                     </>
                     :
                     <>
-                        <ion-icon name="menu-outline" style={{ fontSize: "40px", marginRight: "20px" }} onClick={toggleMenu}></ion-icon>
+                        <ion-icon name="menu-outline" className="menu-icon" onClick={toggleMenu}></ion-icon>
                         {isDropped &&
-                            <div style={{ position: "absolute", top: "60px", right: "20px", backgroundColor: "black", borderRadius: "10px", padding: "10px", zIndex: 1000 }}>
+                            <div className="mobile-menu-dropdown">
                                 <Link className="routerLink" to={'/'}><h4 id="home" className={`${pageIndex === 0 ? "selectedHeaderItem" : "headerItem"}`}>Home</h4></Link>
                                 <Link className="routerLink" to={'/about'}><h4 id="about" className={`${pageIndex === 1 ? "selectedHeaderItem" : "headerItem"}`}>About Me</h4></Link>
                                 <Link className="routerLink" to={'/experience'}><h4 id="experience" className={`${pageIndex === 2 ? "selectedHeaderItem" : "headerItem"}`}>Professional Experience</h4></Link>

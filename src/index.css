@@ -23,11 +23,15 @@ code {
   --purple-accent-rgb: 161, 52, 212;
   --pink-accent: #ee609c;
   --pink-accent-rgb: 238, 66, 102;
+  --navy-accent: #212c4f;
+  --navy-accent-rgb: 33, 44, 79;
   overscroll-behavior: none;
 }
 
 body {
   background-color: var(--page-background-color);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M19 19L29 29M29 19L19 29' stroke='rgba(255,255,255,0.06)' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: repeat;
   color: var(--primary-text-color);
 
 }
@@ -44,7 +48,7 @@ footer {
   background: var(--page-background-color) url('./assets/icons/blob-scene-haikei-footer.svg') no-repeat center center / cover;
   display: flex;
   justify-content: center;
-  min-height: 240px;
+  min-height: 100px;
   margin-top: clamp(20px, 10dvh, 160px);
 }
 
