@@ -28,18 +28,12 @@ function About() {
             <section className="about-hero page-hero noise">
                 <div className="about-page-header">
 
-
-{/* style={{minWidth:"270px"}} */}
-                    <div >
-                        <p className="section-eyebrow" >Who I am</p>
+                    <div>
+                        <p className="section-eyebrow">Who I am</p>
                         <h1 className="about-hero-name">Hi, I'm Michael!</h1>
 
                         <p className="exp-page-sub">
-                            Open to full-time SWE roles
-
-                            <br />
-
-                            Boston, MA · New York, NY · Remote
+                            New York, NY
                         </p>
 
                     </div>
@@ -49,7 +43,7 @@ function About() {
                         className="about-hero-photo"
                         alt="Me sitting on a bench"
                         isBackgroundFilled={false}
-                        style={{ width: "220px", boxShadow: "none", borderRadius: "0px", marginLeft:"auto", transform:"translateY(-16px)"}}
+                        style={{ width: "220px", boxShadow: "none", borderRadius: "0px", marginLeft: "auto", transform: "translateY(-16px)" }}
                     />
 
                 </div>
@@ -59,13 +53,15 @@ function About() {
 
 
             <section className="about-section">
-
-
-                I'm a software engineer focused on full-stack development and applied ML.
-                I spent most of college doing AI image detection research (published at
-                IEEE BigData 2023) and proving complexity results in computational social
-                choice through an NSF REU. On the side I built tools, apps, and games,
-                one of which has 200+ active users.
+                <p className="section-eyebrow">The short version</p>
+                <h2 className="section-title">About me</h2>
+                <p className="about-body-text">
+                    I'm a software engineer with a focus on <strong className="bio-highlight">full-stack development</strong> and{' '}
+                    <strong className="bio-highlight">applied ML</strong>. I spent most of college doing both AI image
+                    detection research (published at <strong className="bio-highlight">IEEE BigData 2023</strong>) and
+                    proving complexity results in computational social choice through an NSF REU. On the side I
+                    build tools, apps, and games with my friends, one of which has <strong className="bio-highlight">200+ active users</strong>.
+                </p>
             </section>
 
 
