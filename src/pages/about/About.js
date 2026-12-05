@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 
 import Layout from '../../components/Layout.js';
-import InfoCard from '../home/InfoCard.js';
 import LazyImg from '../../components/LazyImg.js';
 
 import ExperienceSnapshot from './ExperienceSnapshot.js';
@@ -14,6 +13,8 @@ import trisImg from '../../assets/projectPreview/tris-logo.png';
 import turingImg from '../../assets/projectPreview/tt.png';
 import pressureImg from '../../assets/projectPreview/under-pressure.gif';
 import flameImg from '../../assets/projectPreview/flame-gif.gif';
+import revolutionImg from '../../assets/thumbs/revolution.webp';
+import outOfSignalImg from '../../assets/thumbs/out-of-signal.webp';
 
 import './about.css';
 
@@ -37,19 +38,34 @@ function About() {
             <section className="section">
                 <h2 className="section-title">The short version</h2>
                 <p className="body-text">
-                    I'm a full-time software engineer at <strong>Fora Travel</strong> and a member of the game company{' '}
-                    <strong>Waffle Works Games</strong>, with a focus on <strong>full-stack development</strong> and{' '}
-                    <strong>applied ML</strong>. I spent most of college doing both AI image
-                    detection research (published at <strong>IEEE BigData 2023</strong>) and
-                    proving complexity results in computational social choice through an NSF REU. On the side I
-                    build tools, apps, and games with my friends, one of which has <strong>over 6.2k sign-ups</strong>.
+                    I'm a software engineer at <strong>Fora Travel</strong> in New York, where I build full-stack
+                    websites and internal tooling.
+                </p>
+                <p className="body-text">
+                    I got into computer science as a kid, through video games and LEGO robotics. At the University of
+                    Rochester I followed that into research: spotting AI-generated images from the traces camera sensors
+                    leave behind, and working out how hard it is to rig an election.
+                </p>
+                <p className="body-text">
+                    I still love making things people can play with. I lead development at <strong>Waffle Works Games</strong>,
+                    and I started <Link className="text-link" to="/projects/rifting-wrapped">Rifting Wrapped</Link> as a
+                    side project for friends. It spread through local shares and has passed <strong>6.2k sign-ups</strong>.
                 </p>
             </section>
+
+
+            {/* ── EXPERIENCE ─────────────────────────────────────── */}
+            <ExperienceSnapshot />
 
 
             {/* ── EDUCATION ──────────────────────────────────────── */}
             <section className="section">
                 <h2 className="section-title">Education</h2>
+                <p className="body-text">
+                    My research covered detecting AI-generated images, with a first-author paper at IEEE BigData 2023, and
+                    electoral control through an NSF REU, where I co-authored three peer-reviewed critiques.{' '}
+                    <Link className="text-link" to="/papers">Read my publications</Link>
+                </p>
 
                 <div className="education-card">
                     <div className="education-card-logo">
@@ -69,31 +85,37 @@ function About() {
                         </div>
 
 
-                        <div>
+                        <div className="award-list">
                             {[
                                 {
                                     logo: pbkLogo,
                                     alt: 'Phi Beta Kappa logo',
                                     title: 'Phi Beta Kappa',
-                                    desc: "America's most prestigious honor society — awarded as one of UR's top 2025 graduates.",
+                                    desc: "Elected as one of the University of Rochester's top 2025 graduates",
                                 },
                                 {
                                     logo: urLogo,
                                     alt: 'UR logo',
                                     title: 'Excellence in Undergraduate Research Award',
-                                    desc: 'Awarded for significant research achievements including publications and conference presentations.',
+                                    desc: 'For research publications and conference presentations',
                                 },
                                 {
                                     logo: urLogo,
                                     alt: 'UR logo',
                                     title: 'Undergraduate Research Grant',
-                                    desc: 'Funded the publication of an IEEE paper on deep learning for AI content detection.',
+                                    desc: 'Funded publication of my IEEE paper on detecting AI-generated images',
                                 },
                                 {
                                     logo: urLogo,
                                     alt: 'UR logo',
                                     title: 'Xerox Technology Scholarship',
-                                    desc: 'Awarded for excellence and passion in information technology and computer science.',
+                                    desc: 'For excellence and passion in computer science and information technology',
+                                },
+                                {
+                                    logo: urLogo,
+                                    alt: 'UR logo',
+                                    title: "Dean's List",
+                                    desc: 'All eight semesters',
                                 },
                             ].map(award => (
                                 <div className="award-item" key={award.title}>
@@ -110,43 +132,45 @@ function About() {
             </section>
 
 
-
-               {/* ── EXPERIENCE ─────────────────────────────────────── */}
-            <ExperienceSnapshot />
-
             {/* ── HACKATHONS ─────────────────────────────────────── */}
             <section className="section">
-                <h2 className="section-title">Games I've built</h2>
+                <h2 className="section-title">Hackathons and game jams</h2>
                 <p className="body-text">
-                    I regularly competed in hackathons with friends, racking up four first-place finishes.
+                    I build games against the clock with friends, with four first-place finishes so far.
                 </p>
 
                 <div className="game-grid">
                     {[
-                        { href: '/projects/two-tris', img: trisImg, alt: '2-Tris', event: "Dandyhacks '22", name: '2-Tris', awards: ['1st Place — Entertainment Track', 'Best UI/UX'] },
-                        { href: '/projects/turing-trouble', img: turingImg, alt: 'Turing Trouble', event: "Dandyhacks '23", name: 'Turing Trouble', awards: ['1st Place — Entertainment Track'] },
-                        { href: '/projects/under-pressure', img: pressureImg, alt: 'Under Pressure', event: "Dandyhacks '24", name: 'Under Pressure', awards: ['1st Place — Entertainment Track', '1st Place Overall'] },
+                        { href: '/projects/two-tris', img: trisImg, alt: '2-Tris', event: "DandyHacks '22", name: '2-Tris', awards: ['1st Place — Entertainment Track', 'Best UI/UX'] },
+                        { href: '/projects/turing-trouble', img: turingImg, alt: 'Turing Trouble', event: "DandyHacks '23", name: 'Turing Trouble', awards: ['1st Place — Entertainment Track'] },
+                        { href: '/projects/under-pressure', img: pressureImg, alt: 'Under Pressure', event: "DandyHacks '24", name: 'Under Pressure', awards: ['1st Place — Entertainment Track', '1st Place Overall'] },
                         { href: '/projects/flames-legacy', img: flameImg, alt: "Flame's Legacy", event: "Excalibur '25", name: "Flame's Legacy", awards: ['1st Place Overall'] },
+                        { href: '/projects/revolution', img: revolutionImg, alt: 'Revolution', event: "GMTK Game Jam '26", name: 'Revolution', role: 'Lead programmer' },
+                        { href: '/projects/out-of-signal', img: outOfSignalImg, alt: 'Out of Signal', event: "thatgamejam '26", name: 'Out of Signal', role: 'Lead programmer' },
                     ].map(g => (
                         <Link to={g.href} className="game-card" key={g.name}>
                             <img loading="lazy" src={g.img} alt={g.alt} className="game-card-img" />
                             <div className="game-card-body">
                                 <span className="meta">{g.event}</span>
                                 <h3 className="game-card-title">{g.name}</h3>
-                                <ul className="game-card-awards">
-                                    {g.awards.map(a => <li key={a}><ion-icon name="trophy-outline" />{a}</li>)}
-                                </ul>
+                                {g.awards ? (
+                                    <ul className="game-card-awards">
+                                        {g.awards.map(a => <li key={a}><ion-icon name="trophy-outline" />{a}</li>)}
+                                    </ul>
+                                ) : (
+                                    <p className="game-card-role">{g.role}</p>
+                                )}
                             </div>
                         </Link>
                     ))}
                 </div>
 
-                <div className="photo-row">
+                <div className="photo-row photo-row--team">
                     <figure className="photo-figure">
-                        <LazyImg imageKey="hackathon" className="photo-img" alt="Dandyhacks 2023 Team"
+                        <LazyImg imageKey="hackathon" className="photo-img" alt="DandyHacks 2022 team showing 2-Tris"
                             isBackgroundFilled={true}
                         />
-                        <figcaption className="photo-caption">Dandyhacks 2023 — Turing Trouble</figcaption>
+                        <figcaption className="photo-caption">DandyHacks 2022 — 2-Tris</figcaption>
                     </figure>
                     <figure className="photo-figure">
                         <LazyImg imageKey="xcal" className="photo-img" alt="Excalibur Game Jam Team"
@@ -165,32 +189,46 @@ function About() {
             <section className="section">
                 <h2 className="section-title">Life outside of code</h2>
                 <p className="body-text">
-                    I was part of the <strong>Music Interest Floor</strong> and the{' '}
-                    <strong>Rochester Design Hub</strong> — two communities that shaped
-                    how I think about creativity and collaboration. Outside of that, I'm usually:
+                    At Rochester I was part of the <strong>Music Interest Floor</strong> and the{' '}
+                    <strong>Rochester Design Hub</strong>, two communities that shaped how I think about creativity and
+                    collaboration. I'm also an <strong>Eagle Scout</strong>.
                 </p>
 
-                <ul className="hobbies-list">
-                    <li>Listening to music — especially Jazz &amp; Indie Pop</li>
-                    <li>Reading sci-fi books</li>
-                    <li>Creating art: sketches, 3D models, UI layouts</li>
-                    <li>Building side projects for my friends and I to use</li>
-                </ul>
+                <dl className="interests">
+                    <div>
+                        <dt>Listening to</dt>
+                        <dd>Nujabes, Clark Rainbow, Malcolm Todd, Een Glish, Radiohead and Steely Dan</dd>
+                    </div>
+                    <div>
+                        <dt>Favorite reads</dt>
+                        <dd>Jeff VanderMeer's Southern Reach series, starting with <cite>Annihilation</cite>, and Frank Herbert's <cite>Dune</cite> series</dd>
+                    </div>
+                    <div>
+                        <dt>Reading now</dt>
+                        <dd>Isaac Asimov's <cite>Foundation</cite> series and William Gibson's <cite>Neuromancer</cite> books</dd>
+                    </div>
+                    <div>
+                        <dt>Making</dt>
+                        <dd>Sketches, 3D models and UI layouts</dd>
+                    </div>
+                </dl>
 
-                <div className="photo-row">
+                <div className="photo-row photo-row--square">
                     <figure className="photo-figure">
                         <LazyImg imageKey="people"
                             className="photo-img"
                             isBackgroundFilled={true}
-                            alt="Friends and I in the snow"
+                            alt="Friends and me in the snow"
                         />
+                        <figcaption className="photo-caption">With friends in the snow</figcaption>
                     </figure>
                     <figure className="photo-figure">
                         <LazyImg imageKey="people2"
                             className="photo-img"
                             isBackgroundFilled={true}
-                            alt="Music Interest floor formal"
+                            alt="Music Interest Floor formal"
                         />
+                        <figcaption className="photo-caption">Music Interest Floor formal</figcaption>
                     </figure>
                     <figure className="photo-figure">
                         <LazyImg imageKey="out"
@@ -198,6 +236,7 @@ function About() {
                             isBackgroundFilled={true}
                             alt="3D render I made"
                         />
+                        <figcaption className="photo-caption">A 3D render I made</figcaption>
                     </figure>
                 </div>
             </section>
@@ -206,23 +245,16 @@ function About() {
 
             
 
-            {/* ── CTA CARDS ──────────────────────────────────────── */}
+            {/* ── CONTACT ────────────────────────────────────────── */}
             <section className="section">
-                <h2 className="section-title">What I've made</h2>
-
-                <div className="passion-grid">
-                    <InfoCard
-                        title="Projects"
-                        desc="Practical AI systems, games, tools, and more"
-                        linkText="Explore projects"
-                        linkDir="/projects"
-                    />
-                    <InfoCard
-                        title="Publications"
-                        desc="AI detection, computational social choice, and critiques"
-                        linkText="Explore papers"
-                        linkDir="/papers"
-                    />
+                <h2 className="section-title">Work with me</h2>
+                <p className="body-text">
+                    I'm glad to hear from recruiters, collaborators and clients. Tell me about a role, a website or tool
+                    you need built, or a game you want to make.
+                </p>
+                <div className="about-actions">
+                    <Link to="/contact" className="btn btn-primary">Get in touch</Link>
+                    <Link to="/projects" className="btn">See my projects</Link>
                 </div>
             </section>
 

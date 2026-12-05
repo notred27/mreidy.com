@@ -13,14 +13,14 @@
 .education-school { margin: 0 0 4px; font-size: 1.125rem; }
 .education-degree { margin: 0; font-weight: 500; }
 .education-meta { margin: 4px 0 24px; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-3); }
+.award-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; }
 .award-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-top: 1px solid var(--hairline); }
-.award-item:last-child { padding-bottom: 0; }
 .award-logo { width: 32px; height: 32px; flex-shrink: 0; border-radius: 4px; }
 .award-title { display: block; font-size: 0.9375rem; }
 .award-desc { margin: 0; font-size: 0.875rem; color: var(--text-2); }
 
 /* ── Games ──────────────────────────────────────────── */
-.game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
 .game-card { display: flex; flex-direction: column; overflow: hidden; background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; text-decoration: none; transition: background-color 150ms var(--ease), border-color 150ms var(--ease); }
 .game-card:hover { background: var(--raised); border-color: var(--hairline-strong); }
 .game-card-img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: #000; }
@@ -30,16 +30,38 @@
 .game-card-awards li { display: flex; gap: 8px; font-size: 0.8125rem; line-height: 20px; color: var(--text-2); }
 .game-card-awards ion-icon { flex-shrink: 0; margin-top: 2px; font-size: 1rem; color: var(--accent); }
 
+.game-card-role { margin: 0; font-size: 0.8125rem; line-height: 20px; color: var(--text-2); }
+
 /* ── Photos ─────────────────────────────────────────── */
 .photo-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 32px; }
 .photo-figure { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; }
 .photo-img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+/* Photos are shown whole, with cutouts standing on the bottom edge. The team photos are wide
+   and the others close to square */
+.photo-row--team .photo-img,
+.photo-row--square .photo-img { object-fit: contain; object-position: bottom; padding-bottom: 0; }
+.photo-row--team .photo-img { aspect-ratio: 2 / 1; }
+.photo-row--square .photo-img { aspect-ratio: 1; }
 .photo-caption { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-3); }
 
-.hobbies-list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding-left: 20px; color: var(--text-2); }
-.hobbies-list li::marker { color: var(--accent); }
+/* ── Interests ──────────────────────────────────────── */
+.interests { display: flex; flex-direction: column; margin: 8px 0 0; border-top: 1px solid var(--hairline); }
+.interests div { display: grid; grid-template-columns: 12.5rem 1fr; gap: 4px 24px; padding: 12px 0; border-bottom: 1px solid var(--hairline); }
+.interests dt { font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.5rem; color: var(--text-3); }
+.interests dd { margin: 0; max-width: 560px; color: var(--text-2); }
+
+.about-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
 
 @media (max-width: 760px) {
   .education-card { grid-template-columns: 1fr; gap: 24px; padding: 24px; }
   .education-logo { width: 96px; }
+}
+
+@media (max-width: 640px) {
+  .interests div { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .game-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .game-card-body { padding: 12px; }
 }

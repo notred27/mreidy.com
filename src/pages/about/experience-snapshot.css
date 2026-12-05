@@ -1,12 +1,11 @@
 .exp-list { display: flex; flex-direction: column; border-top: 1px solid var(--hairline); }
-.exp-item { display: grid; grid-template-columns: 12.5rem 1fr; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--hairline); }
+.exp-item { display: grid; grid-template-columns: 12.5rem 1fr; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--hairline); }
 .exp-meta { padding-top: 4px; }
 .exp-body { min-width: 0; }
-.exp-header { display: flex; flex-direction: column; margin-bottom: 8px; }
+.exp-header { display: flex; flex-direction: column; margin-bottom: 4px; }
 .exp-title { margin: 0; font-size: 1.125rem; }
 .exp-company { font-size: 0.875rem; color: var(--accent); }
-.exp-desc { margin: 0 0 12px; max-width: 560px; color: var(--text-2); }
-.exp-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.exp-desc { margin: 0; max-width: 560px; color: var(--text-2); }
 .exp-more { margin-top: 24px; }
 
 @media (max-width: 640px) {
