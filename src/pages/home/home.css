@@ -1,697 +1,308 @@
-.hero-outer {
-    position: relative;
-    overflow: hidden;
-    min-height: clamp(520px, calc(100dvh - 80px), 860px);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-@media (max-width: 900px) {
-    .hero-outer {
-        min-height: clamp(520px, calc(100dvh - 56px), 860px);
-    }
-}
-
-.hero-outer.noise {
-    /* background: var(--page-background-color);
-     */
-
-     background-color: #001220;
+/* ── Hero ───────────────────────────────────────────── */
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  background: var(--blob-1);
 }
 
 .hero-inner {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 48px;
-    padding: 72px 5vw 60px;
-    flex-wrap: wrap;
-    will-change: transform;
-    transition: transform 0.05s ease-out;
-    
-}
-
-.hero-photo {
-    width: clamp(240px, 26vw, 400px);
-    height: clamp(240px, 26vw,400px);
-    border-radius: 63% 37% 54% 46% / 43% 37% 63% 57%;
-    object-fit: cover;
-    object-position: center top;
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
-    border: none;
-    background-color: #ee609c;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
 }
 
 .hero-text {
-    max-width: 520px;
-    color: #f2f5ea;
-    font-family: 'Montserrat', sans-serif;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.hero-eyebrow {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.65);
-    margin: 0;
-}
-
-.hero-leadup {
-    font-size: 1rem;
-    font-weight: 700;
-    letter-spacing: 0.0em;
-    color: rgb(255, 255, 255);
-    margin: 0;
-    padding: 0;
+  container-type: inline-size; /* lets the name size itself to this column */
+  min-width: 0;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 40px 0 0; /* centers the text on the visible portrait */
 }
 
 .hero-name {
-    font-size: clamp(2.4rem, 5vw, 3.6rem);
-    font-weight: 900;
-    letter-spacing: -1.5px;
-    line-height: 1.05;
-    color: #fff;
-    margin: 0;
+  margin: 0;
+  /* "Michael Reidy" is about 7em wide, so 14cqi is the most that fits on one line */
+  font-size: min(clamp(2.5rem, 6vw, 4.25rem), 14cqi);
+  white-space: nowrap;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  color: #fff;
+}
+
+.hero-sub {
+  margin: 0;
+  max-width: 440px;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  color: var(--text);
 }
 
 .hero-stats {
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-    gap: 28px;
-    margin: 4px 0 2px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  margin: 8px 0 0;
 }
 
-.hero-stat {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    padding-right: 28px;
-    border-right: 1px solid rgba(255, 255, 255, 0.14);
+.hero-stats div { display: flex; flex-direction: column-reverse; gap: 4px; }
+
+.hero-stats dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
 }
 
-.hero-stat:last-child {
-    padding-right: 0;
-    border-right: none;
+.hero-stats dt {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-2);
 }
 
-.hero-stat-value {
-    font-size: 1.1rem;
-    font-weight: 800;
-    line-height: 1.15;
-    color: #fff;
-    font-family: 'Montserrat', sans-serif;
+/* ── Hero portrait ──────────────────────────────────── */
+.portrait {
+  position: relative;
+  align-self: end;
+  min-width: 0;
+  margin: 0;
 }
 
-.hero-stat-label {
-    font-size: 0.66rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.55);
-    font-family: 'Work Sans', sans-serif;
+/* Wider than its column because the cutout has empty margins. The top 14% of the
+   photo is empty, so it is pulled up to leave 40px above the head */
+.portrait-box {
+  position: relative;
+  width: min(580px, 124%);
+  margin: calc(40px - min(81px, 17.36%)) 0 0 -16%;
+  aspect-ratio: 1;
 }
 
-.hero-bio {
-    font-size: 0.95rem;
-    font-weight: 400;
-    line-height: 1.65;
-    color: rgba(255, 255, 255, 0.85);
-    max-width: 460px;
-    margin: 0;
-    font-family: 'Work Sans', sans-serif;
+.portrait-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.5));
 }
 
-.intro-section .hero-bio {
-    max-width: 720px;
-    color: rgba(242, 245, 234, 0.75);
-    text-align: left;
-}
-
-.intro-section .hero-bio + .hero-bio {
-    margin-top: 1rem;
-}
-
-.intro-section .hero-cta {
-    margin-top: 1.8rem;
-}
-
+/* ── Intro ──────────────────────────────────────────── */
 .intro-grid {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 2.5rem;
-    align-items: center;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding-top: 80px;
 }
 
-.intro-image .lazyimg-wrap {
-    display: block;
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    border-radius: 68% 32% 32% 68% / 62% 58% 42% 38%;
-    overflow: hidden;
-    border: 1px solid rgba(var(--navy-accent-rgb), 0.55);
+/* ── Photo with sensor window ───────────────────────── */
+.sensor-photo { margin: 0; }
+
+.sensor-box {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  background: var(--blob-2);
 }
 
-.intro-photo {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-    display: block;
-    background-color: #202b4e;
+.sensor-img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+
+.loupe {
+  position: absolute;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid #fff;
+  border-radius: 4px;
+  background: #000;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
-@media (max-width: 800px) {
-    .intro-grid {
-        grid-template-columns: 1fr;
-        gap: 1.8rem;
-    }
+.loupe:active { cursor: grabbing; }
 
-    .intro-image {
-        max-width: 280px;
-        margin: 0 auto;
-    }
+.loupe canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  filter: brightness(1.7);
+  pointer-events: none;
 }
 
-.bio-highlight {
-    color: var(--pink-accent);
-    font-weight: 700;
+.sensor-photo figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--text-2);
 }
 
-.hero-links {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-top: 6px;
-}
-
-.hero-icon-link {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.2s;
-    flex-shrink: 0;
-}
-
-.hero-icon-link:hover {
-    background: rgba(255, 255, 255, 0.25);
-}
-
-.hero-icon-img {
-    width: 22px;
-    height: 22px;
-    object-fit: contain;
-    filter: brightness(0) invert(1);
-}
-
-.hero-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: #fff;
-    color: #0d0d0d;
-    padding: 12px 26px;
-    border-radius: 8px;
-    font-size: 0.85rem;
-    font-weight: 700;
-    font-family: 'Montserrat', sans-serif;
-    text-decoration: none;
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-    max-width: fit-content;
-}
-
-.hero-cta-arrow {
-    display: inline-block;
-    transition: transform 0.2s ease;
-}
-
-.hero-cta:hover {
-    background-color: #f2f2f2;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
-    transform: translateY(-2px);
-}
-
-.hero-cta:hover .hero-cta-arrow {
-    transform: translateX(3px);
-}
-
-.hero-cta:active {
-    transform: translateY(0);
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
-}
-
-
-
-.home-section {
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 5rem 5vw;
-}
-
-
-.section-eyebrow {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--pink-accent);
-    font-family: 'Montserrat', sans-serif;
-    margin: 0 0 0.4rem;
-}
-
+/* ── Area cards ─────────────────────────────────────── */
 .passion-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 20px;
-    justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
 }
 
+.info-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  text-decoration: none;
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+}
+
+.info-card:hover { background: var(--raised); border-color: var(--hairline-strong); }
+
+.info-card-icon { width: 32px; height: 32px; object-fit: contain; margin-bottom: 8px; }
+
+.info-card h3 { margin: 0; font-size: 1.0625rem; }
+
+.info-card p { margin: 0 0 8px; font-size: 0.875rem; color: var(--text-2); }
+
+.info-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+/* ── Featured projects ──────────────────────────────── */
 .project-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    max-width: 1040px;
-    margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--hairline);
 }
 
 .project-card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-    background: var(--page-background-color);
-    border: 1px solid rgba(var(--navy-accent-rgb), 0.55);
-    border-radius: 14px;
-    padding: 1.6rem 2rem;
-    transition: border-color 0.2s, transform 0.2s;
+  display: grid;
+  grid-template-columns: 16rem 1fr;
+  grid-template-rows: repeat(4, auto) 1fr; /* spare height goes below the text */
+  column-gap: 24px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--hairline);
 }
 
-.project-card:hover {
-    border-color: rgba(var(--pink-accent-rgb), 0.45);
-    transform: translateY(-3px);
+.project-card > * { grid-column: 2; }
+.project-card > .meta { margin-bottom: 4px; }
+.project-card > .project-image { grid-column: 1; grid-row: 1 / -1; align-self: start; }
+
+.project-image { display: block; overflow: hidden; border: 1px solid var(--hairline); border-radius: 12px; }
+.project-image img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+
+.project-title { margin: 0 0 4px; font-size: 1.25rem; }
+.project-title a { text-decoration: none; transition: color 150ms var(--ease); }
+.project-title a:hover { color: var(--accent); }
+
+.project-desc { margin: 0 0 12px; max-width: 560px; color: var(--text-2); }
+
+.project-card-actions { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 16px; }
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 150ms var(--ease);
 }
 
-.project-card-main {
-    flex: 1;
-    min-width: 0;
-}
+.project-link:hover { color: var(--accent); }
 
-.project-tag {
-    display: inline-block;
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    background: rgba(var(--pink-accent-rgb), 0.12);
-    color: var(--pink-accent);
-    padding: 3px 10px;
-    border-radius: 20px;
-    margin-bottom: 0.8rem;
-    width: fit-content;
-}
-
-.project-title-link {
-    text-decoration: none;
-}
-
-.project-title {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--primary-text-color);
-    margin: 0 0 0.35rem;
-    font-family: 'Montserrat', sans-serif;
-    transition: color 0.2s;
-}
-
-.project-title-link:hover .project-title {
-    color: var(--pink-accent);
-}
-
-.project-desc {
-    font-size: 0.85rem;
-    line-height: 1.6;
-    color: rgba(242, 245, 234, 0.6);
-    margin: 0 0 1rem;
-    max-width: 560px;
-    font-family: 'Work Sans', sans-serif;
-}
-
-.project-techs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-}
-
-.project-card-actions {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-    flex-shrink: 0;
-    width: 160px;
-}
-
-.project-link-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 9px 16px;
-    border-radius: 8px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    font-family: 'Montserrat', sans-serif;
-    text-decoration: none;
-    letter-spacing: 0.02em;
-    transition: opacity 0.2s, transform 0.15s, border-color 0.2s;
-    white-space: nowrap;
-}
-
-.project-link-btn:hover {
-    opacity: 0.85;
-    transform: translateY(-1px);
-}
-
-.project-link-live {
-    background: var(--pink-accent);
-    color: #fff;
-}
-
-.project-link-github {
-    background: rgba(var(--navy-accent-rgb), 0.5);
-    border: 1px solid rgba(var(--navy-accent-rgb), 0.9);
-    color: var(--primary-text-color);
-}
-
-.project-link-details {
-    border: 1px solid rgba(var(--navy-accent-rgb), 0.9);
-    color: rgba(242, 245, 234, 0.7);
-}
-
-.tech-pill {
-    font-size: 0.68rem;
-    background: rgba(var(--navy-accent-rgb), 0.4);
-    color: rgba(242, 245, 234, 0.7);
-    padding: 3px 10px;
-    border-radius: 20px;
-    font-family: 'Work Sans', sans-serif;
-}
-
-.section-cta-row {
-    text-align: center;
-    margin-top: 2.5rem;
-}
-
-.outline-btn {
-    display: inline-block;
-    padding: 10px 28px;
-    border: 1px solid rgba(var(--navy-accent-rgb), 0.9);
-    border-radius: 6px;
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--primary-text-color);
-    text-decoration: none;
-    transition: border-color 0.2s, background 0.2s;
-    font-family: 'Montserrat', sans-serif;
-}
-
-.outline-btn:hover {
-    border-color: var(--pink-accent);
-    background: rgba(var(--pink-accent-rgb), 0.08);
-}
-
+/* ── Contact band ───────────────────────────────────── */
 .contact-band {
-    position: relative;
-    overflow: hidden;
-    margin: auto auto;
-    border-radius: 16px;
-    padding: 3.5rem 4rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-    flex-wrap: wrap;
-    max-width: 908px;
-
-    background: linear-gradient(135deg, #b465da 0%, #cf6cc9 33%, #ee609c 66%, #ff6b6b 100%);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  overflow: hidden;
+  margin-top: 48px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
 }
 
 .contact-band-text {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    align-items: center;
-    gap: 2rem;
-    flex: 1;
-    width: 100%;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 48px 0 48px 48px;
 }
 
 .contact-band-title {
-    font-size: clamp(1.4rem, 3vw, 1.9rem);
-    font-weight: 900;
-    color: #fff;
-    letter-spacing: -0.5px;
-    margin: 0 0 0.4rem;
-    font-family: 'Montserrat', sans-serif;
+  margin: 0;
+  font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+  letter-spacing: -0.02em;
+  line-height: 1.12;
 }
 
-.contact-band-sub {
-    font-size: 0.9rem;
-    color: rgba(255, 255, 255, 0.8);
-    margin: 0;
-    font-family: 'Work Sans', sans-serif;
+.contact-band-sub { margin: 0; max-width: 360px; font-size: 1rem; color: var(--text-2); }
+
+.contact-band-btn { margin-top: 16px; }
+
+/* The team stands on the bottom edge. A mosaic keeps one channel per pixel,
+   so it is brightened to make up for the lost light */
+.contact-band-photo {
+  align-self: end;
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  filter: brightness(1.7);
 }
 
-.contact-band-btn {
-    display: inline-block;
-    justify-self: end;
-    background: #fff;
-    color: #0d0d0d;
-    padding: 13px 30px;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    font-weight: 700;
-    text-decoration: none;
-    white-space: nowrap;
-    flex-shrink: 0;
-    transition: opacity 0.2s;
-    font-family: 'Montserrat', sans-serif;
+/* Side by side, the portrait sits on the left. The text stays first in the
+   markup, and stacked layouts keep it on top */
+@media (min-width: 861px) {
+  .portrait { order: -1; }
 }
 
-.contact-band-btn:hover {
-    opacity: 0.88;
+/* Narrow desktop: the text wraps taller, so the portrait grows to match it */
+@media (min-width: 861px) and (max-width: 1100px) {
+  .hero-text { gap: 20px; padding-bottom: 24px; }
+  .portrait-box { width: 134%; margin: calc(40px - 18.76%) 0 0 -19%; }
 }
 
-@media (max-width: 960px) {
-    .hero-inner {
-        flex-direction: column;
-        text-align: center;
-        padding-top: 48px;
-        gap: 28px;
-    }
-
-    .hero-text {
-        align-items: center;
-    }
-
-    .hero-bio {
-        text-align: center;
-    }
-
-    .hero-stats {
-        justify-content: center;
-        gap: 20px;
-    }
-
-    .hero-stat {
-        padding-right: 20px;
-    }
-
-    .hero-links {
-        justify-content: center;
-    }
-
-    .contact-band {
-        flex-direction: column;
-        text-align: center;
-        padding: 2.5rem 2rem;
-        margin: 0 4vw 4rem;
-    }
-
-    .contact-band-text {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-    }
-
-    .contact-band-btn {
-        justify-self: center;
-    }
-
-    .project-card {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 1.4rem;
-    }
-
-    .project-card-actions {
-        flex-direction: row;
-        width: auto;
-    }
-
-    .project-link-btn {
-        flex: 1;
-    }
+@media (max-width: 860px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 0; }
+  .hero-text { padding: 40px 0 0; }
+  .portrait-box { width: min(480px, 100% + 2 * var(--gutter)); margin: calc(24px - min(67px, 15.6%)) 0 0 50%; transform: translateX(-50%); }
+  .intro-grid { grid-template-columns: 1fr; gap: 32px; padding-top: 48px; }
+  .intro-image { width: 100%; max-width: 280px; margin: 0 auto; }
+  .contact-band { grid-template-columns: 1fr; gap: 0; }
+  .contact-band-text { padding: 48px 48px 32px; }
+  .contact-band-photo { max-width: 480px; justify-self: center; }
 }
 
 @media (max-width: 600px) {
-    .home-section {
-        padding: 3.5rem 5vw;
-    }
-
-    .project-card {
-        padding: 1.4rem;
-    }
-
-    .project-card-actions {
-        flex-direction: column;
-    }
-
-    .passion-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .card-title-row {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-    }
-
-    .contact-band {
-        margin: 0 4vw 3rem;
-        border-radius: 12px;
-    }
-}
-
-.card-link-wrapper {
-    display: block;
-    text-decoration: none;
-    color: inherit;
-}
-
-.card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    height: 200px;
-    border-radius: 8px;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    transition: transform 0.25s, background-color 1s;
-    background-color: #202b4e;
-
-    transition: transform 0.25s, background-color 1s;
-}
-
-.card:hover {
-    transform: translateY(-4px);
-    background-color: #b465da;
-}
-
-.card-image {
-    position: absolute;
-    inset: 0;
-    background-size: cover;
-    background-position: center;
-}
-
-.info-card-image-wrap {
-    width: 38px;
-    height: 38px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-
-.card-content {
-    position: relative;
-    z-index: 1;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 0 1.2rem 1.4rem;
-    /* background: rgba(9, 12, 8, 0.3); */
-    color: #fff;
-}
-
-.card-title-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 0.6rem;
-}
-
-.card-content h2 {
-    font-size: 1.05rem;
-    font-weight: 700;
-    line-height: 1.25;
-    margin: 0;
-    font-family: 'Montserrat', sans-serif;
-    color: #fff;
-}
-
-.card-desc {
-    font-size: 0.82rem;
-    line-height: 1.55;
-    color: rgba(255, 255, 255, 0.7);
-    margin: 0;
-    font-family: 'Work Sans', sans-serif;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-.card-link {
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: #fff;
-    margin: auto 0 0;
-}
-
-.card-link a {
-    color: #fff;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-}
-
-.card-link a:visited {
-    color: #fff;
-}
-
-.info-card-image {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
+  .passion-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .info-card { padding: 16px; }
+  .info-card h3 { font-size: 0.9375rem; overflow-wrap: anywhere; }
+  .project-card { grid-template-columns: 1fr; grid-template-rows: none; }
+  .project-card > *, .project-card > .project-image { grid-column: 1; grid-row: auto; }
+  .project-card > .project-image { margin-bottom: 16px; }
+  .contact-band-text { padding: 32px 24px 24px; }
 }

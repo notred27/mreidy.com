@@ -1,68 +1,47 @@
+import { useEffect, useLayoutEffect } from 'react';
 import { Link } from 'react-router-dom';
 
-import Router from "./Router";
-import ScrollToTop from './ScrollToTop.js';
+import Router, { Logo } from "./Router";
+import SocialLinks from './SocialLinks.js';
+import FooterBlobs from './FooterBlobs.js';
 
-import linkedin from '../assets/logos/linkedin.webp';
-import github from '../assets/logos/github.webp';
-import orcid from '../assets/logos/ORCID.png';
-import resumeFile from '../assets/files/resume.pdf';
+// Indexed by pageIndex; error pages fall back to the home theme
+const THEMES = ['home', 'about', 'experience', 'projects', 'papers', 'contact'];
 
-export default function Layout({ children, pageIndex }) {
+// Browser tab titles, indexed like THEMES. The home page keeps the full site title
+const TITLES = [null, 'About', 'Experience', 'Projects', 'Publications', 'Contact'];
+const SITE_TITLE = 'Michael Reidy | CS Researcher & Full-Stack Developer';
+
+export default function Layout({ children, pageIndex, title }) {
+    const theme = THEMES[pageIndex ?? 0] ?? 'home';
+
+    useLayoutEffect(() => {
+        document.documentElement.dataset.theme = theme;
+    }, [theme]);
+
+    const pageTitle = title ?? TITLES[pageIndex ?? 0];
+
+    useEffect(() => {
+        document.title = pageTitle ? `${pageTitle} · Michael Reidy` : SITE_TITLE;
+    }, [pageTitle]);
+
     return (
         <div style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
-            <ScrollToTop />
-
             <Router pageIndex={pageIndex ?? 0} />
 
             <main className='growToEnd'>
                 {children}
             </main>
 
-
             <footer>
-
-
-                <div className='footer-wrapper'>
-                    {/* <p style={{ color: 'white', fontSize: '14px', textAlign: 'center', display: 'block' }}>
-                        <Link to="/contact" className='footer-link'>Contact</Link> | <a href='https://www.linkedin.com/in/michael-p-reidy/' className='footer-link'>Linkedin</a> | <a href='https://github.com/notred27' className='footer-link'>GitHub </a>
-                    </p> */}
-
-
-                    <div>
-                        <Link to={'/'} style={{ textDecoration: "none" }}><span id="routerLogo">mReidy</span><span id="routerLogo" style={{ color: "var(--purple-accent)" }}>.</span><span id="routerLogo" style={{ fontSize: "1rem" }}>com</span></Link>
-
+                <FooterBlobs />
+                <div className="wrap footer-inner">
+                    <Link to="/" className="logo-link"><Logo /></Link>
+                    <div className="footer-side">
+                        <SocialLinks withResume />
+                        <p>Created with a lot of caffeine · © 2026 Michael Reidy</p>
                     </div>
-                    <div>
-
-
-                        <div className="hero-links" style={{ justifyContent: "right" }}>
-                            <a href="https://github.com/notred27" className="hero-icon-link" aria-label="GitHub">
-                                <img src={github} alt="" className="hero-icon-img" />
-                            </a>
-                            <a href="https://www.linkedin.com/in/michael-p-reidy/" className="hero-icon-link" aria-label="LinkedIn">
-                                <img src={linkedin} alt="" className="hero-icon-img" />
-                            </a>
-                            <a href="https://orcid.org/0009-0002-6850-032X" className="hero-icon-link" aria-label="ORCID">
-                                <img src={orcid} alt="" className="hero-icon-img" />
-                            </a>
-                            <a href={resumeFile} className="hero-icon-link" aria-label="Resume">
-                                <ion-icon name="document-text-outline" style={{ fontSize: '24px', color: 'white' }} />
-                            </a>
-
-                        </div>
-                        <p style={{ textAlign: "right" }}>
-                            <i>Created with A LOT of caffeine.</i>
-                            <br />
-                            © 2026 Michael Reidy.
-                        </p>
-
-
-                    </div>
-
                 </div>
-
-
             </footer>
         </div>
     );

@@ -5,8 +5,18 @@ function Experience() {
 
     const data = [
     {
-        start: "May 2026",
+        start: "Sep 2026",
         end: "Present",
+        jobTitle: "Software Engineer",
+        company: "Fora Travel",
+        summary: "Full-time software engineer.",
+        description: "Full-time · New York City metropolitan area · Hybrid",
+        links: [],
+        tags: [],
+    },
+    {
+        start: "May 2026",
+        end: "Sep 2026",
         jobTitle: "Freelance Software Engineer",
         company: "Independent Contractor",
         summary: "Designed, built, and deployed production web applications for clients.",
@@ -104,12 +114,12 @@ function Experience() {
             <div className="timeline-entry">
                 <div className="timeline-content">
 
-                    <span className="timeline-date">
+                    <span className="meta">
                         {data.start} — {data.end}
                     </span>
 
                     <h3 className="timeline-title">
-                        {data.jobTitle} •{' '}
+                        {data.jobTitle}
                         <span className="company">{data.company}</span>
                     </h3>
 
@@ -130,7 +140,7 @@ function Experience() {
                                     rel="noopener noreferrer"
                                     className="timeline-link"
                                 >
-                                    <ion-icon name="link-outline" style={{ fontSize: '14px' }} />
+                                    <ion-icon name="link-outline" />
                                     {link.replace(/^https?:\/\//, '')}
                                 </a>
                             ))}
@@ -138,9 +148,9 @@ function Experience() {
                     )}
 
                     {data.tags.length > 0 && (
-                        <div className="timeline-tags">
+                        <div className="tag-list timeline-tags">
                             {data.tags.map((tag, i) => (
-                                <span key={i} className="timeline-tag">
+                                <span key={i} className="tech-pill">
                                     {tag}
                                 </span>
                             ))}
@@ -155,14 +165,13 @@ function Experience() {
 
     return (
         <Layout pageIndex={2}>
-            <div className="exp-hero page-hero noise">
-                <div className="exp-page-header">
-                    <p className="section-eyebrow">Where I've worked</p>
-                    <h1 className="exp-page-title">Experience</h1>
-                    <p className="exp-page-sub">{data.length} roles across research, freelance work, and game development.</p>
+            <div className="exp-hero page-hero">
+                <div>
+                    <h1 className="page-title">Experience</h1>
+                    <p className="page-sub">{data.length} roles across software engineering, research, teaching, and game development</p>
                 </div>
             </div>
-            <div className="timeline-container">
+            <div className="section timeline-container">
                 {Object.entries(groupedData)
                     .sort((a, b) => {
                         if (a[0] === "Present") return -1;

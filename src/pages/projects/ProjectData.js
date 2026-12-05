@@ -29,7 +29,7 @@ import notes from '../../assets/projectPreview/notes.png'
 export const applications = [
     {
         path: 'urabot',
-        title: 'URaBot',
+        title: 'URaBOT',
         image: urabot,
         year: 2025,
         github: 'https://github.com/notred27/URaBOT',
@@ -182,9 +182,9 @@ export const websites = [
         github: 'https://github.com/notred27/RiftingWrapped',
         live: 'https://www.riftingwrapped.com',
         description:
-            'Full-stack League of Legends analytics app with 200+ active users. Visualizes yearly match history with champion distributions, kill heatmaps, and performance breakdowns. Match data is kept fresh via GitHub Actions cron jobs. Riot-approved.',
+            'Full-stack League of Legends analytics app with over 6.2k sign-ups. Visualizes yearly match history with champion distributions, kill heatmaps, and performance breakdowns. Match data is kept fresh via GitHub Actions cron jobs. Riot-approved.',
         highlights: [
-            '200+ active users — Riot Games approved',
+            '6.2k+ sign-ups — Riot Games approved',
             'Automated match scraping pipeline via GitHub Actions cron jobs',
             'Interactive heatmaps, champion stats, and performance breakdowns',
         ],
@@ -331,7 +331,7 @@ export const games = [
         description:
             "A 3D combat game built in Godot for the Excalibur Game Jam 2025. Won 1st place overall. Features a custom GDScript state machine for enemy AI and original Blender assets.",
         highlights: [
-            '🥇 1st Place Overall — Excalibur Game Jam 2025',
+            '1st Place Overall — Excalibur Game Jam 2025',
             'Custom enemy AI via GDScript state machine',
             'Original art and assets created in Blender',
         ],
@@ -347,7 +347,7 @@ export const games = [
         description:
             '3D task-management game built in Godot for DandyHacks 2024. Won 1st place in the Entertainment Track and Best Overall. Players navigate pressure-based mechanics across a series of increasingly complex levels.',
         highlights: [
-            '🥇 1st Place Overall & Entertainment Track — DandyHacks 2024',
+            '1st Place Overall & Entertainment Track — DandyHacks 2024',
             'Pressure-based physics puzzle mechanics in Godot',
             'Custom 3D levels and assets built in Blender',
         ],
@@ -363,7 +363,7 @@ export const games = [
         description:
             'A puzzle game about Turing machines and simulated logic, built in Unity for DandyHacks 2023. Won 1st place in the Entertainment Track. Players edit transition tables to solve computational puzzles.',
         highlights: [
-            '🥇 1st Place — Entertainment Track, DandyHacks 2023',
+            '1st Place — Entertainment Track, DandyHacks 2023',
             'Turing machine puzzle mechanics',
             'Built in Unity with C# in under 24 hours',
         ],
@@ -379,7 +379,7 @@ export const games = [
         description:
             'A cooperative two-player Tetris variant built with PyGame for DandyHacks 2022. Won 1st place in the Entertainment Track and Best UI/UX. Players race to clear lines while working together with a teammate.',
         highlights: [
-            '🥇 1st Place — Entertainment Track & Best UI/UX, DandyHacks 2022',
+            '1st Place — Entertainment Track & Best UI/UX, DandyHacks 2022',
             'Two-player cooperative Tetris variant with split-control mechanics',
             'Built with PyGame in under 24 hours',
         ],

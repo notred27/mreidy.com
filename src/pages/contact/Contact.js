@@ -3,7 +3,7 @@ import Layout from '../../components/Layout.js';
 import LazyImg from '../../components/LazyImg.js';
 import './Contact.css';
 
-import arxiv from './../../assets/logos/arxiv.svg'
+import orcid from './../../assets/logos/ORCID.png';
 
 const REASONS = [
     "Job opportunity",
@@ -13,18 +13,66 @@ const REASONS = [
     "Other",
 ];
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function validate(name, value) {
+    if (name === "name" && !value.trim()) return "Enter your name";
+    if (name === "email" && !EMAIL_PATTERN.test(value.trim())) return "Enter an email address like jane@example.com";
+    if (name === "message" && !value.trim()) return "Write a message";
+    return "";
+}
+
+function FieldError({ name, message }) {
+    if (!message) return null;
+    return <p className="field-error" id={`${name}-error`}>{message}</p>;
+}
+
 export default function Contact() {
     const [form, setForm] = useState({ name: "", email: "", reason: "", message: "" });
     const [submitted, setSubmitted] = useState(false);
     const [loading, setLoading] = useState(false);
+    const [error, setError] = useState("");
+
+    const [fieldErrors, setFieldErrors] = useState({});
 
     const handleChange = (e) => {
-        setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+        const { name, value } = e.target;
+        setForm((f) => ({ ...f, [name]: value }));
+        // Clear a shown error as soon as the field becomes valid
+        if (fieldErrors[name]) setFieldErrors((errs) => ({ ...errs, [name]: validate(name, value) }));
     };
 
-    const handleSubmit = async () => {
-        if (!form.name || !form.email || !form.message) return;
+    // Check on leaving a field, but don't flag one the visitor only tabbed through
+    const handleBlur = (e) => {
+        const { name, value } = e.target;
+        if (value) setFieldErrors((errs) => ({ ...errs, [name]: validate(name, value) }));
+    };
+
+    const fieldProps = (name) => ({
+        id: name,
+        name,
+        value: form[name],
+        onChange: handleChange,
+        onBlur: handleBlur,
+        required: true,
+        "aria-invalid": fieldErrors[name] ? true : undefined,
+        "aria-describedby": fieldErrors[name] ? `${name}-error` : undefined,
+    });
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        if (loading) return;
+
+        const errors = Object.fromEntries(["name", "email", "message"].map((n) => [n, validate(n, form[n])]));
+        setFieldErrors(errors);
+        const firstInvalid = Object.keys(errors).find((n) => errors[n]);
+        if (firstInvalid) {
+            e.target.elements[firstInvalid].focus();
+            return;
+        }
+
         setLoading(true);
+        setError("");
 
         try {
             const res = await fetch("https://formspree.io/f/mwvjgapd", {
@@ -41,10 +89,10 @@ export default function Contact() {
             if (res.ok) {
                 setSubmitted(true);
             } else {
-                alert("Something went wrong. Please try again.");
+                setError("Something went wrong. Please try again");
             }
         } catch {
-            alert("Network error. Please try again.");
+            setError("Network error. Please try again");
         } finally {
             setLoading(false);
         }
@@ -56,62 +104,55 @@ export default function Contact() {
 
 
                 {/* ── HERO ── */}
-                <div className="contact-hero page-hero noise">
+                <div className="contact-hero page-hero">
                     <div className="contact-page-header">
-                        <div style={{ maxWidth: "80%", zIndex: "2" }}>
-                            <p className="section-eyebrow">Get in touch</p>
-                            <h1 className="contact-hero-title" style={{minWidth:"200px"}}>Let's build together!</h1>
-                            <p className="exp-page-sub">
-                                Thanks for visiting my site! Feel free to reach out
-                                if you have a project in mind or want to connect.
-                            </p>
+                        <div>
+                            <h1 className="page-title">Contact</h1>
+                            <p className="page-sub">Reach out if you have a project in mind or want to connect</p>
                         </div>
-                        <LazyImg
-                            imageKey="snowman"
-                            style={{ width: "100%", maxWidth:"100px", minWidth:"140px", aspectRatio: "0.6", objectFit: "cover", objectPosition: "center top", zIndex: "1" }}
-                            alt="Me building a snowman"
-                        />
+                        <LazyImg imageKey="snowman" className="contact-hero-photo" alt="Me building a snowman" />
                     </div>
-
                 </div>
 
                 {/* ── BODY ── */}
-                <div className="contact-body">
+                <div className="section contact-body">
 
                     {/* Form */}
                     <div className="contact-form-wrap">
-                        <p className="contact-form-title">Send a message</p>
+                        <h2 className="section-title">Send a message</h2>
 
-                        {submitted ? (
+                        <div role="status">
+                          {submitted && (
                             <div className="form-success">
-                                <div className="form-success-icon">✓</div>
-                                <h3>Message sent!</h3>
+                                <ion-icon name="checkmark-circle-outline" class="form-success-icon" />
+                                <h3>Message sent</h3>
                                 <p>Thanks for reaching out, {form.name.split(" ")[0]}. I'll get back to you as soon as I can.</p>
                             </div>
-                        ) : (
-                            <>
+                          )}
+                        </div>
+
+                        {!submitted && (
+                            <form onSubmit={handleSubmit} noValidate>
                                 <div className="form-row">
                                     <div className="form-field">
                                         <label htmlFor="name">Name</label>
                                         <input
-                                            id="name"
-                                            name="name"
+                                            {...fieldProps("name")}
                                             type="text"
+                                            autoComplete="name"
                                             placeholder="Jane Smith"
-                                            value={form.name}
-                                            onChange={handleChange}
                                         />
+                                        <FieldError name="name" message={fieldErrors.name} />
                                     </div>
                                     <div className="form-field">
                                         <label htmlFor="email">Email</label>
                                         <input
-                                            id="email"
-                                            name="email"
+                                            {...fieldProps("email")}
                                             type="email"
+                                            autoComplete="email"
                                             placeholder="jane@example.com"
-                                            value={form.email}
-                                            onChange={handleChange}
                                         />
+                                        <FieldError name="email" message={fieldErrors.email} />
                                     </div>
                                 </div>
 
@@ -126,32 +167,32 @@ export default function Contact() {
                                 <div className="form-field">
                                     <label htmlFor="message">Message</label>
                                     <textarea
-                                        id="message"
-                                        name="message"
+                                        {...fieldProps("message")}
                                         placeholder="Tell me what's on your mind…"
-                                        value={form.message}
-                                        onChange={handleChange}
                                     />
+                                    <FieldError name="message" message={fieldErrors.message} />
                                 </div>
 
+                                {error && <p className="form-error" role="alert">{error}</p>}
+
                                 <button
-                                    className="submit-btn"
-                                    onClick={handleSubmit}
-                                    disabled={loading || !form.name || !form.email || !form.message}
+                                    type="submit"
+                                    className="btn btn-primary submit-btn"
+                                    disabled={loading}
                                 >
-                                    {loading ? "Sending…" : "Send message →"}
+                                    {loading ? "Sending…" : "Send message"}
                                 </button>
-                            </>
+                            </form>
                         )}
                     </div>
 
                     {/* Sidebar */}
                     <aside className="contact-sidebar">
                         <div className="sidebar-card">
-                            <p className="sidebar-card-title">Find me online</p>
+                            <h2 className="sidebar-card-title">Find me online</h2>
 
                             <a href="https://www.linkedin.com/in/michael-p-reidy/" className="contact-link-row" target="_blank" rel="noreferrer">
-                                <div className="contact-link-icon">in</div>
+                                <div className="contact-link-icon"><ion-icon name="logo-linkedin" /></div>
                                 <div className="contact-link-info">
                                     <span className="contact-link-label">LinkedIn</span>
                                     <span className="contact-link-handle">michael-p-reidy</span>
@@ -159,11 +200,7 @@ export default function Contact() {
                             </a>
 
                             <a href="https://github.com/notred27" className="contact-link-row" target="_blank" rel="noreferrer">
-                                <div className="contact-link-icon">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z" />
-                                    </svg>
-                                </div>
+                                <div className="contact-link-icon"><ion-icon name="logo-github" /></div>
                                 <div className="contact-link-info">
                                     <span className="contact-link-label">GitHub</span>
                                     <span className="contact-link-handle">notred27</span>
@@ -171,7 +208,7 @@ export default function Contact() {
                             </a>
 
                             <a href="https://arxiv.org/search/cs?searchtype=author&query=Reidy%2C+M" className="contact-link-row" target="_blank" rel="noreferrer">
-                                <img className="contact-link-icon" src={arxiv} alt="" />
+                                <div className="contact-link-icon"><ion-icon name="document-text-outline" /></div>
                                 <div className="contact-link-info">
                                     <span className="contact-link-label">arXiv</span>
                                     <span className="contact-link-handle">Michael Reidy</span>
@@ -179,7 +216,7 @@ export default function Contact() {
                             </a>
 
                             <a href="https://orcid.org/0009-0002-6850-032X" className="contact-link-row" target="_blank" rel="noreferrer">
-                                <div className="contact-link-icon">iD</div>
+                                <div className="contact-link-icon"><img src={orcid} alt="" /></div>
                                 <div className="contact-link-info">
                                     <span className="contact-link-label">ORCID</span>
                                     <span className="contact-link-handle">0009-0002-6850-032X</span>

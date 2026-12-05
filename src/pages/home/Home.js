@@ -1,31 +1,33 @@
-import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 
 import Layout from '../../components/Layout.js';
 import HeroBlobs from '../../components/HeroBlobs.js';
-import LazyImg from '../../components/LazyImg.js';
+import SocialLinks from '../../components/SocialLinks.js';
 import InfoCard from './InfoCard.js';
+import MosaicPortrait from './MosaicPortrait.js';
+import MosaicPhoto from './MosaicPhoto.js';
 
-import linkedin from '../../assets/logos/linkedin.webp';
-import github from '../../assets/logos/github.webp';
-import orcid from '../../assets/logos/ORCID.png';
-import resumeFile from '../../assets/files/resume.pdf';
+import introPhoto from '../../assets/images/webP/galla.webp';
+import hackathonPhoto from '../../assets/images/webP/hackathon.webp';
+
 import neuralNetIcon from '../../assets/icons/neural-net.svg';
 import gameControllerIcon from '../../assets/icons/game-controller.svg';
 import browserIcon from '../../assets/icons/browser.svg';
 import complexityHierarchyIcon from '../../assets/icons/complexity-hierarchy.svg';
 
+import riftingWrappedImg from '../../assets/featured/rifting-wrapped.webp';
+import urabotImg from '../../assets/featured/urabot.webp';
+import aigcImg from '../../assets/featured/aigc.webp';
+
 import './home.css';
-
-
-
-
 
 const LATEST_PROJECTS = [
     {
         tag: 'Web · React',
         title: 'Rifting Wrapped',
-        desc: 'React app with 200+ users for tracking your League of Legends statistics and trends. Riot approved.',
+        image: riftingWrappedImg,
+        imageAlt: 'Rifting Wrapped home page with a Riot ID search form',
+        desc: 'See your League of Legends stats and trends. Riot-approved, with 6.2k+ sign-ups.',
         techs: ['React', 'MongoDB', 'Render'],
         href: '/projects/rifting-wrapped',
         github: 'https://github.com/notred27/RiftingWrapped',
@@ -35,7 +37,9 @@ const LATEST_PROJECTS = [
     {
         tag: 'Chrome · ML',
         title: 'URaBOT',
-        desc: 'Fine-tuned DeBERTa V3 detecting bot-generated content on Twitter & Bluesky. 85% accuracy · 0.79 F1.',
+        image: urabotImg,
+        imageAlt: 'URaBOT extension settings for showing and hiding likely bot posts',
+        desc: 'Flags likely bot posts on Twitter and Bluesky using a fine-tuned DeBERTa V3. 85% accuracy, 0.79 F1.',
         techs: ['JavaScript', 'Transformers'],
         href: '/projects/urabot',
         github: 'https://github.com/notred27/URaBOT',
@@ -44,7 +48,9 @@ const LATEST_PROJECTS = [
     {
         tag: 'ML · Research',
         title: 'AI-Generated Image Classifiers',
-        desc: 'Deep learning + CFA interpolation classifiers for identifying AIGC. Published at IEEE BigData.',
+        image: aigcImg,
+        imageAlt: 'A face shown half as a photo and half as a camera sensor mosaic',
+        desc: 'Spots AI-generated images using deep learning and camera-sensor artifacts. Published at IEEE BigData.',
         techs: ['Python', 'MATLAB', 'IEEE'],
         href: '/projects/aigc',
         github: 'https://github.com/notred27/AI-Generated-Image-Classifiers',
@@ -63,189 +69,123 @@ const LATEST_PROJECTS = [
 ];
 
 
-function ProjectCard({ tag, title, desc, techs, href, github, live }) {
+function ProjectCard({ tag, title, image, imageAlt, desc, techs, href, github, live }) {
     return (
-        <div className="project-card">
-            <div className="project-card-main">
-                <span className="project-tag">{tag}</span>
-                <Link to={href} className="project-title-link">
-                    <h3 className="project-title">{title}</h3>
-                </Link>
-                <p className="project-desc">{desc}</p>
-                <div className="project-techs">
-                    {techs.map(t => <span className="tech-pill" key={t}>{t}</span>)}
-                </div>
+        <article className="project-card">
+            {/* The title below links to the same page, so keyboard users skip this one */}
+            <Link to={href} className="project-image" tabIndex={-1}>
+                <img src={image} alt={imageAlt} width="800" height="600" loading="lazy" />
+            </Link>
+            <span className="meta">{tag}</span>
+            <h3 className="project-title"><Link to={href}>{title}</Link></h3>
+            <p className="project-desc">{desc}</p>
+            <div className="tag-list">
+                {techs.map(t => <span className="tech-pill" key={t}>{t}</span>)}
             </div>
 
             <div className="project-card-actions">
+                <Link to={href} className="project-link">
+                    Details
+                    <ion-icon name="arrow-forward-outline" />
+                </Link>
                 {live && (
-                    <a href={live} target="_blank" rel="noopener noreferrer" className="project-link-btn project-link-live">
+                    <a href={live} target="_blank" rel="noopener noreferrer" className="project-link">
                         <ion-icon name="open-outline" />
                         Live demo
                     </a>
                 )}
                 {github && (
-                    <a href={github} target="_blank" rel="noopener noreferrer" className="project-link-btn project-link-github">
+                    <a href={github} target="_blank" rel="noopener noreferrer" className="project-link">
                         <ion-icon name="logo-github" />
                         GitHub
                     </a>
                 )}
-                <Link to={href} className="project-link-btn project-link-details">
-                    Details
-                    <ion-icon name="arrow-forward-outline" />
-                </Link>
             </div>
-        </div>
+        </article>
     );
 }
 
 
 function Home() {
-    const heroRef = useRef();
-
-    useEffect(() => {
-        const handleScroll = () => {
-            if (heroRef.current) {
-                heroRef.current.style.transform = `translateY(${window.scrollY * 0.3}px)`;
-            }
-        };
-        window.addEventListener('scroll', handleScroll, { passive: true });
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
-
     return (
         <Layout pageIndex={0}>
 
             {/* ── HERO ─────────────────────────────────────────── */}
-            <div className="hero-outer noise">
+            <div className="hero">
                 <HeroBlobs />
-                <div className="hero-inner" ref={heroRef}>
-
-
-                    <img
-                        src='/images/hero.webp'
-                        alt="Michael Reidy"
-                        className="hero-photo"
-                        fetchpriority="high"
-                        decoding="async"
-                    />
-
+                <div className="wrap hero-inner">
                     <div className="hero-text">
-                        <p className="hero-leadup">Hi, I'm</p>
                         <h1 className="hero-name">Michael Reidy</h1>
-                        <p className="hero-eyebrow">Software Engineer</p>
-                        <br />
+                        <p className="hero-sub">Software engineer at Fora Travel. I also make games with Waffle Works and research how to spot AI-generated images.</p>
 
-                        <div className="hero-stats">
-                            <div className="hero-stat">
-                                <strong className="hero-stat-value">Published</strong>
-                                <span className="hero-stat-label">IEEE BigData</span>
-                            </div>
-                            <div className="hero-stat">
-                                <strong className="hero-stat-value">4+</strong>
-                                <span className="hero-stat-label">Hackathon Wins</span>
-                            </div>
-                            <div className="hero-stat">
-                                <strong className="hero-stat-value">200+</strong>
-                                <span className="hero-stat-label">Active App Users</span>
-                            </div>
-                        </div>
+                        <dl className="hero-stats">
+                            <div><dt>IEEE BigData paper</dt><dd>1st author</dd></div>
+                            <div><dt>Hackathon wins</dt><dd>4</dd></div>
+                            <div><dt>App sign-ups</dt><dd>6.2k+</dd></div>
+                        </dl>
 
-                        <br />
-                        <div className="hero-links">
-                            <a href="https://github.com/notred27" className="hero-icon-link" aria-label="GitHub">
-                                <img src={github} alt="" className="hero-icon-img" />
-                            </a>
-                            <a href="https://www.linkedin.com/in/michael-p-reidy/" className="hero-icon-link" aria-label="LinkedIn">
-                                <img src={linkedin} alt="" className="hero-icon-img" />
-                            </a>
-                            <a href="https://orcid.org/0009-0002-6850-032X" className="hero-icon-link" aria-label="ORCID">
-                                <img src={orcid} alt="" className="hero-icon-img" />
-                            </a>
-                            <a href={resumeFile} className="hero-icon-link" aria-label="Resume">
-                                <ion-icon name="document-text-outline" style={{ fontSize: '24px', color: 'white' }} />
-                            </a>
-
-                        </div>
+                        <SocialLinks withRiftingWrapped withResume />
                     </div>
 
-
+                    <div className="portrait">
+                        <div className="portrait-box">
+                            <img src="/images/hero.webp" alt="Michael Reidy" className="portrait-img" fetchpriority="high" />
+                        </div>
+                    </div>
                 </div>
             </div>
-            <section className="home-section intro-section">
-                <div className="intro-grid">
-                    <div className="intro-text">
-                        <p className="section-eyebrow">A bit about me</p>
-                        <h2 className="section-title">Turning research into reality</h2>
-                        <p className="hero-bio">
-                            I'm a software engineer with a focus on <strong className="bio-highlight">full-stack development</strong> and <strong className="bio-highlight">applied ML</strong>.
-                        </p>
 
-                        <p className="hero-bio">
-                            During my B.S. in Computer Science at the <strong className="bio-highlight">University of Rochester</strong> (Phi
-                            Beta Kappa, 3.87 GPA), I conducted AI-generated content detection research published at{' '}
-                            <strong className="bio-highlight">IEEE BigData</strong>. I also contributed to a <strong className="bio-highlight">NSF REU</strong> by proving complexity
-                            results in computational social choice. Through my research, I make AIGC-detection software with <a className="bio-highlight" href='/projects/urabot'>URaBOT</a> and <a className="bio-highlight" href='/projects/aigc'>ML Classifiers</a>.
-                        </p>
+            <section className="section intro-grid">
+                <div>
+                    <h2 className="section-title">From research to working software</h2>
+                    <p className="body-text">
+                        At <strong>Fora Travel</strong>, I work on full-stack development and applied ML. At <strong>Waffle Works Games</strong>, I build interactive stories in Godot and Unreal Engine.
+                    </p>
+                    <p className="body-text">
+                        I studied computer science at the <strong>University of Rochester</strong> (Phi Beta Kappa, 3.87 GPA). There I published AI-image detection research at{' '}
+                        <strong>IEEE BigData</strong> and proved complexity results in computational social choice through an <strong>NSF REU</strong>. That research led to <Link className="text-link" to="/projects/aigc">image classifiers</Link> and <Link className="text-link" to="/projects/urabot">URaBOT</Link>, a bot-text detector.
+                    </p>
+                    <p className="body-text">
+                        Off the clock, I build apps and games with friends. One of them, <a className="text-link" href="https://www.riftingwrapped.com/">Rifting Wrapped</a>, turns your League of Legends history into stats and trends.
+                    </p>
+                    <Link to="/about" className="btn">More about me</Link>
+                </div>
 
-                        <p className="hero-bio">
-                            On the side, I like to build tools, apps, and games with my friends. One of these projects, <a className="bio-highlight" href='https://www.riftingwrapped.com/'>Rifting Wrapped</a>, is a League of Legends stats app I
-                            built that has <strong className="bio-highlight">200+ active users</strong>.
-                        </p>
-
-                        <p className="hero-bio">
-                            I'm always looking for the next interesting project, whether that's a paper, a product, or a weekend hackathon.
-                            Feel free to connect and reach out!
-                        </p>
-
-                        <Link to="/about" className="hero-cta">
-                            Learn More <span className="hero-cta-arrow">→</span>
-                        </Link>
-                    </div>
-
-                    <div className="intro-image">
-                        <LazyImg
-                            imageKey="galla"
-                            alt="Michael Reidy"
-                            className="intro-photo"
-                        />
-                    </div>
+                <div className="intro-image">
+                    <MosaicPortrait src={introPhoto} alt="Michael Reidy" />
                 </div>
             </section>
 
 
-
-
             {/* ── PASSIONS ─────────────────────────────────────── */}
-            <section className="home-section">
-                <p className="section-eyebrow">What drives me</p>
-                <h2 className="section-title">Areas I'm passionate about</h2>
+            <section className="section">
+                <h2 className="section-title">What I work on</h2>
 
                 <div className="passion-grid">
                     <InfoCard
-                        title="Machine Learning"
-                        desc="AIGC detection, image classifiers, and IEEE publications."
+                        title="Machine learning"
+                        desc="Detecting AI-generated images and bot-written text"
                         linkText="Explore projects"
                         linkDir="/projects"
                         image={neuralNetIcon}
                     />
                     <InfoCard
-                        title="Game Design"
-                        desc="4x first-place hackathon projects and more."
+                        title="Game design"
+                        desc="Narrative games and four first-place hackathon wins"
                         linkText="Explore games"
                         linkDir="/projects#games"
                         image={gameControllerIcon}
                     />
                     <InfoCard
-                        title="Web Development"
-                        desc="Full-stack apps, PWAs, and real-time tools."
+                        title="Web development"
+                        desc="Full-stack apps, PWAs and real-time tools"
                         linkText="Explore websites"
                         linkDir="/projects#websites"
                         image={browserIcon}
                     />
                     <InfoCard
-                        title="Computational Complexity"
-                        desc="Electoral control and P vs NP critiques."
+                        title="Computational complexity"
+                        desc="How hard is it to rig an election? Plus critiques of P vs NP proofs"
                         linkText="Explore papers"
                         linkDir="/papers"
                         image={complexityHierarchyIcon}
@@ -255,42 +195,31 @@ function Home() {
 
 
             {/* ── LATEST PROJECTS ──────────────────────────────── */}
-            <section className="home-section">
-                <p className="section-eyebrow">Selected work</p>
+            <section className="section">
                 <h2 className="section-title">Featured projects</h2>
 
                 <div className="project-grid">
                     {LATEST_PROJECTS.map(p => <ProjectCard key={p.title} {...p} />)}
                 </div>
-
-                {/* <div className="section-cta-row">
-                    <Link to="/projects" className="outline-btn">
-                        View all projects →
-                    </Link>
-                </div> */}
             </section>
-
-
 
 
             {/* ── CONTACT BAND ─────────────────────────────────── */}
-            <section className="contact-band noise">
+            <section className="wrap contact-band">
                 <div className="contact-band-text">
-                    <div>
-
-                        <h2 className="contact-band-title">Let's build something together.</h2>
-                        <p className="contact-band-sub">
-                            Open to new job opportunities, collaborations, and interesting projects!
-                        </p>
-                    </div>
-
-                    <Link to="/contact" className="hero-cta">
-                        Get in touch <span className="hero-cta-arrow">→</span>
+                    <h2 className="contact-band-title">Let's build something together</h2>
+                    <p className="contact-band-sub">Open to research collaborations, side projects and good conversations</p>
+                    <Link to="/contact" className="btn btn-primary contact-band-btn">
+                        Get in touch
+                        <ion-icon name="arrow-forward-outline" />
                     </Link>
                 </div>
-
+                <MosaicPhoto
+                    src={hackathonPhoto}
+                    alt="Me and three teammates showing our hackathon game, drawn as a camera sensor mosaic"
+                    className="contact-band-photo"
+                />
             </section>
-
 
         </Layout>
     );

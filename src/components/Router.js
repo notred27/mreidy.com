@@ -1,55 +1,83 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 import useWindow from "../hooks/useWindow";
 import "./Router.css";
 
+const LINKS = [
+    { to: '/', label: 'Home' },
+    { to: '/about', label: 'About' },
+    { to: '/experience', label: 'Experience' },
+    { to: '/projects', label: 'Projects' },
+    { to: '/papers', label: 'Publications' },
+    { to: '/contact', label: 'Contact' },
+];
+
+export function Logo() {
+    return (
+        <span className="logo">mReidy<span className="logo-dot">.</span><span className="logo-tld">com</span></span>
+    );
+}
+
 function Router({ pageIndex }) {
-    const window = useWindow();
+    const width = useWindow();
 
     const [isDropped, setIsDropped] = useState(false);
-    const toggleMenu = () => setIsDropped(!isDropped);
+    const isWide = width >= 900;
+
+    const { key: locationKey } = useLocation();
+    const buttonRef = useRef(null);
+
+    // Any navigation closes the menu, including a tap on the current page's link
+    useEffect(() => setIsDropped(false), [locationKey, isWide]);
+
+    useEffect(() => {
+        if (!isDropped) return;
+
+        const handleKeyDown = e => {
+            if (e.key !== 'Escape') return;
+            setIsDropped(false);
+            buttonRef.current?.focus();
+        };
+
+        document.addEventListener('keydown', handleKeyDown);
+        return () => document.removeEventListener('keydown', handleKeyDown);
+    }, [isDropped]);
+
+    const links = LINKS.map((link, i) => (
+        <Link key={link.to} to={link.to} className="nav-link" aria-current={pageIndex === i ? 'page' : undefined}>
+            {link.label}
+        </Link>
+    ));
 
     return (
         <div id="router-header-wrapper">
-            <nav id="router_header">
+            <nav id="router_header" className="wrap">
+                <Link to="/" className="logo-link"><Logo /></Link>
 
-
-                <Link to={'/'} style={{ textDecoration: "none" }}><span id="routerLogo">mReidy</span><span id="routerLogo" style={{ color: "var(--purple-accent)" }}>.</span><span id="routerLogo" style={{ fontSize: "1rem" }}>com</span></Link>
-
-                {window >= 900 ?
+                {isWide ? (
+                    <div className="nav-links">{links}</div>
+                ) : (
                     <>
-                        <div style={{ display: "flex", flexDirection: "row", justifyContent: "space-evenly", width: "fit-content", gap: "20px" }}>
-                            <Link className="routerLink" to={'/'}><h4 id="home" className={`${pageIndex === 0 ? "selectedHeaderItem" : "headerItem"}`}>Home</h4></Link>
-                            <Link className="routerLink" to={'/about'}><h4 id="about" className={`${pageIndex === 1 ? "selectedHeaderItem" : "headerItem"}`}>About</h4></Link>
-                            <Link className="routerLink" to={'/experience'}><h4 id="experience" className={`${pageIndex === 2 ? "selectedHeaderItem" : "headerItem"}`}>Experience</h4></Link>
-                            <Link className="routerLink" to={'/projects'}><h4 id="projects" className={`${pageIndex === 3 ? "selectedHeaderItem" : "headerItem"}`}>Projects</h4></Link>
-                            <Link className="routerLink" to={'/papers'}><h4 id="paper" className={`${pageIndex === 4 ? "selectedHeaderItem" : "headerItem"}`}>Publications</h4></Link>
-                            <Link className="routerLink" to={'/contact'}><h4 id="contact" className={`${pageIndex === 5 ? "selectedHeaderItem" : "headerItem"}`}>Contact&nbsp;Me</h4></Link>
-
-                        </div>
-
+                        <button
+                            ref={buttonRef}
+                            type="button"
+                            className="menu-button"
+                            aria-label="Menu"
+                            aria-expanded={isDropped}
+                            onClick={() => setIsDropped(d => !d)}
+                        >
+                            <ion-icon name={isDropped ? "close-outline" : "menu-outline"} />
+                        </button>
+                        {/* Catches outside taps, so closing the menu doesn't also open what's underneath */}
+                        {isDropped && <div className="menu-backdrop" aria-hidden="true" onClick={() => setIsDropped(false)} />}
+                        {/* Stays mounted so it can animate both ways from the button */}
+                        <div className={`mobile-menu-dropdown${isDropped ? ' is-open' : ''}`}>{links}</div>
                     </>
-                    :
-                    <>
-                        <ion-icon name="menu-outline" className="menu-icon" onClick={toggleMenu}></ion-icon>
-                        {isDropped &&
-                            <div className="mobile-menu-dropdown">
-                                <Link className="routerLink" to={'/'}><h4 id="home" className={`${pageIndex === 0 ? "selectedHeaderItem" : "headerItem"}`}>Home</h4></Link>
-                                <Link className="routerLink" to={'/about'}><h4 id="about" className={`${pageIndex === 1 ? "selectedHeaderItem" : "headerItem"}`}>About Me</h4></Link>
-                                <Link className="routerLink" to={'/experience'}><h4 id="experience" className={`${pageIndex === 2 ? "selectedHeaderItem" : "headerItem"}`}>Professional Experience</h4></Link>
-                                <Link className="routerLink" to={'/projects'}><h4 id="projects" className={`${pageIndex === 3 ? "selectedHeaderItem" : "headerItem"}`}>Projects</h4></Link>
-                                <Link className="routerLink" to={'/papers'}><h4 id="paper" className={`${pageIndex === 4 ? "selectedHeaderItem" : "headerItem"}`}>Papers & Publications</h4></Link>
-                                <Link className="routerLink" to={'/contact'}><h4 id="contact" style={{ fontWeight: "bold" }} className={`${pageIndex === 5 ? "selectedHeaderItem" : "headerItem"}`}>Contact Me</h4></Link>
-                            </div>
-                        }
-                    </>
-                }
-
+                )}
             </nav>
         </div>
-
     );
 }
 
