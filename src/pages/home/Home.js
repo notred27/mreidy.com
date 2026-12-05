@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Layout from '../../components/Layout.js';
 import HeroBlobs from '../../components/HeroBlobs.js';
 import SocialLinks from '../../components/SocialLinks.js';
+import FeaturedProjects from '../../components/FeaturedProjects.js';
 import InfoCard from './InfoCard.js';
 import MosaicPortrait from './MosaicPortrait.js';
 import MosaicPhoto from './MosaicPhoto.js';
@@ -15,95 +16,7 @@ import gameControllerIcon from '../../assets/icons/game-controller.svg';
 import browserIcon from '../../assets/icons/browser.svg';
 import complexityHierarchyIcon from '../../assets/icons/complexity-hierarchy.svg';
 
-import riftingWrappedImg from '../../assets/featured/rifting-wrapped.webp';
-import urabotImg from '../../assets/featured/urabot.webp';
-import aigcImg from '../../assets/featured/aigc.webp';
-
 import './home.css';
-
-const LATEST_PROJECTS = [
-    {
-        tag: 'Web · React',
-        title: 'Rifting Wrapped',
-        image: riftingWrappedImg,
-        imageAlt: 'Rifting Wrapped home page with a Riot ID search form',
-        desc: 'See your League of Legends stats and trends. Riot-approved, with 6.2k+ sign-ups.',
-        techs: ['React', 'MongoDB', 'Render'],
-        href: '/projects/rifting-wrapped',
-        github: 'https://github.com/notred27/RiftingWrapped',
-        live: 'https://www.riftingwrapped.com',
-    },
-
-    {
-        tag: 'Chrome · ML',
-        title: 'URaBOT',
-        image: urabotImg,
-        imageAlt: 'URaBOT extension settings for showing and hiding likely bot posts',
-        desc: 'Flags likely bot posts on Twitter and Bluesky using a fine-tuned DeBERTa V3. 85% accuracy, 0.79 F1.',
-        techs: ['JavaScript', 'Transformers'],
-        href: '/projects/urabot',
-        github: 'https://github.com/notred27/URaBOT',
-        live: 'https://huggingface.co/spaces/mreidy3/URaBot',
-    },
-    {
-        tag: 'ML · Research',
-        title: 'AI-Generated Image Classifiers',
-        image: aigcImg,
-        imageAlt: 'A face shown half as a photo and half as a camera sensor mosaic',
-        desc: 'Spots AI-generated images using deep learning and camera-sensor artifacts. Published at IEEE BigData.',
-        techs: ['Python', 'MATLAB', 'IEEE'],
-        href: '/projects/aigc',
-        github: 'https://github.com/notred27/AI-Generated-Image-Classifiers',
-        live: 'https://ieeexplore.ieee.org/document/10386096',
-    },
-    // {
-    //     tag: 'Discord · Python',
-    //     title: 'MTG Ranking Bot',
-    //     desc: 'Tracks Commander match history, placements, and player rankings with a persistent SQLite backend.',
-    //     techs: ['Python', 'SQLite', 'Docker'],
-    //     href: '/projects/mtg-bot',
-    //     github: 'https://github.com/notred27/MTG-Ranking-Bot',
-    //     live: null,
-    // },
-
-];
-
-
-function ProjectCard({ tag, title, image, imageAlt, desc, techs, href, github, live }) {
-    return (
-        <article className="project-card">
-            {/* The title below links to the same page, so keyboard users skip this one */}
-            <Link to={href} className="project-image" tabIndex={-1}>
-                <img src={image} alt={imageAlt} width="800" height="600" loading="lazy" />
-            </Link>
-            <span className="meta">{tag}</span>
-            <h3 className="project-title"><Link to={href}>{title}</Link></h3>
-            <p className="project-desc">{desc}</p>
-            <div className="tag-list">
-                {techs.map(t => <span className="tech-pill" key={t}>{t}</span>)}
-            </div>
-
-            <div className="project-card-actions">
-                <Link to={href} className="project-link">
-                    Details
-                    <ion-icon name="arrow-forward-outline" />
-                </Link>
-                {live && (
-                    <a href={live} target="_blank" rel="noopener noreferrer" className="project-link">
-                        <ion-icon name="open-outline" />
-                        Live demo
-                    </a>
-                )}
-                {github && (
-                    <a href={github} target="_blank" rel="noopener noreferrer" className="project-link">
-                        <ion-icon name="logo-github" />
-                        GitHub
-                    </a>
-                )}
-            </div>
-        </article>
-    );
-}
 
 
 function Home() {
@@ -198,9 +111,7 @@ function Home() {
             <section className="section">
                 <h2 className="section-title">Featured projects</h2>
 
-                <div className="project-grid">
-                    {LATEST_PROJECTS.map(p => <ProjectCard key={p.title} {...p} />)}
-                </div>
+                <FeaturedProjects />
             </section>
 
 

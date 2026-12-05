@@ -3,7 +3,8 @@ import { useParams, useLocation, useNavigate, Link } from "react-router-dom";
 import Layout from '../../components/Layout.js';
 import ErrorPage from "../errors/ErrorPage.js";
 
-import { applications, websites, games } from './ProjectData.js';
+import { applications, websites } from './ProjectData.js';
+import { LIST_ORDER } from './projectList.js';
 
 import './ProjectPage.css';
 
@@ -19,9 +20,8 @@ function ProjectPage() {
 	// How many history entries back the project list is, if the visitor came from it
 	const listDepth = useLocation().state?.listDepth;
 	const pagerState = listDepth ? { listDepth: listDepth + 1 } : undefined;
-	const allProjects = [...applications, ...websites, ...games];
-	const idx = allProjects.findIndex(p => p.path === slug);
-	const project = allProjects[idx];
+	const idx = LIST_ORDER.findIndex(p => p.path === slug);
+	const project = LIST_ORDER[idx];
 
 	if (!project) return <ErrorPage />;
 
@@ -33,8 +33,8 @@ function ProjectPage() {
 	};
 
 	const category = getCategory(project);
-	const prev = allProjects[idx - 1] ?? null;
-	const next = allProjects[idx + 1] ?? null;
+	const prev = LIST_ORDER[idx - 1] ?? null;
+	const next = LIST_ORDER[idx + 1] ?? null;
 
 	return (
 		<Layout pageIndex={3} title={project.title}>
@@ -105,7 +105,7 @@ function ProjectPage() {
 										className="pp-link-btn pp-link-live"
 									>
 										<ion-icon name="open-outline" />
-										Live demo
+										{project.liveLabel ?? 'Live demo'}
 									</a>
 								)}
 								{!project.github && !project.live && (

@@ -217,13 +217,14 @@ footer {
 .learnMoreBtn:active,
 .pp-link-btn:active { scale: 0.96; }
 
-.proj-card:active,
 .project-image:active,
 .info-card:active,
 .pp-page-link:active,
 .contact-link-row:active { scale: 0.98; }
 
 .logo-link:active,
+.proj-jump-link:active,
+.proj-row:has(.proj-row-link:active),
 .text-link:active,
 .project-link:active,
 .project-title a:active,
@@ -236,6 +237,7 @@ footer {
   .tag-filter-toggle,
   .tag-filter-btn,
   .proj-clear-btn,
+  .proj-jump-link,
   .learnMoreBtn,
   .project-link,
   .pp-back-link,
@@ -266,7 +268,6 @@ footer {
   .proj-clear-btn:active,
   .learnMoreBtn:active,
   .pp-link-btn:active,
-  .proj-card:active,
   .info-card:active,
   .pp-page-link:active,
   .contact-link-row:active {

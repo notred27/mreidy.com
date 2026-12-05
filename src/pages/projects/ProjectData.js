@@ -11,6 +11,13 @@ import mreidy from '../../assets/projectPreview/mreidy.png';
 
 import coremera from '../../assets/projectPreview/coremera.png';
 import flame from '../../assets/projectPreview/flame-gif.gif';
+import flameThumb from '../../assets/thumbs/flame.webp';
+import underPressureThumb from '../../assets/thumbs/under-pressure.webp';
+import mreidyThumb from '../../assets/thumbs/mreidy.webp';
+import outOfSignal from '../../assets/projectPreview/out-of-signal.png';
+import outOfSignalThumb from '../../assets/thumbs/out-of-signal.webp';
+import revolution from '../../assets/projectPreview/revolution.png';
+import revolutionThumb from '../../assets/thumbs/revolution.webp';
 import underPressure from '../../assets/projectPreview/under-pressure.gif';
 import turingTrouble from '../../assets/projectPreview/tt.png';
 import twoTris from '../../assets/projectPreview/tris-logo.png';
@@ -30,6 +37,7 @@ export const applications = [
     {
         path: 'urabot',
         title: 'URaBOT',
+        summary: 'Chrome extension that flags likely bot posts on Twitter and Bluesky',
         image: urabot,
         year: 2025,
         github: 'https://github.com/notred27/URaBOT',
@@ -46,10 +54,12 @@ export const applications = [
     {
         path: 'aigc',
         title: 'AI Image Classifier',
+        summary: 'Classifiers that detect AI-generated images, published at IEEE BigData 2023',
         image: aigc,
         year: 2023,
         github: 'https://github.com/notred27/AI-Generated-Image-Classifiers',
         live: 'https://ieeexplore.ieee.org/document/10386096',
+        liveLabel: 'Paper',
         description:
             'Research classifiers for detecting AI-generated images using novel Color Filter Array (CFA) interpolation artifacts and fine-tuned CNNs. Achieved above-human accuracy (73–86%) on a 2,800-image dataset. Published at IEEE International Conference on Big Data 2023.',
         highlights: [
@@ -62,6 +72,7 @@ export const applications = [
     {
         path: 'mtg-bot',
         title: 'MTG Ranking Bot',
+        summary: 'Discord bot that tracks Commander match history and player rankings',
         image: mtg,
         year: 2026,
         github: 'https://github.com/notred27/MTG-Ranking-Bot',
@@ -78,6 +89,7 @@ export const applications = [
     {
         path: 'fileshare',
         title: 'Simple Fileshare',
+        summary: 'File sharing over a local network, built on Python sockets',
         image: fileshare,
         year: 2024,
         github: "https://github.com/notred27/SimpleFileshare",
@@ -94,6 +106,7 @@ export const applications = [
     {
         path: 'invoice',
         title: 'Invoice Constructor',
+        summary: 'Builds and exports invoices from a simple form',
         image: invoice,
         year: 2026,
         github: "https://github.com/notred27/Invoice-Constructor",
@@ -110,10 +123,12 @@ export const applications = [
     {
         path: 'graph',
         title: 'Bond Percolation Visualizer',
+        summary: 'Animates percolation thresholds on a simulated grid',
         image: graph,
         year: 2025,
         github: "https://github.com/notred27/BondPercolationSimulator",
         live: "https://github.com/notred27/BondPercolationSimulator/blob/main/Math_Final_Report.pdf",
+        liveLabel: 'Report',
         description:
             'Interactive visualization of percolation theory using Python and Matplotlib. Simulates grid-based percolation thresholds and animates the flooding process step by step.',
         highlights: [
@@ -125,6 +140,7 @@ export const applications = [
     {
         path: 'urready',
         title: 'You\'re Ready',
+        summary: 'Alerts University of Rochester students when a closed course opens up',
         image: urready,
         year: 2023,
         github: "https://github.com/notred27/YoureReady",
@@ -141,6 +157,7 @@ export const applications = [
     {
         path: 'mandelbrot',
         title: 'Mandelbrot Visualizer',
+        summary: 'Pan and zoom explorer for the Mandelbrot set, in Java Swing',
         image: mandel,
         year: 2022,
         github: "https://github.com/notred27/mandel",
@@ -156,6 +173,7 @@ export const applications = [
     {
         path: 'notes-app',
         title: 'Notes App',
+        summary: 'Desktop notes app with local storage and connections between notes',
         image: notes,
         year: 2022,
         github: "https://github.com/notred27/NotesApp",
@@ -177,6 +195,7 @@ export const websites = [
     {
         path: 'rifting-wrapped',
         title: 'Rifting Wrapped',
+        summary: 'League of Legends stats and trends, with 6.2k+ sign-ups',
         image: wrapped,
         year: 2025,
         github: 'https://github.com/notred27/RiftingWrapped',
@@ -193,6 +212,7 @@ export const websites = [
 	  {
         path: 'movie-mash',
         title: 'Movie Mash',
+        summary: 'Search for films, view details and save ratings',
         image: mmash,
         year: 2025,
         github: "https://github.com/notred27/MovieMash",
@@ -208,6 +228,7 @@ export const websites = [
     {
         path: 'fone',
         title: 'Fone',
+        summary: "Social music feed where friends post what they're listening to",
         image: fone,
         year: 2023,
         github: "https://github.com/notred27/Fone",
@@ -223,6 +244,7 @@ export const websites = [
     {
         path: 'maggle',
         title: 'Maggle',
+        summary: 'A Heardle-style guessing game built from your Spotify playlists',
         image: maggle,
         year: 2023,
         github: "https://github.com/notred27/Maggle",
@@ -239,7 +261,9 @@ export const websites = [
     {
         path: 'mreidy',
         title: 'mreidy.com',
+        summary: 'This portfolio site, built with React on AWS Amplify',
         image: mreidy,
+        thumb: mreidyThumb,
         year: 2024,
         github: null,
         live: 'https://www.mreidy.com',
@@ -258,11 +282,50 @@ export const websites = [
 // ─── GAMES ───────────────────────────────────────────────────────────────────
 
 export const games = [
+    {
+        path: 'out-of-signal',
+        title: 'Out of Signal',
+        summary: '3D exploration game about following fireflies out of a cave, made for thatgamejam #02',
+        image: outOfSignal,
+        thumb: outOfSignalThumb,
+        year: 2026,
+        github: null,
+        live: 'https://notred27.itch.io/out-of-signal',
+        liveLabel: 'itch.io',
+        description:
+            'An exploration game built in Unity with C# for thatgamejam #02. Lost in the woods and focused on technology, you fall into a cave, then follow the fireflies and explore nature to find your way back out. I was the lead programmer on a team of five.',
+        highlights: [
+            'Lead programmer on a team of five',
+            'Made for thatgamejam #02',
+            'Theme music composed by Jason Grace',
+        ],
+        tags: ['Unity', 'C#'],
+    },
+    {
+        path: 'revolution',
+        title: 'Revolution',
+        summary: 'Puzzle game about restoring the world’s light before your energy runs out, made for GMTK Game Jam 2026',
+        image: revolution,
+        thumb: revolutionThumb,
+        year: 2026,
+        github: null,
+        live: 'https://notred27.itch.io/revolution',
+        liveLabel: 'itch.io',
+        description:
+            'A 3D game built in Godot for GMTK Game Jam 2026. You are responsible for all the light in the world, and have to complete the mini-games in four gears to restore energy before yours runs out. I was the lead programmer on a team of five.',
+        highlights: [
+            'Lead programmer on a team of five',
+            'Four mini-games that restore energy, with one harder hidden puzzle',
+            'Made for GMTK Game Jam 2026, playable on Windows and macOS',
+        ],
+        tags: ['Godot'],
+    },
   
     
     {
         path: 'trauma-informed-responses',
         title: 'Trauma Informed Responses',
+        summary: 'Training simulation for social work education, in development',
         image: tir,
         year: 2025,
         github: null,
@@ -279,6 +342,7 @@ export const games = [
 {
         path: 'neighborhood-watch',
         title: 'Neighborhood Watch',
+        summary: 'Dialogue-driven narrative game with a branching story',
         image: nw,
         year: 2025,
         github: null,
@@ -294,6 +358,7 @@ export const games = [
 	  {
         path: 'sts2-mod',
         title: 'Slay The Spire 2 Mod',
+        summary: 'Live damage tracker for you and your teammates',
         image: sts2,
         year: 2025,
         github: "https://github.com/notred27/sts2_damage_tracker",
@@ -309,6 +374,7 @@ export const games = [
     {
         path: 'coremera',
         title: 'Coremera',
+        summary: '3D auto-battler with custom C# systems and original models',
         image: coremera,
         year: 2024,
         github: null,
@@ -324,7 +390,9 @@ export const games = [
     {
         path: 'flames-legacy',
         title: "Flame's Legacy",
+        summary: '3D combat game that won 1st place overall at the Excalibur Game Jam 2025',
         image: flame,
+        thumb: flameThumb,
         year: 2025,
         github: "https://github.com/YAGOTAGO/Flames-Legacy",
         live: "https://tdavies.itch.io/flames-legacy",
@@ -340,7 +408,9 @@ export const games = [
     {
         path: 'under-pressure',
         title: 'Under Pressure',
+        summary: '3D task-management game, 1st place overall and Entertainment Track at DandyHacks 2024',
         image: underPressure,
+        thumb: underPressureThumb,
         year: 2024,
         github: 'https://github.com/YAGOTAGO/UnderPressure',
         live: "https://tdavies.itch.io/under-pressure",
@@ -356,6 +426,7 @@ export const games = [
     {
         path: 'turing-trouble',
         title: 'Turing Trouble',
+        summary: 'Turing machine puzzle game, 1st place Entertainment Track at DandyHacks 2023',
         image: turingTrouble,
         year: 2023,
         github: "https://github.com/notred27/Turing-Trouble",
@@ -372,6 +443,7 @@ export const games = [
     {
         path: 'two-tris',
         title: '2-Tris',
+        summary: 'Co-op two-player Tetris, 1st place Entertainment Track and Best UI/UX at DandyHacks 2022',
         image: twoTris,
         year: 2022,
         github: "https://github.com/notred27/2-TRIS",
@@ -388,6 +460,7 @@ export const games = [
     {
         path: 'catan',
         title: 'Catan',
+        summary: 'Settlers of Catan for up to four players over a local network',
         image: catan,
         year: 2023,
         github: "https://github.com/notred27/Catan",
