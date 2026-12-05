@@ -17,6 +17,17 @@
 .pp-highlights { display: flex; flex-direction: column; gap: 8px; margin: 0; padding-left: 20px; color: var(--text-2); }
 .pp-highlight-item::marker { color: var(--accent); }
 
+/* ── Case study ─────────────────────────────────────── */
+.cs-glance { display: flex; flex-direction: column; margin: 0; border-top: 1px solid var(--hairline); }
+.cs-glance div { display: grid; grid-template-columns: 7rem 1fr; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--hairline); }
+.cs-glance dt { font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.5rem; color: var(--text-3); }
+.cs-glance dd { margin: 0; color: var(--text-2); }
+.cs-contribution + .cs-contribution { margin-top: 24px; }
+.cs-contribution h3 { margin: 0 0 4px; font-size: 1.0625rem; }
+.cs-figure { margin: 16px 0 0; }
+.cs-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--hairline); border-radius: 12px; }
+.cs-figure figcaption { margin-top: 8px; }
+
 .pp-sidebar { position: sticky; top: 88px; display: flex; flex-direction: column; gap: 24px; }
 .pp-sidebar-block { display: flex; flex-direction: column; gap: 12px; }
 .pp-sidebar-label { margin: 0; font-size: 0.8125rem; font-weight: 500; color: var(--text-3); }
@@ -38,6 +49,7 @@
 
 @media (max-width: 740px) {
   .pp-body { grid-template-columns: 1fr; gap: 32px; }
+  .cs-glance div { grid-template-columns: 1fr; }
   .pp-sidebar { position: static; }
   .pp-hero { padding: 8px; border-radius: 12px; }
   .pp-pagination { grid-template-columns: 1fr; }

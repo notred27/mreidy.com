@@ -14,6 +14,9 @@ import flame from '../../assets/projectPreview/flame-gif.gif';
 import flameThumb from '../../assets/thumbs/flame.webp';
 import underPressureThumb from '../../assets/thumbs/under-pressure.webp';
 import mreidyThumb from '../../assets/thumbs/mreidy.webp';
+import rwSummary from '../../assets/caseStudy/rw-summary.webp';
+import rwKills from '../../assets/caseStudy/rw-kills.webp';
+import rwShare from '../../assets/caseStudy/rw-share.webp';
 import outOfSignal from '../../assets/projectPreview/out-of-signal.png';
 import outOfSignalThumb from '../../assets/thumbs/out-of-signal.webp';
 import revolution from '../../assets/projectPreview/revolution.png';
@@ -197,17 +200,60 @@ export const websites = [
         title: 'Rifting Wrapped',
         summary: 'League of Legends stats and trends, with 6.2k+ sign-ups',
         image: wrapped,
-        year: 2025,
+        year: 2024,
+        yearLabel: '2024 – present',
         github: 'https://github.com/notred27/RiftingWrapped',
         live: 'https://www.riftingwrapped.com',
         description:
-            'Full-stack League of Legends analytics app with over 6.2k sign-ups. Visualizes yearly match history with champion distributions, kill heatmaps, and performance breakdowns. Match data is kept fresh via GitHub Actions cron jobs. Riot-approved.',
+            'A League of Legends year in review. Enter a Riot ID to see your champions, hours played, best and worst games and where you got kills and died, for the whole year or just this week.',
         highlights: [
             '6.2k+ sign-ups — Riot Games approved',
             'Automated match scraping pipeline via GitHub Actions cron jobs',
             'Interactive heatmaps, champion stats, and performance breakdowns',
         ],
-        tags: ['React', 'Flask', 'MongoDB', 'Riot API', 'AWS Amplify', 'GitHub Actions', 'JavaScript', 'HTML/CSS'],
+        tags: ['React', 'Flask', 'MongoDB', 'Riot API', 'AWS Amplify', 'Render', 'GitHub Actions', 'JavaScript', 'HTML/CSS'],
+        caseStudy: {
+            glance: [
+                { label: 'Role', value: 'Solo developer' },
+                { label: 'Timeline', value: '2024 – present' },
+                { label: 'Players', value: '6.2k+ sign-ups' },
+                { label: 'Hosting', value: 'React on AWS Amplify, a Flask API on Render and MongoDB Atlas' },
+                { label: 'Riot API', value: 'Site reviewed and approved for a key, with a production key pending' },
+            ],
+            goal: 'Inspired by Spotify Wrapped, I wanted a way for my friends and me to compete against each other. I also wanted to learn React, reverse proxies, cron jobs, API management and SEO by building something real.',
+            contributions: [
+                {
+                    title: 'The recap',
+                    text: 'A slideshow walks each player through their year one stat at a time and ends on a summary they can share.',
+                    image: rwSummary,
+                    imageAlt: 'Summary card showing champion, hours played, objectives, favorite role and kill and death maps',
+                    caption: 'My own 2026 summary card',
+                },
+                {
+                    title: 'Database design',
+                    text: 'This was the hardest problem: balancing how much match data to collect against what was worth keeping. Only the stats a Wrapped needs are saved.',
+                    image: rwKills,
+                    imageAlt: 'Kill statistics beside a heatmap of kill locations on the game map',
+                    caption: 'Stored kill positions become a heatmap',
+                },
+                {
+                    title: 'New players and rate limits',
+                    text: "My API key limits how quickly I can fetch matches. New players join a queue that a scheduled GitHub Actions job works through every 10 minutes, taking them first. While traffic is high, a new Wrapped starts from the player's newest 50 games.",
+                },
+                {
+                    title: 'Monitoring and uptime',
+                    text: 'This was my first full-stack project on my own, so setting up end-to-end monitoring and keeping the site consistently up were hard at the start.',
+                },
+                {
+                    title: 'Sharing and SEO',
+                    text: "Share links come with a preview image made from the player's own highlights, so a recap is easy to pass to friends.",
+                    image: rwShare,
+                    imageAlt: 'Final slide with share buttons beside the link preview for a recap',
+                    caption: 'The last slide and its link preview',
+                },
+            ],
+            outcome: 'Rifting Wrapped grew slowly to 2,000 users, then went viral and gained more than 4,000 overnight. It is still growing.',
+        },
     },
 	  {
         path: 'movie-mash',
@@ -325,19 +371,36 @@ export const games = [
     {
         path: 'trauma-informed-responses',
         title: 'Trauma Informed Responses',
-        summary: 'Training simulation for social work education, in development',
+        summary: 'Training simulation for social work education, submitted for an Epic MegaGrant',
         image: tir,
         year: 2025,
         github: null,
         live: null,
         description:
-            'Unreal Engine 5 training simulation in development for social work education, targeting an Epic MegaGrant proposal. Features scenario-based learning with branching decision trees for experiential training.',
+            'A training simulation for social work education, built by Waffle Works Games in Unreal Engine 5. Players work through difficult conversations and learn how to respond.',
         highlights: [
-            'Developed by Waffle Works Games as part of an Epic MegaGrant proposal',
-            'Scenario-based branching simulation for social work training',
-            'Built with Unreal Engine 5 with custom 3D environments',
+            'Lead programmer on the NPC systems, dialogue engine and levels',
+            'Built in Unreal Engine 5 with visual scripting',
+            'Submitted for an Epic MegaGrant, with a funding decision pending',
         ],
-        tags: ['Unreal Engine 5', 'C#', 'Blender'],
+        tags: ['Unreal Engine 5', 'Blueprints', 'Blender'],
+        caseStudy: {
+            glance: [
+                { label: 'Role', value: 'Lead programmer' },
+                { label: 'Studio', value: 'Waffle Works Games' },
+                { label: 'Team', value: '2 coders, 2 advisors, 1 artist and 1 producer' },
+                { label: 'Engine', value: 'Unreal Engine 5, with visual scripting' },
+                { label: 'Status', value: 'Submitted for an Epic MegaGrant' },
+            ],
+            goal: 'Give social workers a place to practice difficult conversations and learn the appropriate responses.',
+            // Each contribution can also take image, imageAlt and caption
+            contributions: [
+                { title: 'NPC systems', text: 'I created the main systems behind the characters players talk to.' },
+                { title: 'Dialogue engine', text: 'I built the engine that runs the conversations in the simulation.' },
+                { title: 'Level implementation', text: 'I implemented the levels in Unreal Engine 5.' },
+            ],
+            outcome: 'The project has been submitted for an Epic MegaGrant, and we are waiting to hear whether it will be funded.',
+        },
     },
 {
         path: 'neighborhood-watch',

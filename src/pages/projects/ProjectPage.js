@@ -2,6 +2,7 @@ import { useParams, useLocation, useNavigate, Link } from "react-router-dom";
 
 import Layout from '../../components/Layout.js';
 import ErrorPage from "../errors/ErrorPage.js";
+import CaseStudy from './CaseStudy.js';
 
 import { applications, websites } from './ProjectData.js';
 import { LIST_ORDER } from './projectList.js';
@@ -47,7 +48,7 @@ function ProjectPage() {
 						Back to projects
 					</Link>
 					<h1 className="page-title">{project.title}</h1>
-					<p className="meta">{category.label}{project.year && ` · ${project.year}`}</p>
+					<p className="meta">{category.label}{project.year && ` · ${project.yearLabel ?? project.year}`}</p>
 				</header>
 
 				<div className="pp-hero">
@@ -66,8 +67,10 @@ function ProjectPage() {
 							<p className="pp-description">{project.description}</p>
 						</section>
 
-						{/* Highlights */}
-						{project.highlights?.length > 0 && (
+						{/* A case study says more than the highlights, so it replaces them */}
+						{project.caseStudy ? (
+							<CaseStudy {...project.caseStudy} />
+						) : project.highlights?.length > 0 && (
 							<section className="pp-section">
 								<h2 className="pp-label">Highlights</h2>
 								<ul className="pp-highlights">
