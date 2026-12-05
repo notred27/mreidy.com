@@ -1,9 +1,10 @@
-import { useParams, Link } from "react-router-dom";
+import { useParams, useLocation, useNavigate, Link } from "react-router-dom";
 
 import Layout from '../../components/Layout.js';
 import ErrorPage from "../errors/ErrorPage.js";
 
-import { applications, websites, games } from './ProjectData.js';
+import { applications, websites } from './ProjectData.js';
+import { LIST_ORDER } from './projectList.js';
 
 import './ProjectPage.css';
 
@@ -15,40 +16,42 @@ function getCategory(project) {
 
 function ProjectPage() {
 	const { slug } = useParams();
-	const allProjects = [...applications, ...websites, ...games];
-	const idx = allProjects.findIndex(p => p.path === slug);
-	const project = allProjects[idx];
+	const navigate = useNavigate();
+	// How many history entries back the project list is, if the visitor came from it
+	const listDepth = useLocation().state?.listDepth;
+	const pagerState = listDepth ? { listDepth: listDepth + 1 } : undefined;
+	const idx = LIST_ORDER.findIndex(p => p.path === slug);
+	const project = LIST_ORDER[idx];
 
 	if (!project) return <ErrorPage />;
 
+	// Go back through history when possible, which keeps the list's filters and scroll position
+	const handleBack = e => {
+		if (!listDepth || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+		e.preventDefault();
+		navigate(-listDepth);
+	};
+
 	const category = getCategory(project);
-	const prev = allProjects[idx - 1] ?? null;
-	const next = allProjects[idx + 1] ?? null;
+	const prev = LIST_ORDER[idx - 1] ?? null;
+	const next = LIST_ORDER[idx + 1] ?? null;
 
 	return (
-		<Layout pageIndex={3}>
-			<div className="pp-outer">
+		<Layout pageIndex={3} title={project.title}>
+			<div className="wrap pp-outer">
 
 				{/* ── HERO ───────────────────────────────────────── */}
+				<header className="pp-header">
+					<Link to="/projects" className="pp-back-link" onClick={handleBack}>
+						<ion-icon name="arrow-back-outline" />
+						Back to projects
+					</Link>
+					<h1 className="page-title">{project.title}</h1>
+					<p className="meta">{category.label}{project.year && ` · ${project.year}`}</p>
+				</header>
+
 				<div className="pp-hero">
-					<img
-						src={project.image}
-						alt={project.title}
-						className="pp-hero-img"
-					/>
-					<div className="pp-hero-fade" aria-hidden="true" />
-					<div className="pp-hero-overlay">
-						<Link to="/projects" className="pp-back-link">
-							← Back to Projects
-						</Link>
-						<div>
-							<span className="project-tag">{category.label}</span>
-							{project.year && (
-								<span className="project-tag pp-tag-year">{project.year}</span>
-							)}
-							<h1 className="pp-title">{project.title}</h1>
-						</div>
-					</div>
+					<img src={project.image} alt={project.title} className="pp-hero-img" />
 				</div>
 
 				{/* ── BODY ───────────────────────────────────────── */}
@@ -59,14 +62,14 @@ function ProjectPage() {
 
 						{/* Description */}
 						<section className="pp-section">
-							<p className="section-eyebrow">Overview</p>
+							<h2 className="pp-label">Overview</h2>
 							<p className="pp-description">{project.description}</p>
 						</section>
 
 						{/* Highlights */}
 						{project.highlights?.length > 0 && (
 							<section className="pp-section">
-								<p className="section-eyebrow">Highlights</p>
+								<h2 className="pp-label">Highlights</h2>
 								<ul className="pp-highlights">
 									{project.highlights.map(h => (
 										<li key={h} className="pp-highlight-item">{h}</li>
@@ -102,7 +105,7 @@ function ProjectPage() {
 										className="pp-link-btn pp-link-live"
 									>
 										<ion-icon name="open-outline" />
-										Live demo
+										{project.liveLabel ?? 'Live demo'}
 									</a>
 								)}
 								{!project.github && !project.live && (
@@ -122,28 +125,20 @@ function ProjectPage() {
 								</div>
 							</div>
 						)}
-
-						{/* Year */}
-						{project.year && (
-							<div className="pp-sidebar-block">
-								<p className="pp-sidebar-label">Year</p>
-								<p className="pp-sidebar-value">{project.year}</p>
-							</div>
-						)}
 					</aside>
 				</div>
 
 				{/* ── PREV / NEXT ─────────────────────────────────── */}
 				<div className="pp-pagination">
 					{prev ? (
-						<Link to={`/projects/${prev.path}`} className="pp-page-link pp-page-prev">
-							<span className="pp-page-dir">← Previous</span>
+						<Link to={`/projects/${prev.path}`} state={pagerState} className="pp-page-link pp-page-prev">
+							<span className="pp-page-dir">Previous</span>
 							<span className="pp-page-name">{prev.title}</span>
 						</Link>
 					) : <div />}
 					{next ? (
-						<Link to={`/projects/${next.path}`} className="pp-page-link pp-page-next">
-							<span className="pp-page-dir">Next →</span>
+						<Link to={`/projects/${next.path}`} state={pagerState} className="pp-page-link pp-page-next">
+							<span className="pp-page-dir">Next</span>
 							<span className="pp-page-name">{next.title}</span>
 						</Link>
 					) : <div />}

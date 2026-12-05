@@ -1,369 +1,45 @@
-.about-section {
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 5rem 5vw;
-}
+.about-hero.page-hero { background-image: url('../../assets/icons/about-blob.svg'); padding: 0; }
 
+.about-page-header { display: flex; align-items: stretch; justify-content: space-between; gap: 16px; height: 15rem; }
+.about-page-header > div:first-child { align-self: center; }
+.about-page-header > .lazyimg-wrap { align-self: flex-end; width: min(220px, 40%); }
+.about-page-header .lazyimg-skeleton { display: none; }
+.about-hero-photo { display: block; width: 100%; max-height: 224px; object-fit: contain; object-position: bottom; }
 
-.about-hero.noise {
-    background: var(--page-background-color) url('../../assets/icons/about-blob.svg') no-repeat center center / cover;
-    /* padding: 0px; */
-}
+/* ── Education ──────────────────────────────────────── */
+.education-card { display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: start; padding: 32px; background: var(--surface); border: 1px solid var(--hairline); border-radius: 16px; }
+.education-card-body { min-width: 0; }
+.education-logo { display: block; width: 120px; }
+.education-school { margin: 0 0 4px; font-size: 1.125rem; }
+.education-degree { margin: 0; font-weight: 500; }
+.education-meta { margin: 4px 0 24px; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-3); }
+.award-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-top: 1px solid var(--hairline); }
+.award-item:last-child { padding-bottom: 0; }
+.award-logo { width: 32px; height: 32px; flex-shrink: 0; border-radius: 4px; }
+.award-title { display: block; font-size: 0.9375rem; }
+.award-desc { margin: 0; font-size: 0.875rem; color: var(--text-2); }
 
+/* ── Games ──────────────────────────────────────────── */
+.game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.game-card { display: flex; flex-direction: column; overflow: hidden; background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; text-decoration: none; transition: background-color 150ms var(--ease), border-color 150ms var(--ease); }
+.game-card:hover { background: var(--raised); border-color: var(--hairline-strong); }
+.game-card-img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: #000; }
+.game-card-body { display: flex; flex-direction: column; gap: 8px; padding: 16px; }
+.game-card-title { margin: 0; font-size: 1.0625rem; }
+.game-card-awards { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.game-card-awards li { display: flex; gap: 8px; font-size: 0.8125rem; line-height: 20px; color: var(--text-2); }
+.game-card-awards ion-icon { flex-shrink: 0; margin-top: 2px; font-size: 1rem; color: var(--accent); }
 
-.about-page-header {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  max-width: 1040px;
-  margin: 0 auto;
-  width: 100%;
-  height: 144px;
-  position: relative;
-}
+/* ── Photos ─────────────────────────────────────────── */
+.photo-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 32px; }
+.photo-figure { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; }
+.photo-img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.photo-caption { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-3); }
 
-.about-hero-photo {
-    /* width: clamp(200px, 22vw, 280px); */
-    /* height: clamp(200px, 22vw, 200px); */
-    align-self:center;
-    border-radius: 140px;
-    object-fit: cover;
-    object-position: center top;
-    box-shadow: 0 20px 56px rgba(0, 0, 0, 0.45);
-    flex-shrink: 0;
-}
+.hobbies-list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding-left: 20px; color: var(--text-2); }
+.hobbies-list li::marker { color: var(--accent); }
 
-.about-hero-text {
-    flex: 1;
-    min-width: 260px;
-    padding-top:5rem;
-    padding-bottom:5rem;
-
-
-}
-
-.about-hero-name {
-  font-size: clamp(2.2rem, 5vw, 3.4rem);
-  font-weight: 900;
-  letter-spacing: -1.5px;
-  line-height: 1.05;
-  color: #fff;
-  margin: 0 0 1rem;
-  font-family: 'Montserrat', sans-serif;
-}
-
-.about-hero-bio {
-    font-size: 1rem;
-    line-height: 1.7;
-    color: rgba(242, 245, 234, 0.75);
-    max-width: 630px;
-    margin: 0;
-    font-family: 'Work Sans', sans-serif;
-}
-
-.education-card {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 2.5rem;
-    background: var(--page-secondary-background);
-    border: 1px solid rgba(var(--navy-accent-rgb), 0.55);
-    border-radius: 16px;
-    padding: 2rem 2.5rem;
-    align-items: start;
-    margin-top: 2rem;
-}
-
-.education-card-logo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.education-card-body {
-    min-width: 0;
-}
-
-.education-logo {
-    width: 140px;
-    display: block;
-}
-
-.education-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-}
-
-.education-school {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--primary-text-color);
-    margin: 0 0 0.3rem;
-    font-family: 'Montserrat', sans-serif;
-}
-
-.education-degree {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--pink-accent);
-    margin: 0 0 0.2rem;
-    font-family: 'Work Sans', sans-serif;
-}
-
-.education-meta {
-    font-size: 0.8rem;
-    color: rgba(242, 245, 234, 0.55);
-    margin: 0 0 1rem;
-    font-family: 'Work Sans', sans-serif;
-    font-style: italic;
-}
-
-.award-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-}
-
-.award-logo {
-    width: 28px;
-    height: 28px;
-    border-radius: 4px;
-    flex-shrink: 0;
-    margin-top: 2px;
-}
-
-.award-title {
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--primary-text-color);
-    font-family: 'Montserrat', sans-serif;
-}
-
-.award-desc {
-    font-size: 0.78rem;
-    line-height: 1.55;
-    color: rgba(242, 245, 234, 0.6);
-    margin: 3px 0 0;
-    font-family: 'Work Sans', sans-serif;
-}
-
-.about-body-text {
-    font-size: 0.95rem;
-    line-height: 1.7;
-    color: rgba(242, 245, 234, 0.75);
-    max-width: 660px;
-    margin: 0 0 2rem;
-    font-family: 'Work Sans', sans-serif;
-}
-
-.accent-purple {
-    color: var(--purple-accent);
-    font-weight: 700;
-}
-
-.accent-blue {
-    color: #80a0ff;
-    font-weight: 700;
-}
-
-
-.photo-row {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1rem;
-    margin-top: 2rem;
-}
-
-.photo-figure {
-    margin: 0;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
-
-.photo-img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    border-radius: 12px;
-    display: block;
-}
-
-.photo-caption {
-    font-size: 0.75rem;
-    color: rgba(242, 245, 234, 0.45);
-    text-align: center;
-    margin-top: 0.5rem;
-    font-family: 'Work Sans', sans-serif;
-    font-style: italic;
-}
-
-.game-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 16px;
-    margin-top: 2rem;
-}
-
-.game-card {
-    display: flex;
-    flex-direction: column;
-    background: var(--page-background-color);
-    border: 1px solid rgba(var(--navy-accent-rgb), 0.55);
-    border-radius: 14px;
-    overflow: hidden;
-    text-decoration: none;
-    color: inherit;
-    transition: border-color 0.2s, transform 0.2s;
-}
-
-.game-card:hover {
-    border-color: rgba(var(--pink-accent-rgb), 0.45);
-    transform: translateY(-3px);
-}
-
-.game-card-img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    display: block;
-}
-
-.game-card-body {
-    padding: 1rem 1.2rem 1.2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-}
-
-.game-card-title {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--primary-text-color);
-    margin: 0.3rem 0 0;
-    font-family: 'Montserrat', sans-serif;
-}
-
-.game-card-awards {
-    list-style: none;
-    padding: 0;
-    margin: 0.3rem 0 0;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-}
-
-.game-card-awards li {
-    font-size: 0.75rem;
-    color: rgba(242, 245, 234, 0.6);
-    font-family: 'Work Sans', sans-serif;
-}
-
-.hobbies-list {
-    list-style: none;
-    padding: 0;
-    margin: 1rem 0 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-}
-
-.hobbies-list li {
-    font-size: 0.92rem;
-    color: rgba(242, 245, 234, 0.75);
-    font-family: 'Work Sans', sans-serif;
-    padding-left: 1.1rem;
-    position: relative;
-}
-
-.hobbies-list li::before {
-    content: '→';
-    position: absolute;
-    left: 0;
-    color: var(--pink-accent);
-    font-size: 0.8rem;
-}
-
-.about-seeking {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: rgba(242, 245, 234, 0.6);
-    font-family: 'Work Sans', sans-serif;
-    margin: 0.5rem 0 0;
-}
-
-.seeking-dot {
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #4ade80;
-    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.5);
-    animation: pulse-dot 2s infinite;
-    flex-shrink: 0;
-}
-
-@keyframes pulse-dot {
-    0% {
-        box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.5);
-    }
-
-    70% {
-        box-shadow: 0 0 0 7px rgba(74, 222, 128, 0);
-    }
-
-    100% {
-        box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
-    }
-}
-
-
-@media (max-width: 860px) {
-    .education-card {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-        padding: 1.5rem;
-    }
-
-    .education-card-logo {
-        justify-content: flex-start;
-    }
-
-    .education-logo {
-        width: 100px;
-    }
-}
-
-@media (max-width: 640px) {
-    .about-section {
-        padding: 3.5rem 5vw;
-    }
-
-    .about-hero-inner {
-        flex-direction: column;
-        text-align: center;
-        gap: 28px;
-    }
-
-    .about-hero-bio {
-        text-align: center;
-    }
-
-    .hobbies-list li {
-        text-align: left;
-    }
-
-    .game-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .photo-row {
-        grid-template-columns: 1fr 1fr;
-    }
+@media (max-width: 760px) {
+  .education-card { grid-template-columns: 1fr; gap: 24px; padding: 24px; }
+  .education-logo { width: 96px; }
 }

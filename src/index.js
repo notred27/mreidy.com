@@ -1,7 +1,7 @@
 import React from 'react';
 
 import reportWebVitals from './reportWebVitals';
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { createBrowserRouter, Outlet, RouterProvider, ScrollRestoration } from "react-router-dom";
 import ReactDOM from 'react-dom/client';
 
 import Home from './pages/home/Home';
@@ -23,54 +23,68 @@ import './App.css';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
+// Lives above the pages so saved scroll positions survive moving between them
+function Root() {
+  return (
+    <>
+      <Outlet />
+      <ScrollRestoration />
+    </>
+  );
+}
+
 const router = createBrowserRouter([
   {
-    path: "/",
-    element: <Home />,
-    errorElement: <ErrorPage />,
-  },
-  {
-    path: "/about",
-    element: <About />,
-    errorElement: <ErrorPage />,
-  },
-  {
-    path: "/experience",
-    element: <Experience />,
-    errorElement: <ErrorPage />,
-  },
-  {
-    path: "/projects",
-    element: <Projects />,
-    errorElement: <ErrorPage />,
-  },
-  {
-    path: "/papers",
-    element: <Papers />,
-    errorElement: <ErrorPage />,
-  },
+    element: <Root />,
+    children: [
+      {
+        path: "/",
+        element: <Home />,
+        errorElement: <ErrorPage />,
+      },
+      {
+        path: "/about",
+        element: <About />,
+        errorElement: <ErrorPage />,
+      },
+      {
+        path: "/experience",
+        element: <Experience />,
+        errorElement: <ErrorPage />,
+      },
+      {
+        path: "/projects",
+        element: <Projects />,
+        errorElement: <ErrorPage />,
+      },
+      {
+        path: "/papers",
+        element: <Papers />,
+        errorElement: <ErrorPage />,
+      },
 
-  {
-    path: "/contact",
-    element: <Contact />,
-    errorElement: <ErrorPage />,
-  },
-  {
-    path: "*",
-    element: <ErrorPage />,
-  },
-  {
-    path: "/projects/:slug",
-    element: <ProjectPage />,
-    // element: <UnderConstructionPage />,
+      {
+        path: "/contact",
+        element: <Contact />,
+        errorElement: <ErrorPage />,
+      },
+      {
+        path: "*",
+        element: <ErrorPage />,
+      },
+      {
+        path: "/projects/:slug",
+        element: <ProjectPage />,
+        // element: <UnderConstructionPage />,
 
+      },
+      {
+        path: "/papers/:slug",
+        element: <UnderConstructionPage />,
+        errorElement: <ErrorPage />,
+      },
+    ],
   },
-  {
-    path: "/papers/:slug",
-    element: <UnderConstructionPage />,
-    errorElement: <ErrorPage />,
-  },
-
 ]);
 
 root.render(

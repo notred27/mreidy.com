@@ -3,6 +3,13 @@ import './experience-snapshot.css';
 
 const EXPERIENCES = [
     {
+        title: 'Software Engineer',
+        company: 'Fora Travel',
+        dates: 'Sep 2026 — Present',
+        desc: 'Full-time · New York City metropolitan area · Hybrid',
+        tags: [],
+    },
+    {
         title: 'Lead Software Developer',
         company: 'Waffle Works Games',
         dates: 'Jun 2025 — Present',
@@ -12,7 +19,7 @@ const EXPERIENCES = [
     {
         title: 'Freelance Software Engineer',
         company: 'Independent Contractor',
-        dates: 'May 2026 — Present',
+        dates: 'May 2026 — Sep 2026',
         desc: 'Designed, built, and deployed production web applications with SEO optimization, analytics integration, and ongoing client maintenance.',
         tags: ['Full-Stack', 'React', 'SEO'],
     },
@@ -27,15 +34,14 @@ const EXPERIENCES = [
 
 function ExperienceSnapshot() {
     return (
-        <section className="about-section">
-            <p className="section-eyebrow">Where I've worked</p>
+        <section className="section">
             <h2 className="section-title">Experience</h2>
 
             <div className="exp-list">
                 {EXPERIENCES.map(e => (
                     <div className="exp-item" key={e.title + e.company}>
                         <div className="exp-meta">
-                            <span className="exp-dates">{e.dates}</span>
+                            <span className="meta">{e.dates}</span>
                         </div>
                         <div className="exp-body">
                             <div className="exp-header">
@@ -53,11 +59,10 @@ function ExperienceSnapshot() {
                 ))}
             </div>
 
-            <div className="section-cta-row">
-                <Link to="/experience" className="outline-btn">
-                    Full work history →
-                </Link>
-            </div>
+            <Link to="/experience" className="btn exp-more">
+                Full work history
+                <ion-icon name="arrow-forward-outline" />
+            </Link>
         </section>
     );
 }

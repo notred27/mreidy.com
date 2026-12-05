@@ -1,98 +1,14 @@
-.exp-list {
-    display: flex;
-    flex-direction: column;
-    margin-top: 2rem;
-    border-left: 2px solid rgba(255, 255, 255, 0.08);
-}
-
-.exp-item {
-    display: grid;
-    grid-template-columns: 180px 1fr;
-    gap: 1.5rem;
-    padding: 0 0 2.5rem 2rem;
-    position: relative;
-}
-
-.exp-item::before {
-    content: '';
-    position: absolute;
-    left: -5px;
-    top: 5px;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--pink-accent);
-    border: 2px solid var(--page-background-color);
-}
-
-.exp-item:last-child {
-    padding-bottom: 0;
-}
-
-.exp-meta {
-    padding-top: 3px;
-}
-
-.exp-body {
-    min-width: 0;
-}
-
-.exp-dates {
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: rgba(242, 245, 234, 0.4);
-    font-family: 'Work Sans', sans-serif;
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-}
-
-.exp-header {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    margin-bottom: 0.5rem;
-}
-
-.exp-title {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--primary-text-color);
-    margin: 0;
-    font-family: 'Montserrat', sans-serif;
-}
-
-.exp-company {
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--pink-accent);
-    font-family: 'Work Sans', sans-serif;
-    letter-spacing: 0.02em;
-}
-
-.exp-desc {
-    font-size: 0.82rem;
-    line-height: 1.65;
-    color: rgba(242, 245, 234, 0.6);
-    margin: 0 0 0.75rem;
-    font-family: 'Work Sans', sans-serif;
-    max-width: 560px;
-}
-
-.exp-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-}
+.exp-list { display: flex; flex-direction: column; border-top: 1px solid var(--hairline); }
+.exp-item { display: grid; grid-template-columns: 12.5rem 1fr; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--hairline); }
+.exp-meta { padding-top: 4px; }
+.exp-body { min-width: 0; }
+.exp-header { display: flex; flex-direction: column; margin-bottom: 8px; }
+.exp-title { margin: 0; font-size: 1.125rem; }
+.exp-company { font-size: 0.875rem; color: var(--accent); }
+.exp-desc { margin: 0 0 12px; max-width: 560px; color: var(--text-2); }
+.exp-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.exp-more { margin-top: 24px; }
 
 @media (max-width: 640px) {
-    .exp-item {
-        grid-template-columns: 1fr;
-        gap: 0.3rem;
-        padding-left: 1.5rem;
-        padding-bottom: 2rem;
-    }
-
-    .exp-dates {
-        font-size: 0.68rem;
-    }
+  .exp-item { grid-template-columns: 1fr; gap: 8px; }
 }

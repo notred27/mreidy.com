@@ -1,65 +1,278 @@
-
-
-.growToEnd {
-  flex-grow: 1;
+/* Shared layout and components */
+.wrap,
+.page-hero > * {
+  width: min(var(--column), 100% - 2 * var(--gutter));
+  margin-inline: auto;
 }
 
-.main-content-container {
-  max-width: 1040px;
-  margin: 0px auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
+.growToEnd { flex-grow: 1; }
 
-/* .noise {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(to right, #b8cbb8 0%, #b8cbb8 0%, #b465da 0%, #cf6cc9 33%, #ee609c 66%, #ee609c 100%);
-}
-
-.noise::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url(https://grainy-gradients.vercel.app/noise.svg);
-  background-size: cover;
-  opacity: 0.3;
-  mix-blend-mode: soft-light;
-  pointer-events: none;
-  border-radius: inherit;
-} */
-
-.section-title {
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  color: var(--primary-text-color);
-  margin: 0 0 2.0rem;
-  font-family: 'Montserrat', sans-serif;
-  text-decoration: underline;
-  text-decoration-color: var(--pink-accent);
-  text-decoration-thickness: 4px;
-  text-transform: capitalize;
-}
-
-.noise-window {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(20deg, #b8cbb8 0%, #b8cbb8 0%, #b465da 0%, #cf6cc9 33%, #ee609c 66%, #ee609c 100%);
-  padding: 10px;
-  border-radius: 10px;
-}
-
-/* Standardized secondary-page hero banner — shared by Experience, Projects,
-   and Papers so their hero heights match exactly. Each page supplies its
-   own background-image via a `.<page>-hero.noise` rule in its own CSS. */
+/* Secondary-page blob header. Each page sets its own image in its CSS */
 .page-hero {
   position: relative;
   overflow: hidden;
-  box-sizing: border-box;
   min-height: 240px;
   display: flex;
   align-items: center;
-  padding: 3rem 5vw;
+  padding: 48px 0;
+  background-color: var(--blob-1);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.page-title {
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+  margin: 0 0 8px;
+  color: #fff;
+}
+
+.page-sub {
+  margin: 0;
+  max-width: 480px;
+  color: #fff;
+  font-size: 1rem;
+  text-shadow: 0 1px 8px var(--blob-1);
+}
+
+.section {
+  width: min(var(--column), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 48px 0;
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
+  letter-spacing: -0.015em;
+  margin: 0 0 24px;
+}
+
+.body-text {
+  max-width: 640px;
+  margin: 0 0 16px;
+  color: var(--text-2);
+}
+
+.text-link {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+  transition: color 150ms var(--ease);
+}
+
+.text-link:hover { color: var(--accent); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  width: fit-content;
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease), transform 120ms var(--ease);
+}
+
+.btn:hover { border-color: var(--accent); }
+.btn:active { transform: scale(0.98); }
+
+.btn-primary {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+.btn-primary:hover { background: #fff; border-color: #fff; }
+
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tech-pill {
+  padding: 2px 8px;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 18px;
+}
+
+.meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature: a 2x2 RGGB sensor tile */
+.pixel-tile {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  background: conic-gradient(#3fbf6a 0 90deg, #4c7dff 0 180deg, #3fbf6a 0 270deg, #ff4d5a 0);
+}
+
+/* Framed photos */
+.noise-window {
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+}
+
+/* ── Footer ─────────────────────────────────────────── */
+footer {
+  position: relative;
+  overflow: hidden;
+  margin-top: 64px;
+  padding: 32px 0;
+  background: var(--blob-1);
+}
+
+.footer-blobs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.footer-inner {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.footer-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.footer-side p {
+  margin: 0;
+  text-align: right;
+  font-size: 0.8125rem;
+  color: #fff;
+  text-shadow: 0 1px 8px var(--blob-1);
+}
+
+/* ── Social links ───────────────────────────────────── */
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.social-link {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 8px;
+  background: var(--blob-1);
+  color: #fff;
+  font-size: 1.25rem;
+  transition: border-color 150ms var(--ease);
+}
+
+.social-link:hover { border-color: var(--accent); }
+
+.social-link img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+/* ── Press feedback ─────────────────────────────────── */
+/* No transition, so it shows the instant the pointer goes down */
+.nav-link:active,
+.menu-button:active,
+.social-link:active,
+.tag-filter-toggle:active,
+.tag-filter-btn:active,
+.proj-clear-btn:active,
+.learnMoreBtn:active,
+.pp-link-btn:active { scale: 0.96; }
+
+.project-image:active,
+.info-card:active,
+.pp-page-link:active,
+.contact-link-row:active { scale: 0.98; }
+
+.logo-link:active,
+.proj-jump-link:active,
+.proj-row:has(.proj-row-link:active),
+.text-link:active,
+.project-link:active,
+.project-title a:active,
+.pp-back-link:active,
+.timeline-link:active { opacity: 0.6; }
+
+/* ── Touch targets ──────────────────────────────────── */
+@media (pointer: coarse) {
+  .nav-link,
+  .tag-filter-toggle,
+  .tag-filter-btn,
+  .proj-clear-btn,
+  .proj-jump-link,
+  .learnMoreBtn,
+  .project-link,
+  .pp-back-link,
+  .timeline-link { min-height: 44px; }
+
+  .social-link { width: 44px; height: 44px; }
+}
+
+@media (max-width: 600px) {
+  .section { padding: 32px 0; }
+  .footer-side { align-items: flex-start; }
+  .footer-side p { text-align: left; }
+}
+
+/* Movement happens instantly, while color and opacity still fade.
+   Presses dim rather than shrink */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-property: color, background-color, border-color, opacity, visibility !important;
+  }
+
+  .btn:active:not(:disabled),
+  .nav-link:active,
+  .menu-button:active,
+  .social-link:active,
+  .tag-filter-toggle:active,
+  .tag-filter-btn:active,
+  .proj-clear-btn:active,
+  .learnMoreBtn:active,
+  .pp-link-btn:active,
+  .info-card:active,
+  .pp-page-link:active,
+  .contact-link-row:active {
+    scale: none;
+    transform: none;
+    opacity: 0.7;
+  }
 }

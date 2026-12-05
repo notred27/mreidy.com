@@ -1,22 +1,13 @@
 .lazyimg-wrap {
   position: relative;
-  /* overflow: hidden; */
 }
 
 .lazyimg-skeleton {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(
-    100deg,
-    rgba(255, 255, 255, 0.04) 30%,
-    rgba(255, 255, 255, 0.11) 50%,
-    rgba(255, 255, 255, 0.04) 70%
-  );
-  background-size: 200% 100%;
-  animation: lazyimg-shimmer 1.4s ease-in-out infinite;
-  opacity: 1;
-  transition: opacity 0.3s ease;
+  background: var(--surface);
+  transition: opacity 300ms var(--ease);
 }
 
 .lazyimg-skeleton--hidden {
@@ -28,24 +19,9 @@
   position: relative;
   z-index: 1;
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity 300ms var(--ease);
 }
 
 .lazyimg-img--visible {
   opacity: 1;
-}
-
-@keyframes lazyimg-shimmer {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lazyimg-skeleton {
-    animation: none;
-  }
 }

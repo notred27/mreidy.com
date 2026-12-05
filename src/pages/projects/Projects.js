@@ -1,20 +1,30 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 
-import { applications, websites, games } from './ProjectData.js';
+import { ALL_PROJECTS, CATEGORIES } from './projectList.js';
 import Layout from '../../components/Layout.js';
+import FeaturedProjects from '../../components/FeaturedProjects.js';
 
 import "./Projects.css";
 
 // ── TAG FILTERING ─────────────────────────────────────────────
 
-function getAllTags() {
-    const tagSet = new Set();
-    [...applications, ...websites, ...games].forEach(p =>
-        p.tags.forEach(t => tagSet.add(t))
+const COMMON_TAG_COUNT = 10;
+
+function countTags() {
+    const counts = new Map();
+    ALL_PROJECTS.forEach(p =>
+        p.tags.forEach(t => counts.set(t, (counts.get(t) ?? 0) + 1))
     );
-    return Array.from(tagSet).sort();
+    return counts;
 }
+
+const TAG_COUNTS = countTags();
+const ALL_TAGS = [...TAG_COUNTS.keys()].sort();
+// The most used tags, shown before "More"
+const COMMON_TAGS = new Set(
+    [...ALL_TAGS].sort((a, b) => TAG_COUNTS.get(b) - TAG_COUNTS.get(a)).slice(0, COMMON_TAG_COUNT)
+);
 
 function filterAndSort(projects, selectedTags) {
     if (selectedTags.length === 0) return projects;
@@ -23,49 +33,72 @@ function filterAndSort(projects, selectedTags) {
         .sort((a, b) => {
             const aM = a.tags.filter(t => selectedTags.includes(t)).length;
             const bM = b.tags.filter(t => selectedTags.includes(t)).length;
-            return bM - aM;
+            return bM - aM || b.year - a.year;
         });
 }
 
-// ── PROJECT CARD ──────────────────────────────────────────────
+// ── PROJECT ROW ───────────────────────────────────────────────
 
-function ProjectCard({ path, image, title, tags, year }) {
+// Lets the detail page's "Back to projects" return through history
+const FROM_LIST = { listDepth: 1 };
+
+function ProjectRow({ path, title, image, thumb = image, summary, year, github, live, liveLabel = 'Live demo', matches }) {
     return (
-        <Link to={`/projects/${path}`} className="proj-card">
-            <div className="proj-card-img-wrap">
-                <img
-                    src={image}
-                    alt={title}
-                    className="proj-card-img"
-                    loading="lazy"
-                />
+        <li className="proj-row">
+            <span className="proj-row-year meta">{year}</span>
+            {/* Decorative: the title beside it already names the project */}
+            <img src={thumb} alt="" className="proj-row-thumb" loading="lazy" />
+            <div className="proj-row-main">
+                {/* The title link stretches over the whole row */}
+                <h3 className="proj-row-title">
+                    <Link to={`/projects/${path}`} state={FROM_LIST} className="proj-row-link">{title}</Link>
+                </h3>
+                <p className="proj-row-summary">{summary}</p>
+                {matches && (
+                    <div className="tag-list proj-row-tags">
+                        {matches.map(t => <span className="tech-pill" key={t}>{t}</span>)}
+                    </div>
+                )}
             </div>
-            <div className="proj-card-body">
-                {/* <div className="proj-card-meta">
-                    {year && <span className="proj-card-year">{year}</span>}
-                </div> */}
-                <h3 className="proj-card-title">{title}</h3>
-                <div className="proj-card-tags">
-                    {tags.slice(0, 4).map(t => (
-                        <span className="tech-pill" key={t}>{t}</span>
-                    ))}
-                    {tags.length > 4 && (
-                        <span className="tech-pill proj-card-more">+{tags.length - 4}</span>
-                    )}
-                </div>
+            <div className="proj-row-actions">
+                {live && (
+                    <a href={live} target="_blank" rel="noopener noreferrer" className="project-link" aria-label={`${liveLabel}: ${title}`}>
+                        <ion-icon name="open-outline" />
+                        {liveLabel}
+                    </a>
+                )}
+                {github && (
+                    <a href={github} target="_blank" rel="noopener noreferrer" className="project-link" aria-label={`GitHub: ${title}`}>
+                        <ion-icon name="logo-github" />
+                        GitHub
+                    </a>
+                )}
             </div>
-        </Link>
+        </li>
     );
 }
 
 // ── TAG FILTER ────────────────────────────────────────────────
 
-function TagFilter({ allTags, selectedTags, setSelectedTags }) {
-    const [isOpen, setIsOpen] = useState(false);
+// How the panel looked at each history entry, so Back restores the same page height
+const panelByEntry = new Map();
+
+function TagFilter({ selectedTags, setSelectedTags }) {
+    const { key } = useLocation();
+    const [isOpen, setIsOpen] = useState(() => panelByEntry.get(key)?.isOpen ?? false);
+    const [showsAll, setShowsAll] = useState(() => panelByEntry.get(key)?.showsAll ?? false);
+
+    useEffect(() => {
+        panelByEntry.set(key, { isOpen, showsAll });
+    }, [key, isOpen, showsAll]);
+
+    // A selected tag stays visible even when it isn't a common one
+    const shownTags = showsAll ? ALL_TAGS : ALL_TAGS.filter(t => COMMON_TAGS.has(t) || selectedTags.includes(t));
+    const hiddenCount = ALL_TAGS.length - shownTags.length;
 
     const toggle = tag =>
-        setSelectedTags(prev =>
-            prev.includes(tag) ? prev.filter(t => t !== tag) : [...prev, tag]
+        setSelectedTags(
+            selectedTags.includes(tag) ? selectedTags.filter(t => t !== tag) : [...selectedTags, tag]
         );
 
     return (
@@ -88,114 +121,106 @@ function TagFilter({ allTags, selectedTags, setSelectedTags }) {
 
             {isOpen && (
                 <div className="tag-filter-wrap">
-                    {allTags.map(tag => (
+                    {shownTags.map(tag => (
                         <button
                             key={tag}
+                            type="button"
+                            aria-pressed={selectedTags.includes(tag)}
                             className={`tag-filter-btn ${selectedTags.includes(tag) ? 'active' : ''}`}
                             onClick={() => toggle(tag)}
                         >
                             {tag}
                         </button>
                     ))}
+                    {(showsAll || hiddenCount > 0) && (
+                        <button
+                            type="button"
+                            className="tag-filter-btn tag-filter-more"
+                            aria-expanded={showsAll}
+                            onClick={() => setShowsAll(s => !s)}
+                        >
+                            {showsAll ? 'Show fewer' : `${hiddenCount} more`}
+                        </button>
+                    )}
                 </div>
             )}
         </div>
     );
 }
 
-// ── SECTION ───────────────────────────────────────────────────
-
-function ProjectSection({ eyebrow, title, projects }) {
-    if (projects.length === 0) return null;
-    return (
-        <section className="proj-section">
-            <p className="section-eyebrow">{eyebrow}</p>
-            <h2 className="section-title">{title}</h2>
-            <div className="proj-grid">
-                {projects.map(p => <ProjectCard key={p.path} {...p} />)}
-            </div>
-        </section>
-    );
-}
-
 // ── PAGE ──────────────────────────────────────────────────────
 
 function Projects() {
-    const [selectedTags, setSelectedTags] = useState([]);
-    const allTags = getAllTags();
+    // Selected tags live in the URL, so they survive Back and can be shared
+    const [searchParams, setSearchParams] = useSearchParams();
+    const selectedTags = searchParams.getAll('tag');
+    const setSelectedTags = tags =>
+        setSearchParams(tags.map(t => ['tag', t]), { replace: true, preventScrollReset: true });
 
     const isFiltering = selectedTags.length > 0;
-    const allProjects = [...applications, ...websites, ...games];
-    const filtered    = filterAndSort(allProjects, selectedTags);
+    const filtered = filterAndSort(ALL_PROJECTS, selectedTags);
+    const resultText = `${filtered.length} project${filtered.length !== 1 ? 's' : ''} with ${selectedTags.length > 1 ? 'any of these tags' : 'this tag'}`;
 
     return (
         <Layout pageIndex={3}>
             {/* ── HERO ─────────────────────────────────── */}
-            <div className="proj-hero page-hero noise">
-                <div className="proj-header">
-                    <p className="section-eyebrow">What I've built</p>
-                    <h1 className="proj-page-title">Projects</h1>
-                    <p className="proj-page-sub">
-                        {allProjects.length} projects across applications, websites, and games.
-                    </p>
+            <div className="proj-hero page-hero">
+                <div>
+                    <h1 className="page-title">Projects</h1>
+                    <p className="page-sub">{ALL_PROJECTS.length} projects across applications, websites, and games</p>
                 </div>
             </div>
 
-            <div className="proj-outer">
+            <div className="section proj-outer">
 
-                {/* ── TAG FILTER ───────────────────────────── */}
-                <TagFilter
-                    allTags={allTags}
-                    selectedTags={selectedTags}
-                    setSelectedTags={setSelectedTags}
-                />
+                <div className="proj-toolbar">
+                    {!isFiltering && (
+                        <nav className="proj-jump" aria-label="Project categories">
+                            {CATEGORIES.map(c => (
+                                <Link key={c.id} to={{ hash: c.id }} replace className="proj-jump-link">{c.title}</Link>
+                            ))}
+                        </nav>
+                    )}
+                    <TagFilter
+                        selectedTags={selectedTags}
+                        setSelectedTags={setSelectedTags}
+                    />
+                </div>
+
+                {/* Stays mounted so screen readers hear the count change */}
+                <div className={isFiltering ? 'proj-result-bar' : undefined}>
+                    <p className="meta" role="status">{isFiltering ? resultText : ''}</p>
+                    {isFiltering && (
+                        <button type="button" className="proj-clear-btn" onClick={() => setSelectedTags([])}>
+                            Clear filters
+                        </button>
+                    )}
+                </div>
 
                 {/* ── RESULTS ──────────────────────────────── */}
                 {isFiltering ? (
-                    <section className="proj-section">
-                        <p className="section-eyebrow">
-                            {filtered.length} match{filtered.length !== 1 ? 'es' : ''}
-                        </p>
-                        <h2 className="section-title">
-                            Filtered results
-                            <button
-                                className="proj-clear-btn"
-                                onClick={() => setSelectedTags([])}
-                            >
-                                Clear filters ×
-                            </button>
-                        </h2>
-                        <div className="proj-grid">
-                            {filtered.map(p => <ProjectCard key={p.path} {...p} />)}
-                        </div>
+                    <section className="proj-section" aria-label="Filtered results">
+                        <ul className="proj-list">
+                            {filtered.map(p => (
+                                <ProjectRow key={p.path} {...p} matches={p.tags.filter(t => selectedTags.includes(t))} />
+                            ))}
+                        </ul>
                     </section>
                 ) : (
                     <>
-                        <ProjectSection
-                            eyebrow="Tools & research"
-                            title="Applications"
-                            projects={applications}
-                        />
+                        <section className="proj-section proj-featured">
+                            <h2 className="section-title">Featured</h2>
+                            <FeaturedProjects linkState={FROM_LIST} />
+                        </section>
 
-                        <span id="websites"  />
-
-                        <hr/>
-
-                        <ProjectSection
-                            eyebrow="Full-stack & frontend"
-                            title="Websites"
-                            projects={websites}
-                        />
-
-                        <span id="games"  />
-                        <hr />
-
-                        <ProjectSection
-                        
-                            eyebrow="Game jams & side projects"
-                            title="Games"
-                            projects={games}
-                        />
+                        {CATEGORIES.map(c => (
+                            <section key={c.id} id={c.id} className="proj-section">
+                                <h2 className="section-title">{c.title}</h2>
+                                <ul className="proj-list">
+                                    {c.projects.map(p => <ProjectRow key={p.path} {...p} />)}
+                                </ul>
+                            </section>
+                        ))}
                     </>
                 )}
             </div>
