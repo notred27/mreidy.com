@@ -1,6 +1,6 @@
 // The longer write-up some projects have, from the caseStudy field in ProjectData.
 // Every part is optional, and a part with nothing in it isn't shown
-function CaseStudy({ glance = [], goal, contributions = [], outcome, reflection }) {
+function CaseStudy({ glance = [], goal, contributionsTitle = 'My contributions', contributions = [], outcome, reflection }) {
 	const text = (title, body) => body && (
 		<section className="pp-section">
 			<h2 className="pp-label">{title}</h2>
@@ -28,7 +28,7 @@ function CaseStudy({ glance = [], goal, contributions = [], outcome, reflection 
 
 			{contributions.length > 0 && (
 				<section className="pp-section">
-					<h2 className="pp-label">My contributions</h2>
+					<h2 className="pp-label">{contributionsTitle}</h2>
 					{contributions.map(c => (
 						<div className="cs-contribution" key={c.title}>
 							<h3>{c.title}</h3>

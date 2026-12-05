@@ -21,9 +21,9 @@ export const FEATURED_PROJECTS = [
     {
         tag: 'Game · Unity',
         slug: 'out-of-signal',
-        title: 'Out of Signal',
+        title: 'No Signal',
         image: outOfSignalImg,
-        imageAlt: 'A swarm of glowing fireflies in a dark cave',
+        imageAlt: 'Fireflies among giant mushrooms on a cave path',
         desc: 'Follow the fireflies to find your way out of a cave. Made for thatgamejam #02, as lead programmer on a team of five.',
         techs: ['Unity', 'C#'],
         live: 'https://notred27.itch.io/out-of-signal',

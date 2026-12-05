@@ -146,7 +146,7 @@ function About() {
                         { href: '/projects/under-pressure', img: pressureImg, alt: 'Under Pressure', event: "DandyHacks '24", name: 'Under Pressure', awards: ['1st Place — Entertainment Track', '1st Place Overall'] },
                         { href: '/projects/flames-legacy', img: flameImg, alt: "Flame's Legacy", event: "Excalibur '25", name: "Flame's Legacy", awards: ['1st Place Overall'] },
                         { href: '/projects/revolution', img: revolutionImg, alt: 'Revolution', event: "GMTK Game Jam '26", name: 'Revolution', role: 'Lead programmer' },
-                        { href: '/projects/out-of-signal', img: outOfSignalImg, alt: 'Out of Signal', event: "thatgamejam '26", name: 'Out of Signal', role: 'Lead programmer' },
+                        { href: '/projects/out-of-signal', img: outOfSignalImg, alt: 'No Signal', event: "thatgamejam '26", name: 'No Signal', role: 'Lead programmer' },
                     ].map(g => (
                         <Link to={g.href} className="game-card" key={g.name}>
                             <img loading="lazy" src={g.img} alt={g.alt} className="game-card-img" />

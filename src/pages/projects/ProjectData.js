@@ -1,5 +1,8 @@
 import urabot from '../../assets/projectPreview/urabot.png';
 import aigc from '../../assets/projectPreview/AIGC.png';
+import aigcBayer from '../../assets/caseStudy/aigc-bayer.webp';
+import aigcFeatures from '../../assets/caseStudy/aigc-features.webp';
+import aigcRoc from '../../assets/caseStudy/aigc-roc.webp';
 import urready from '../../assets/projectPreview/urready.png';
 import fileshare from '../../assets/projectPreview/fileshare.PNG';
 import graph from '../../assets/projectPreview/graph.png';
@@ -17,7 +20,10 @@ import mreidyThumb from '../../assets/thumbs/mreidy.webp';
 import rwSummary from '../../assets/caseStudy/rw-summary.webp';
 import rwKills from '../../assets/caseStudy/rw-kills.webp';
 import rwShare from '../../assets/caseStudy/rw-share.webp';
-import outOfSignal from '../../assets/projectPreview/out-of-signal.png';
+import outOfSignal from '../../assets/projectPreview/out-of-signal.webp';
+import oosFireflies from '../../assets/caseStudy/oos-fireflies.webp';
+import oosWater from '../../assets/caseStudy/oos-water.webp';
+import oosSky from '../../assets/caseStudy/oos-sky.webp';
 import outOfSignalThumb from '../../assets/thumbs/out-of-signal.webp';
 import revolution from '../../assets/projectPreview/revolution.png';
 import revolutionThumb from '../../assets/thumbs/revolution.webp';
@@ -63,13 +69,47 @@ export const applications = [
         github: 'https://github.com/notred27/AI-Generated-Image-Classifiers',
         live: 'https://ieeexplore.ieee.org/document/10386096',
         liveLabel: 'Paper',
-        description:
-            'Research classifiers for detecting AI-generated images using novel Color Filter Array (CFA) interpolation artifacts and fine-tuned CNNs. Achieved above-human accuracy (73–86%) on a 2,800-image dataset. Published at IEEE International Conference on Big Data 2023.',
-        highlights: [
-            'Published at IEEE BigData 2023',
-            'Achieved 73–86% accuracy, outperforming human benchmarks',
-            'Novel CFA-based feature extraction without requiring deep learning',
-        ],
+        description: 'Research into telling AI-generated images apart from camera photos, comparing three fine-tuned CNNs with classifiers built on the traces of Color Filter Array (CFA) interpolation. Published at the IEEE International Conference on Big Data 2023.',
+        highlights: ['Published at IEEE BigData 2023','Fine-tuned CNNs reached up to 86% accuracy on a diverse 2,800-image dataset','CFA-based feature extraction that classifies without deep learning'],
+        caseStudy: {
+            glance: [
+                { label: 'Role', value: 'Project lead and lead author' },
+                { label: 'Lab', value: 'University of Rochester' },
+                { label: 'Team', value: 'Co-authored with Henry Mallon and Dr. Jiebo Luo (advisor)' },
+                { label: 'Methods', value: 'Three CNNs and two CFA-based classifiers' },
+                { label: 'Published', value: 'IEEE International Conference on Big Data 2023' },
+            ],
+            goal: 'AI-generated images are getting hard to tell apart from real photos by eye, which makes them an easy tool for misinformation and false evidence. We set out to test whether deep learning, or the way digital cameras build an image, could tell the two apart.',
+            contributionsTitle: 'The approach',
+            contributions: [
+                {
+                    title: 'The camera fingerprint',
+                    text: 'Most digital cameras record only one color per pixel, through a color filter array such as the 2x2 Bayer pattern, and estimate the other two from neighboring pixels. That interpolation links nearby pixels in a predictable way. Images from GANs and diffusion models never pass through a sensor, so they should not carry the same relationships.',
+                    image: aigcBayer,
+                    imageAlt: 'A 2x2 Bayer array and the red, green and blue sampling patterns it produces',
+                    caption: 'A Bayer array and the patterns it samples. Figure from the paper, © 2023 IEEE',
+                },
+                {
+                    title: 'Re-interpolation features',
+                    text: 'Each image is reduced to an approximation of its raw sensor data, then rebuilt with four interpolation algorithms: bilinear, bicubic, smooth hue and gradient-corrected linear. The percent error between the original and the rebuilt image gives two features. A single score is classified with a threshold, and the red, green and blue errors from the closest algorithm feed a small neural network.',
+                    image: aigcFeatures,
+                    imageAlt: 'Pipeline from an input image through four interpolation algorithms to error scores',
+                    caption: 'Building the two features from one image. Figure from the paper, © 2023 IEEE',
+                },
+                {
+                    title: 'Deep learning comparison',
+                    text: 'ResNet50, DenseNet121 and InceptionV3 were adapted to give a real or generated answer. We built two datasets from Kaggle sources: a sparse one with faces only, and a diverse one of about 2,800 images that adds more faces, cats and dogs, and more generators. Training on one and testing on both showed how well each method carried over to unfamiliar images.',
+                },
+                {
+                    title: 'Evaluating the thresholds',
+                    text: 'We compared every interpolation algorithm across the arrangements of the Bayer array. Bicubic interpolation worked best for thresholding, while the arrangement made little difference.',
+                    image: aigcRoc,
+                    imageAlt: 'ROC curves for thresholding classifiers using the four interpolation algorithms',
+                    caption: 'ROC curves for the four algorithms. Figure from the paper, © 2023 IEEE',
+                },
+            ],
+            outcome: 'Trained on the diverse dataset, the CNNs reached 84.6% to 86.1% accuracy, with InceptionV3 highest. The CFA threshold, which uses no deep learning, reached 76.4% on the sparse dataset and 73.6% on the diverse one, and the CFA neural network reached 86.8% on the sparse dataset. The CNNs scored 100% on sparse test data after training on it, a sign of overfitting, and fell to 82% to 83% on the diverse set. The study was limited by dataset size, the four algorithms tested and the unpublished details of real camera pipelines. It was published at IEEE BigData 2023.',
+        },
         tags: ['Python', 'MATLAB', 'PyTorch', 'ResNet-50', 'Deep Learning', 'Computer Vision'],
     },
     {
@@ -330,7 +370,7 @@ export const websites = [
 export const games = [
     {
         path: 'out-of-signal',
-        title: 'Out of Signal',
+        title: 'No Signal',
         summary: '3D exploration game about following fireflies out of a cave, made for thatgamejam #02',
         image: outOfSignal,
         thumb: outOfSignalThumb,
@@ -338,14 +378,51 @@ export const games = [
         github: null,
         live: 'https://notred27.itch.io/out-of-signal',
         liveLabel: 'itch.io',
+        video: 'https://www.youtube.com/watch?v=GJRTwJ6wiew',
         description:
-            'An exploration game built in Unity with C# for thatgamejam #02. Lost in the woods and focused on technology, you fall into a cave, then follow the fireflies and explore nature to find your way back out. I was the lead programmer on a team of five.',
+            'An exploration game by Waffle Works Games. Lost in the woods and focused on technology, you fall into a cave, then follow the fireflies and explore nature to find your way back out.',
         highlights: [
-            'Lead programmer on a team of five',
-            'Made for thatgamejam #02',
+            'Lead programmer on a team of five, made in one week',
+            'Boids flocking for the fireflies, plus water and sky shaders',
             'Theme music composed by Jason Grace',
         ],
         tags: ['Unity', 'C#'],
+        caseStudy: {
+            glance: [
+                { label: 'Role', value: 'Lead programmer' },
+                { label: 'Studio', value: 'Waffle Works Games' },
+                { label: 'Team', value: '1 level designer and producer, 2 programmers and 2 artists' },
+                { label: 'Engine', value: 'Unity, with C#' },
+                { label: 'Timeline', value: 'One week' },
+                { label: 'Music', value: 'Theme composed by Jason Grace' },
+                { label: 'Jam', value: "thatgamejam #02, thatgamecompany's game jam" },
+            ],
+            goal: 'Turn a player focused on technology back toward nature: lost in a cave, they find the way out by exploring and following the fireflies.',
+            contributions: [
+                {
+                    title: 'Firefly flocking',
+                    text: 'I implemented a Boids system for the fireflies, with each one steering by its neighbors. They have two states: hovering around a marker while still keeping their spacing, or flocking freely anywhere inside a set boundary. To save performance, the same fireflies are reused between sections instead of spawning more.',
+                    image: oosFireflies,
+                    imageAlt: 'A loose swarm of glowing fireflies in a dark cave',
+                    caption: 'The swarm in flight',
+                },
+                {
+                    title: 'Water shader',
+                    text: 'I wrote the shaders for the water that runs through the cave. It fakes shoreline foam by calculating where the water intersects the surrounding meshes, and uses noise for surface texture and the look of movement.',
+                    image: oosWater,
+                    imageAlt: 'A channel of water running between cave rocks, with fireflies ahead',
+                    caption: 'Water below the path',
+                },
+                {
+                    title: 'Sky shader',
+                    text: 'I wrote the shader for the starry sky seen through the openings above the cave. The stars stay in fixed positions and twinkle over time.',
+                    image: oosSky,
+                    imageAlt: 'A purple night sky full of stars through an opening in the rocks',
+                    caption: 'The sky near the way out',
+                },
+            ],
+            outcome: 'We submitted the game to thatgamejam #02. It is free to download for Windows on itch.io.',
+        },
     },
     {
         path: 'revolution',

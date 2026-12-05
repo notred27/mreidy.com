@@ -111,7 +111,18 @@ function ProjectPage() {
 										{project.liveLabel ?? 'Live demo'}
 									</a>
 								)}
-								{!project.github && !project.live && (
+								{project.video && (
+									<a
+										href={project.video}
+										target="_blank"
+										rel="noopener noreferrer"
+										className="pp-link-btn"
+									>
+										<ion-icon name="logo-youtube" />
+										Watch playthrough
+									</a>
+								)}
+								{!project.github && !project.live && !project.video && (
 									<span className="pp-no-links">No public links available</span>
 								)}
 							</div>
