@@ -2,8 +2,8 @@ import { useEffect, useLayoutEffect } from 'react';
 import { Link } from 'react-router-dom';
 
 import Router, { Logo } from "./Router";
-import SocialLinks from './SocialLinks.js';
-import FooterBlobs from './FooterBlobs.js';
+import SocialLinks from './SocialLinks.jsx';
+import FooterBlobs from './FooterBlobs.jsx';
 
 // Indexed by pageIndex; error pages fall back to the home theme
 const THEMES = ['home', 'about', 'experience', 'projects', 'papers', 'contact'];

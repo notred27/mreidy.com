@@ -1,15 +1,15 @@
 import { useParams, useLocation, useNavigate, Link } from "react-router-dom";
 
-import Layout from '../../components/Layout.js';
-import SkeletonImg from '../../components/SkeletonImg.js';
-import ErrorPage from "../errors/ErrorPage.js";
-import CaseStudy from './CaseStudy.js';
+import Layout from '../../components/Layout.jsx';
+import SkeletonImg from '../../components/SkeletonImg.jsx';
+import ErrorPage from "../errors/ErrorPage.jsx";
+import CaseStudy from './CaseStudy.jsx';
 
 import { applications, websites } from './ProjectData.js';
 import { LIST_ORDER } from './projectList.js';
 
 import './ProjectPage.css';
-import Icon from '../../components/Icon.js';
+import Icon from '../../components/Icon.jsx';
 
 function getCategory(project) {
 	if (applications.find(p => p.path === project.path)) return { label: 'Applications', anchor: 'applications' };

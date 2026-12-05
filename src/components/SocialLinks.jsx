@@ -3,7 +3,7 @@ import linkedin from '../assets/logos/linkedin.webp';
 import orcid from '../assets/logos/ORCID.png';
 import riftingWrapped from '../assets/logos/rifting-wrapped.png';
 import resumeFile from '../assets/files/resume.pdf';
-import Icon from './Icon.js';
+import Icon from './Icon.jsx';
 
 export default function SocialLinks({ withResume = false, withRiftingWrapped = false }) {
     return (

@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
 
-import Layout from '../../components/Layout.js';
-import HeroBlobs from '../../components/HeroBlobs.js';
-import SocialLinks from '../../components/SocialLinks.js';
-import FeaturedProjects from '../../components/FeaturedProjects.js';
-import InfoCard from './InfoCard.js';
-import MosaicPortrait from './MosaicPortrait.js';
-import MosaicPhoto from './MosaicPhoto.js';
+import Layout from '../../components/Layout.jsx';
+import HeroBlobs from '../../components/HeroBlobs.jsx';
+import SocialLinks from '../../components/SocialLinks.jsx';
+import FeaturedProjects from '../../components/FeaturedProjects.jsx';
+import InfoCard from './InfoCard.jsx';
+import MosaicPortrait from './MosaicPortrait.jsx';
+import MosaicPhoto from './MosaicPhoto.jsx';
 
 import introPhoto from '../../assets/images/webP/galla.webp';
 import hackathonPhoto from '../../assets/images/webP/hackathon.webp';
@@ -17,7 +17,7 @@ import browserIcon from '../../assets/icons/browser.svg';
 import complexityHierarchyIcon from '../../assets/icons/complexity-hierarchy.svg';
 
 import './home.css';
-import Icon from '../../components/Icon.js';
+import Icon from '../../components/Icon.jsx';
 
 
 function Home() {

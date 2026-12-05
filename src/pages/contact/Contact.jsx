@@ -1,10 +1,10 @@
 import { useState } from "react";
-import Layout from '../../components/Layout.js';
-import LazyImg from '../../components/LazyImg.js';
+import Layout from '../../components/Layout.jsx';
+import LazyImg from '../../components/LazyImg.jsx';
 import './Contact.css';
 
 import orcid from './../../assets/logos/ORCID.png';
-import Icon from '../../components/Icon.js';
+import Icon from '../../components/Icon.jsx';
 
 const REASONS = [
     "Job opportunity",

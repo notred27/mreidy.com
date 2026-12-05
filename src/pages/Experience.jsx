@@ -1,8 +1,8 @@
 import { Fragment } from 'react';
 
-import Layout from '../components/Layout.js';
+import Layout from '../components/Layout.jsx';
 import './Experience.css';
-import Icon from '../components/Icon.js';
+import Icon from '../components/Icon.jsx';
 
 // A blank line separates blocks, and a block of "◦" lines is a bulleted list
 function Description({ text }) {

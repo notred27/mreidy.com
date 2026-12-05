@@ -4,7 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 
 import useWindow from "../hooks/useWindow";
 import "./Router.css";
-import Icon from './Icon.js';
+import Icon from './Icon.jsx';
 
 const LINKS = [
     { to: '/', label: 'Home' },

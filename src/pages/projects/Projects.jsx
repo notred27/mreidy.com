@@ -2,12 +2,12 @@ import { useEffect, useState } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 
 import { ALL_PROJECTS, CATEGORIES } from './projectList.js';
-import Layout from '../../components/Layout.js';
-import FeaturedProjects from '../../components/FeaturedProjects.js';
-import SkeletonImg from '../../components/SkeletonImg.js';
+import Layout from '../../components/Layout.jsx';
+import FeaturedProjects from '../../components/FeaturedProjects.jsx';
+import SkeletonImg from '../../components/SkeletonImg.jsx';
 
 import "./Projects.css";
-import Icon from '../../components/Icon.js';
+import Icon from '../../components/Icon.jsx';
 
 // ── TAG FILTERING ─────────────────────────────────────────────
 

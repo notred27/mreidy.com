@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
 
-import Layout from '../../components/Layout.js';
-import LazyImg from '../../components/LazyImg.js';
-import SkeletonImg from '../../components/SkeletonImg.js';
+import Layout from '../../components/Layout.jsx';
+import LazyImg from '../../components/LazyImg.jsx';
+import SkeletonImg from '../../components/SkeletonImg.jsx';
 
-import ExperienceSnapshot from './ExperienceSnapshot.js';
+import ExperienceSnapshot from './ExperienceSnapshot.jsx';
 
 import pbkLogo from '../../assets/logos/pbk.avif';
 import melLogo from '../../assets/logos/mel.png';
@@ -17,7 +17,7 @@ import revolutionImg from '../../assets/thumbs/revolution.webp';
 import outOfSignalImg from '../../assets/thumbs/out-of-signal.webp';
 
 import './about.css';
-import Icon from '../../components/Icon.js';
+import Icon from '../../components/Icon.jsx';
 
 
 function About() {

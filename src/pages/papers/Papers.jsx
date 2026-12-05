@@ -1,8 +1,11 @@
-import Layout from '../../components/Layout.js';
-import SkeletonImg from '../../components/SkeletonImg.js';
+import Layout from '../../components/Layout.jsx';
+import SkeletonImg from '../../components/SkeletonImg.jsx';
 import { PaperData } from './data';
 
 import './Paper.css'
+
+// Every thumbnail's URL, so a paper only has to name its file
+const thumbs = import.meta.glob('../../assets/paper_thumbs/*', { eager: true, import: 'default' });
 
 import ieee from '../../assets/logos/ieee.png';
 import arxiv from '../../assets/logos/arxiv.png';
@@ -27,7 +30,7 @@ function Papers() {
                 <SkeletonImg
                     className='PaperImg'
                     alt=''
-                    src={require('../../assets/paper_thumbs/' + image)}
+                    src={thumbs['../../assets/paper_thumbs/' + image]}
                     width="320"
                     height="414"
                     loading="lazy"

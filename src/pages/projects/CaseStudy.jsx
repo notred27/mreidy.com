@@ -1,4 +1,4 @@
-import SkeletonImg from '../../components/SkeletonImg.js';
+import SkeletonImg from '../../components/SkeletonImg.jsx';
 
 // The longer write-up some projects have, from the caseStudy field in ProjectData.
 // Every part is optional, and a part with nothing in it isn't shown

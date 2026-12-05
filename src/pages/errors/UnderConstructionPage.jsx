@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import Layout from '../../components/Layout.js';
+import Layout from '../../components/Layout.jsx';
 
 import './error.css';
 

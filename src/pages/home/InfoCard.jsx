@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import Icon from '../../components/Icon.js';
+import Icon from '../../components/Icon.jsx';
 
 
 export default function InfoCard({ title, desc, linkText, linkDir, image }) {

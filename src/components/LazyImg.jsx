@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { loadImage } from "../assets/loadImage";
-import SkeletonImg from "./SkeletonImg.js";
+import SkeletonImg from "./SkeletonImg.jsx";
 
 /** An image from assets/images/webP, fetched by file name. */
 export default function LazyImg({ imageKey, alt = "", style = {}, className = "", isBackgroundFilled = false, skeleton = true }) {

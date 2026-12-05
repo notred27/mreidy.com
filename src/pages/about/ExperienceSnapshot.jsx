@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import './experience-snapshot.css';
-import Icon from '../../components/Icon.js';
+import Icon from '../../components/Icon.jsx';
 
 const EXPERIENCES = [
     {

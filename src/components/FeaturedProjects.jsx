@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom';
 import { FEATURED_PROJECTS } from '../pages/projects/projectList.js';
 
 import './FeaturedProjects.css';
-import SkeletonImg from './SkeletonImg.js';
-import Icon from './Icon.js';
+import SkeletonImg from './SkeletonImg.jsx';
+import Icon from './Icon.jsx';
 
 function FeaturedProject({ slug, tag, title, image, imageAlt, desc, techs, github, live, liveLabel = 'Live demo', linkState }) {
     const href = `/projects/${slug}`;
