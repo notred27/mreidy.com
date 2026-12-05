@@ -144,7 +144,7 @@ function About() {
                         { href: '/projects/two-tris', img: trisImg, alt: '2-Tris', event: "DandyHacks '22", name: '2-Tris', awards: ['1st Place — Entertainment Track', 'Best UI/UX'] },
                         { href: '/projects/turing-trouble', img: turingImg, alt: 'Turing Trouble', event: "DandyHacks '23", name: 'Turing Trouble', awards: ['1st Place — Entertainment Track'] },
                         { href: '/projects/under-pressure', img: pressureImg, alt: 'Under Pressure', event: "DandyHacks '24", name: 'Under Pressure', awards: ['1st Place — Entertainment Track', '1st Place Overall'] },
-                        { href: '/projects/flames-legacy', img: flameImg, alt: "Flame's Legacy", event: "Excalibur '25", name: "Flame's Legacy", awards: ['1st Place Overall'] },
+                        { href: '/projects/flames-legacy', img: flameImg, alt: "Flame's Legacy", event: "Xcalibur '25", name: "Flame's Legacy", awards: ['1st Place Overall'] },
                         { href: '/projects/revolution', img: revolutionImg, alt: 'Revolution', event: "GMTK Game Jam '26", name: 'Revolution', role: 'Lead programmer' },
                         { href: '/projects/out-of-signal', img: outOfSignalImg, alt: 'No Signal', event: "thatgamejam '26", name: 'No Signal', role: 'Lead programmer' },
                     ].map(g => (
@@ -173,10 +173,10 @@ function About() {
                         <figcaption className="photo-caption">DandyHacks 2022 — 2-Tris</figcaption>
                     </figure>
                     <figure className="photo-figure">
-                        <LazyImg imageKey="xcal" className="photo-img" alt="Excalibur Game Jam Team"
+                        <LazyImg imageKey="xcal" className="photo-img" alt="Xcalibur Game Jam team"
                             isBackgroundFilled={true}
                         />
-                        <figcaption className="photo-caption">Excalibur Game Jam 2025 — Flame's Legacy</figcaption>
+                        <figcaption className="photo-caption">Xcalibur’25 Game Jam — Flame's Legacy</figcaption>
                     </figure>
                 </div>
             </section>
