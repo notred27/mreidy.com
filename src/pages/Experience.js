@@ -1,5 +1,30 @@
+import { Fragment } from 'react';
+
 import Layout from '../components/Layout.js';
 import './Experience.css';
+import Icon from '../components/Icon.js';
+
+// A blank line separates blocks, and a block of "◦" lines is a bulleted list
+function Description({ text }) {
+    return (
+        <div className="timeline-description">
+            {text.split('\n\n').map(block => {
+                const lines = block.split('\n');
+                // Some blocks open with a sentence before their first bullet
+                const prose = lines.filter(l => !l.startsWith('◦'));
+                const bullets = lines.filter(l => l.startsWith('◦'));
+                return (
+                    <Fragment key={block}>
+                        {prose.length > 0 && <p>{prose.join(' ')}</p>}
+                        {bullets.length > 0 && (
+                            <ul>{bullets.map(b => <li key={b}>{b.replace(/^◦\s*/, '')}</li>)}</ul>
+                        )}
+                    </Fragment>
+                );
+            })}
+        </div>
+    );
+}
 
 function Experience() {
 
@@ -123,12 +148,7 @@ function Experience() {
                         <span className="company">{data.company}</span>
                     </h3>
 
-                    {/* Only render description block if there's actual text */}
-                    {data.description && (
-                        <p className="timeline-description" style={{ whiteSpace: 'pre-line' }}>
-                            {data.description}
-                        </p>
-                    )}
+                    {data.description && <Description text={data.description} />}
 
                     {data.links.length > 0 && (
                         <div className="timeline-links">
@@ -140,7 +160,7 @@ function Experience() {
                                     rel="noopener noreferrer"
                                     className="timeline-link"
                                 >
-                                    <ion-icon name="link-outline" />
+                                    <Icon name="link-outline" />
                                     {link.replace(/^https?:\/\//, '')}
                                 </a>
                             ))}

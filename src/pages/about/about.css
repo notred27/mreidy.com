@@ -3,7 +3,6 @@
 .about-page-header { display: flex; align-items: stretch; justify-content: space-between; gap: 16px; height: 15rem; }
 .about-page-header > div:first-child { align-self: center; }
 .about-page-header > .lazyimg-wrap { align-self: flex-end; width: min(220px, 40%); }
-.about-page-header .lazyimg-skeleton { display: none; }
 .about-hero-photo { display: block; width: 100%; max-height: 224px; object-fit: contain; object-position: bottom; }
 
 /* ── Education ──────────────────────────────────────── */
@@ -13,22 +12,27 @@
 .education-school { margin: 0 0 4px; font-size: 1.125rem; }
 .education-degree { margin: 0; font-weight: 500; }
 .education-meta { margin: 4px 0 24px; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-3); }
-.award-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; }
-.award-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-top: 1px solid var(--hairline); }
-.award-logo { width: 32px; height: 32px; flex-shrink: 0; border-radius: 4px; }
-.award-title { display: block; font-size: 0.9375rem; }
+.award-lead { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; padding: 24px 0; border-top: 1px solid var(--hairline); }
+.award-item { display: flex; align-items: flex-start; gap: 16px; }
+.award-mark { width: 40px; height: 40px; flex-shrink: 0; border-radius: 4px; }
+.icon.award-mark { display: flex; align-items: center; justify-content: center; font-size: 2rem; color: var(--accent); }
+.award-title { margin: 0 0 4px; font-size: 1.0625rem; }
 .award-desc { margin: 0; font-size: 0.875rem; color: var(--text-2); }
+.award-more { margin: 0; font-size: 0.8125rem; }
+.award-more div { display: grid; grid-template-columns: 14rem 1fr; gap: 0 16px; padding: 8px 0; border-top: 1px solid var(--hairline); }
+.award-more dt { font-weight: 600; }
+.award-more dd { margin: 0; color: var(--text-2); }
 
 /* ── Games ──────────────────────────────────────────── */
 .game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
 .game-card { display: flex; flex-direction: column; overflow: hidden; background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; text-decoration: none; transition: background-color 150ms var(--ease), border-color 150ms var(--ease); }
 .game-card:hover { background: var(--raised); border-color: var(--hairline-strong); }
-.game-card-img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: #000; }
+.game-card-img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: center 25%; }
 .game-card-body { display: flex; flex-direction: column; gap: 8px; padding: 16px; }
 .game-card-title { margin: 0; font-size: 1.0625rem; }
 .game-card-awards { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .game-card-awards li { display: flex; gap: 8px; font-size: 0.8125rem; line-height: 20px; color: var(--text-2); }
-.game-card-awards ion-icon { flex-shrink: 0; margin-top: 2px; font-size: 1rem; color: var(--accent); }
+.game-card-awards .icon { flex-shrink: 0; margin-top: 2px; font-size: 1rem; color: var(--accent); }
 
 .game-card-role { margin: 0; font-size: 0.8125rem; line-height: 20px; color: var(--text-2); }
 
@@ -55,13 +59,20 @@
 @media (max-width: 760px) {
   .education-card { grid-template-columns: 1fr; gap: 24px; padding: 24px; }
   .education-logo { width: 96px; }
+  .award-more div { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {
   .interests div { grid-template-columns: 1fr; }
 }
 
+/* On phones each game is a row, so award names get room, and the square photos pair up
+   under the first one to keep the page short */
 @media (max-width: 600px) {
-  .game-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .game-card-body { padding: 12px; }
+  .game-grid { grid-template-columns: 1fr; gap: 8px; }
+  .game-card { flex-direction: row; align-items: center; gap: 12px; padding: 12px; }
+  .game-card-img { flex: 0 0 104px; width: 104px; border-radius: 6px; }
+  .game-card-body { min-width: 0; gap: 4px; padding: 0; }
+  .photo-row--square { grid-template-columns: 1fr 1fr; gap: 16px 8px; }
+  .photo-row--square .photo-figure:first-child { grid-column: 1 / -1; }
 }

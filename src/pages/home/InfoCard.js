@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Icon from '../../components/Icon.js';
 
 
 export default function InfoCard({ title, desc, linkText, linkDir, image }) {
@@ -10,7 +11,7 @@ export default function InfoCard({ title, desc, linkText, linkDir, image }) {
             <p>{desc}</p>
             <span className="info-card-link">
                 {linkText}
-                <ion-icon name="arrow-forward-outline" />
+                <Icon name="arrow-forward-outline" />
             </span>
         </Link>
     );

@@ -36,37 +36,32 @@ function Root() {
 const router = createBrowserRouter([
   {
     element: <Root />,
+    errorElement: <ErrorPage />,
     children: [
       {
         path: "/",
         element: <Home />,
-        errorElement: <ErrorPage />,
       },
       {
         path: "/about",
         element: <About />,
-        errorElement: <ErrorPage />,
       },
       {
         path: "/experience",
         element: <Experience />,
-        errorElement: <ErrorPage />,
       },
       {
         path: "/projects",
         element: <Projects />,
-        errorElement: <ErrorPage />,
       },
       {
         path: "/papers",
         element: <Papers />,
-        errorElement: <ErrorPage />,
       },
 
       {
         path: "/contact",
         element: <Contact />,
-        errorElement: <ErrorPage />,
       },
       {
         path: "*",
@@ -81,7 +76,6 @@ const router = createBrowserRouter([
       {
         path: "/papers/:slug",
         element: <UnderConstructionPage />,
-        errorElement: <ErrorPage />,
       },
     ],
   },

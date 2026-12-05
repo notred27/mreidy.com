@@ -3,6 +3,7 @@ import linkedin from '../assets/logos/linkedin.webp';
 import orcid from '../assets/logos/ORCID.png';
 import riftingWrapped from '../assets/logos/rifting-wrapped.png';
 import resumeFile from '../assets/files/resume.pdf';
+import Icon from './Icon.js';
 
 export default function SocialLinks({ withResume = false, withRiftingWrapped = false }) {
     return (
@@ -23,7 +24,7 @@ export default function SocialLinks({ withResume = false, withRiftingWrapped = f
             )}
             {withResume && (
                 <a href={resumeFile} className="social-link" aria-label="Resume">
-                    <ion-icon name="document-text-outline" />
+                    <Icon name="document-text-outline" />
                 </a>
             )}
         </div>

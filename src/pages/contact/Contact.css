@@ -3,16 +3,17 @@
 .contact-page-header { display: flex; justify-content: space-between; gap: 16px; height: 15rem; }
 .contact-page-header > div:first-child { align-self: center; }
 .contact-page-header > .lazyimg-wrap { align-self: flex-end; flex-shrink: 0; width: clamp(96px, 18vw, 130px); }
-.contact-page-header .lazyimg-skeleton { display: none; }
 .contact-hero-photo { display: block; width: 100%; max-height: 216px; object-fit: contain; object-position: bottom; }
 
+/* Field edges need 3:1 against the page, more than a decorative hairline */
+.contact-body { --field-border: rgba(242, 245, 234, 0.4); }
 .contact-body { display: grid; grid-template-columns: 1fr 300px; gap: 48px; align-items: start; }
 .contact-form-wrap { display: flex; flex-direction: column; min-width: 0; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
 .form-field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
 .form-field label { font-size: 0.875rem; font-weight: 500; }
-.form-field input, .form-field textarea, .form-field select { width: 100%; min-height: 44px; padding: 8px 12px; background: var(--surface); border: 1px solid var(--hairline-strong); border-radius: 8px; color: var(--text); font-size: 1rem; transition: border-color 150ms var(--ease); }
-.form-field input::placeholder, .form-field textarea::placeholder { color: var(--text-3); opacity: 0.75; }
+.form-field input, .form-field textarea, .form-field select { width: 100%; min-height: 44px; padding: 8px 12px; background: var(--surface); border: 1px solid var(--field-border); border-radius: 8px; color: var(--text); font-size: 1rem; transition: border-color 150ms var(--ease); }
+.form-field input::placeholder, .form-field textarea::placeholder { color: var(--text-3); opacity: 1; }
 .form-field input:focus, .form-field textarea:focus, .form-field select:focus { border-color: var(--accent); }
 .form-field textarea { min-height: 144px; resize: vertical; }
 .form-field select option { background: var(--surface); }

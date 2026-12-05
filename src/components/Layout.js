@@ -25,11 +25,21 @@ export default function Layout({ children, pageIndex, title }) {
         document.title = pageTitle ? `${pageTitle} · Michael Reidy` : SITE_TITLE;
     }, [pageTitle]);
 
+    // Moves focus without putting a #main entry in the history
+    const skipToContent = e => {
+        e.preventDefault();
+        const main = document.getElementById('main');
+        main.focus({ preventScroll: true });
+        main.scrollIntoView();
+    };
+
     return (
         <div style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
+            <a href="#main" className="skip-link" onClick={skipToContent}>Skip to content</a>
+
             <Router pageIndex={pageIndex ?? 0} />
 
-            <main className='growToEnd'>
+            <main id="main" tabIndex={-1} className='growToEnd'>
                 {children}
             </main>
 

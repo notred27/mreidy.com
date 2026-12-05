@@ -4,6 +4,7 @@ import LazyImg from '../../components/LazyImg.js';
 import './Contact.css';
 
 import orcid from './../../assets/logos/ORCID.png';
+import Icon from '../../components/Icon.js';
 
 const REASONS = [
     "Job opportunity",
@@ -12,6 +13,14 @@ const REASONS = [
     "Just saying hi",
     "Other",
 ];
+
+// Long enough that a slow connection still gets through
+const SEND_TIMEOUT_MS = 20000;
+
+function sendError(status) {
+    if (status === 429) return "Too many messages just now. Wait a minute and try again";
+    return "The form service couldn't send your message. Try again, or reach me on LinkedIn";
+}
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -74,9 +83,13 @@ export default function Contact() {
         setLoading(true);
         setError("");
 
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), SEND_TIMEOUT_MS);
+
         try {
             const res = await fetch("https://formspree.io/f/mwvjgapd", {
                 method: "POST",
+                signal: controller.signal,
                 headers: { "Content-Type": "application/json", "Accept": "application/json" },
                 body: JSON.stringify({
                     name: form.name,
@@ -89,11 +102,14 @@ export default function Contact() {
             if (res.ok) {
                 setSubmitted(true);
             } else {
-                setError("Something went wrong. Please try again");
+                setError(sendError(res.status));
             }
-        } catch {
-            setError("Network error. Please try again");
+        } catch (err) {
+            setError(err.name === "AbortError"
+                ? "Sending took too long. Check your connection and try again"
+                : "Couldn't reach the form service. Check your connection and try again");
         } finally {
+            clearTimeout(timeout);
             setLoading(false);
         }
     };
@@ -110,7 +126,7 @@ export default function Contact() {
                             <h1 className="page-title">Contact</h1>
                             <p className="page-sub">Reach out if you have a project in mind or want to connect</p>
                         </div>
-                        <LazyImg imageKey="snowman" className="contact-hero-photo" alt="Me building a snowman" />
+                        <LazyImg imageKey="snowman" className="contact-hero-photo" alt="Me building a snowman" skeleton={false} />
                     </div>
                 </div>
 
@@ -124,9 +140,9 @@ export default function Contact() {
                         <div role="status">
                           {submitted && (
                             <div className="form-success">
-                                <ion-icon name="checkmark-circle-outline" class="form-success-icon" />
+                                <Icon name="checkmark-circle-outline" className="form-success-icon" />
                                 <h3>Message sent</h3>
-                                <p>Thanks for reaching out, {form.name.split(" ")[0]}. I'll get back to you as soon as I can.</p>
+                                <p>Thanks for reaching out, {form.name.trim().split(/\s+/)[0]}. I'll get back to you as soon as I can.</p>
                             </div>
                           )}
                         </div>
@@ -140,6 +156,7 @@ export default function Contact() {
                                             {...fieldProps("name")}
                                             type="text"
                                             autoComplete="name"
+                                            maxLength={100}
                                             placeholder="Jane Smith"
                                         />
                                         <FieldError name="name" message={fieldErrors.name} />
@@ -150,6 +167,7 @@ export default function Contact() {
                                             {...fieldProps("email")}
                                             type="email"
                                             autoComplete="email"
+                                            maxLength={254}
                                             placeholder="jane@example.com"
                                         />
                                         <FieldError name="email" message={fieldErrors.email} />
@@ -168,6 +186,7 @@ export default function Contact() {
                                     <label htmlFor="message">Message</label>
                                     <textarea
                                         {...fieldProps("message")}
+                                        maxLength={5000}
                                         placeholder="Tell me what's on your mind…"
                                     />
                                     <FieldError name="message" message={fieldErrors.message} />
@@ -192,7 +211,7 @@ export default function Contact() {
                             <h2 className="sidebar-card-title">Find me online</h2>
 
                             <a href="https://www.linkedin.com/in/michael-p-reidy/" className="contact-link-row" target="_blank" rel="noreferrer">
-                                <div className="contact-link-icon"><ion-icon name="logo-linkedin" /></div>
+                                <div className="contact-link-icon"><Icon name="logo-linkedin" /></div>
                                 <div className="contact-link-info">
                                     <span className="contact-link-label">LinkedIn</span>
                                     <span className="contact-link-handle">michael-p-reidy</span>
@@ -200,7 +219,7 @@ export default function Contact() {
                             </a>
 
                             <a href="https://github.com/notred27" className="contact-link-row" target="_blank" rel="noreferrer">
-                                <div className="contact-link-icon"><ion-icon name="logo-github" /></div>
+                                <div className="contact-link-icon"><Icon name="logo-github" /></div>
                                 <div className="contact-link-info">
                                     <span className="contact-link-label">GitHub</span>
                                     <span className="contact-link-handle">notred27</span>
@@ -208,7 +227,7 @@ export default function Contact() {
                             </a>
 
                             <a href="https://arxiv.org/search/cs?searchtype=author&query=Reidy%2C+M" className="contact-link-row" target="_blank" rel="noreferrer">
-                                <div className="contact-link-icon"><ion-icon name="document-text-outline" /></div>
+                                <div className="contact-link-icon"><Icon name="document-text-outline" /></div>
                                 <div className="contact-link-info">
                                     <span className="contact-link-label">arXiv</span>
                                     <span className="contact-link-handle">Michael Reidy</span>

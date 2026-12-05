@@ -13,7 +13,8 @@ import wrapped from '../../assets/projectPreview/wrapped.png';
 import mreidy from '../../assets/projectPreview/mreidy.png';
 
 import coremera from '../../assets/projectPreview/coremera.png';
-import flame from '../../assets/projectPreview/flame-gif.gif';
+import flame from '../../assets/stills/flame.webp';
+import flameClip from '../../assets/clips/flame.mp4';
 import flameThumb from '../../assets/thumbs/flame.webp';
 import underPressureThumb from '../../assets/thumbs/under-pressure.webp';
 import mreidyThumb from '../../assets/thumbs/mreidy.webp';
@@ -27,7 +28,8 @@ import oosSky from '../../assets/caseStudy/oos-sky.webp';
 import outOfSignalThumb from '../../assets/thumbs/out-of-signal.webp';
 import revolution from '../../assets/projectPreview/revolution.png';
 import revolutionThumb from '../../assets/thumbs/revolution.webp';
-import underPressure from '../../assets/projectPreview/under-pressure.gif';
+import underPressure from '../../assets/stills/under-pressure.webp';
+import underPressureClip from '../../assets/clips/under-pressure.mp4';
 import turingTrouble from '../../assets/projectPreview/tt.png';
 import twoTris from '../../assets/projectPreview/tris-logo.png';
 import catan from '../../assets/projectPreview/catan.png';
@@ -532,6 +534,7 @@ export const games = [
         title: "Flame's Legacy",
         summary: '3D combat game that won 1st place overall at the Excalibur Game Jam 2025',
         image: flame,
+        clip: flameClip,
         thumb: flameThumb,
         year: 2025,
         github: "https://github.com/YAGOTAGO/Flames-Legacy",
@@ -550,6 +553,7 @@ export const games = [
         title: 'Under Pressure',
         summary: '3D task-management game, 1st place overall and Entertainment Track at DandyHacks 2024',
         image: underPressure,
+        clip: underPressureClip,
         thumb: underPressureThumb,
         year: 2024,
         github: 'https://github.com/YAGOTAGO/UnderPressure',

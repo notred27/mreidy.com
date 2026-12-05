@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#080b14" />
 
   <meta name="description" content="Michael Reidy is a CS researcher and software engineer specializing in AI-generated content detection, computational social choice, and full-stack development." />
   <meta name="author" content="Michael Reidy" />
@@ -14,6 +14,9 @@
   <meta property="og:description" content="Michael Reidy is a CS researcher and software engineer specializing in AI content detection, full-stack development, and computational social choice." />
   <meta property="og:url" content="https://www.mreidy.com/" />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://www.mreidy.com/logo512.png" />
+  <meta property="og:image:alt" content="Michael Reidy" />
+  <meta name="twitter:card" content="summary" />
 
   <title>Michael Reidy | CS Researcher & Full-Stack Developer</title>
 
@@ -28,15 +31,25 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Sora:wght@500;600&display=swap" rel="stylesheet" />
 
 
-  <link rel="preload" as="image" href="/images/hero.webp" type="image/webp" />
+  <!-- Only the home page shows this photo, so only it fetches it early -->
+  <script>
+    if (window.location.pathname === '/') {
+      var hero = document.createElement('link');
+      hero.rel = 'preload';
+      hero.as = 'image';
+      hero.href = '/images/hero-1200.webp';
+      document.head.appendChild(hero);
+    }
+  </script>
 
-  <!-- Ionicons -->
-  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 </head>
 
 <body>
-  <noscript>You need to enable JavaScript to run this app.</noscript>
+  <noscript>
+    <p>Michael Reidy’s portfolio needs JavaScript. You can also find me on
+      <a href="https://github.com/notred27">GitHub</a> and
+      <a href="https://www.linkedin.com/in/michael-p-reidy/">LinkedIn</a>.</p>
+  </noscript>
   <div id="root"></div>
   <!--
       This HTML file is a template.

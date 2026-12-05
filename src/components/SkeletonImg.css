@@ -1,0 +1,17 @@
+img.img-skeleton {
+  /* Hides alt text, and any link underline under it, while the file is on its way */
+  color: transparent;
+  font-size: 0;
+  background: linear-gradient(100deg, transparent 30%, var(--hairline) 50%, transparent 70%) var(--raised);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.4s linear infinite;
+}
+
+@keyframes skeletonShimmer {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  img.img-skeleton { animation: none; }
+}

@@ -1,4 +1,5 @@
 import Layout from '../../components/Layout.js';
+import SkeletonImg from '../../components/SkeletonImg.js';
 import { PaperData } from './data';
 
 import './Paper.css'
@@ -23,20 +24,23 @@ function Papers() {
     function makePaper({ slug, image, title, authors, link, location }) {
         return (
             <div className="Paper" key={slug}>
-                <img
+                <SkeletonImg
                     className='PaperImg'
                     alt=''
-                    src={require('../../assets/paper_images/' + image)}
+                    src={require('../../assets/paper_thumbs/' + image)}
+                    width="320"
+                    height="414"
+                    loading="lazy"
                 />
 
                 <div className='PaperInfo'>
                     <h3>{title}</h3>
 
-                    <h4>{makeAuthors(slug, authors)}</h4>
+                    <p className="paper-authors">{makeAuthors(slug, authors)}</p>
 
                     <div className='paperBtnContainer'>
                         <a className='learnMoreBtn' href={link} target="_blank" rel="noopener noreferrer">
-                            Read at <img src={location === "ieee" ? ieee : arxiv} alt={location} style={{ height: '11px' }} />
+                            Read at <img src={location === "ieee" ? ieee : arxiv} alt={location === "ieee" ? 'IEEE' : 'arXiv'} style={{ height: '11px' }} />
                         </a>
                     </div>
                 </div>

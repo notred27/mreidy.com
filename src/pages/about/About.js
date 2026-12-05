@@ -2,21 +2,22 @@ import { Link } from 'react-router-dom';
 
 import Layout from '../../components/Layout.js';
 import LazyImg from '../../components/LazyImg.js';
+import SkeletonImg from '../../components/SkeletonImg.js';
 
 import ExperienceSnapshot from './ExperienceSnapshot.js';
 
 import pbkLogo from '../../assets/logos/pbk.avif';
-import urLogo from '../../assets/logos/ur.jfif';
 import melLogo from '../../assets/logos/mel.png';
 
 import trisImg from '../../assets/projectPreview/tris-logo.png';
 import turingImg from '../../assets/projectPreview/tt.png';
-import pressureImg from '../../assets/projectPreview/under-pressure.gif';
-import flameImg from '../../assets/projectPreview/flame-gif.gif';
+import pressureImg from '../../assets/stills/under-pressure.webp';
+import flameImg from '../../assets/stills/flame.webp';
 import revolutionImg from '../../assets/thumbs/revolution.webp';
 import outOfSignalImg from '../../assets/thumbs/out-of-signal.webp';
 
 import './about.css';
+import Icon from '../../components/Icon.js';
 
 
 function About() {
@@ -30,106 +31,23 @@ function About() {
                         <h1 className="page-title">About Michael</h1>
                         <p className="page-sub">New York, NY</p>
                     </div>
-                    <LazyImg imageKey="bench" className="about-hero-photo" alt="Me sitting on a bench" />
+                    <LazyImg imageKey="bench" className="about-hero-photo" alt="Me sitting on a bench" skeleton={false} />
                 </div>
             </div>
 
 
             <section className="section">
-                <h2 className="section-title">The short version</h2>
                 <p className="body-text">
-                    I'm a software engineer at <strong>Fora Travel</strong> in New York, where I build full-stack
-                    websites and internal tooling.
-                </p>
-                <p className="body-text">
-                    I got into computer science as a kid, through video games and LEGO robotics. At the University of
-                    Rochester I followed that into research: spotting AI-generated images from the traces camera sensors
-                    leave behind, and working out how hard it is to rig an election.
-                </p>
-                <p className="body-text">
-                    I still love making things people can play with. I lead development at <strong>Waffle Works Games</strong>,
-                    and I started <Link className="text-link" to="/projects/rifting-wrapped">Rifting Wrapped</Link> as a
-                    side project for friends. It spread through local shares and has passed <strong>6.2k sign-ups</strong>.
+                    I got into computer science as a kid, through video games and LEGO robotics. I still love making
+                    things people can play with, and I started{' '}
+                    <Link className="text-link" to="/projects/rifting-wrapped">Rifting Wrapped</Link> as a side project
+                    for friends. It has passed <strong>6.2k sign-ups</strong>.
                 </p>
             </section>
 
 
             {/* ── EXPERIENCE ─────────────────────────────────────── */}
             <ExperienceSnapshot />
-
-
-            {/* ── EDUCATION ──────────────────────────────────────── */}
-            <section className="section">
-                <h2 className="section-title">Education</h2>
-                <p className="body-text">
-                    My research covered detecting AI-generated images, with a first-author paper at IEEE BigData 2023, and
-                    electoral control through an NSF REU, where I co-authored three peer-reviewed critiques.{' '}
-                    <Link className="text-link" to="/papers">Read my publications</Link>
-                </p>
-
-                <div className="education-card">
-                    <div className="education-card-logo">
-                        <img src={melLogo} alt="Hajim School of Engineering logo" className="education-logo" />
-                    </div>
-
-                    <div className="education-card-body">
-                        <div className="education-header">
-                            <div>
-                                <h3 className="education-school">University of Rochester — Hajim School of Engineering</h3>
-                                <p className="education-degree">B.S. in Computer Science · Mathematics Minor</p>
-                                <p className="education-meta">Cum Laude, High Distinction · GPA 3.87 / 4.0</p>
-                            </div>
-
-
-
-                        </div>
-
-
-                        <div className="award-list">
-                            {[
-                                {
-                                    logo: pbkLogo,
-                                    alt: 'Phi Beta Kappa logo',
-                                    title: 'Phi Beta Kappa',
-                                    desc: "Elected as one of the University of Rochester's top 2025 graduates",
-                                },
-                                {
-                                    logo: urLogo,
-                                    alt: 'UR logo',
-                                    title: 'Excellence in Undergraduate Research Award',
-                                    desc: 'For research publications and conference presentations',
-                                },
-                                {
-                                    logo: urLogo,
-                                    alt: 'UR logo',
-                                    title: 'Undergraduate Research Grant',
-                                    desc: 'Funded publication of my IEEE paper on detecting AI-generated images',
-                                },
-                                {
-                                    logo: urLogo,
-                                    alt: 'UR logo',
-                                    title: 'Xerox Technology Scholarship',
-                                    desc: 'For excellence and passion in computer science and information technology',
-                                },
-                                {
-                                    logo: urLogo,
-                                    alt: 'UR logo',
-                                    title: "Dean's List",
-                                    desc: 'All eight semesters',
-                                },
-                            ].map(award => (
-                                <div className="award-item" key={award.title}>
-                                    <img loading="lazy" src={award.logo} alt={award.alt} className="award-logo" />
-                                    <div>
-                                        <strong className="award-title">{award.title}</strong>
-                                        <p className="award-desc">{award.desc}</p>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-            </section>
 
 
             {/* ── HACKATHONS ─────────────────────────────────────── */}
@@ -149,13 +67,13 @@ function About() {
                         { href: '/projects/out-of-signal', img: outOfSignalImg, alt: 'No Signal', event: "thatgamejam '26", name: 'No Signal', role: 'Lead programmer' },
                     ].map(g => (
                         <Link to={g.href} className="game-card" key={g.name}>
-                            <img loading="lazy" src={g.img} alt={g.alt} className="game-card-img" />
+                            <SkeletonImg loading="lazy" src={g.img} alt={g.alt} className="game-card-img" />
                             <div className="game-card-body">
                                 <span className="meta">{g.event}</span>
                                 <h3 className="game-card-title">{g.name}</h3>
                                 {g.awards ? (
                                     <ul className="game-card-awards">
-                                        {g.awards.map(a => <li key={a}><ion-icon name="trophy-outline" />{a}</li>)}
+                                        {g.awards.map(a => <li key={a}><Icon name="trophy-outline" />{a}</li>)}
                                     </ul>
                                 ) : (
                                     <p className="game-card-role">{g.role}</p>
@@ -182,7 +100,58 @@ function About() {
             </section>
 
 
+            {/* ── EDUCATION ──────────────────────────────────────── */}
+            <section className="section">
+                <h2 className="section-title">Education</h2>
+                <p className="body-text">
+                    My research covered detecting AI-generated images, with a first-author paper at IEEE BigData 2023, and
+                    electoral control through an NSF REU, where I co-authored three peer-reviewed critiques.{' '}
+                    <Link className="text-link" to="/papers">Read my publications</Link>
+                </p>
 
+                <div className="education-card">
+                    <div className="education-card-logo">
+                        <img src={melLogo} alt="Hajim School of Engineering logo" className="education-logo" />
+                    </div>
+
+                    <div className="education-card-body">
+                        <h3 className="education-school">University of Rochester — Hajim School of Engineering</h3>
+                        <p className="education-degree">B.S. in Computer Science · Mathematics Minor</p>
+                        <p className="education-meta">Cum Laude, High Distinction · GPA&nbsp;3.87&nbsp;/&nbsp;4.0</p>
+
+                        {/* The two biggest honors lead; the rest are a compact list */}
+                        <div className="award-lead">
+                            <div className="award-item">
+                                <img loading="lazy" src={pbkLogo} alt="" className="award-mark" />
+                                <div>
+                                    <h4 className="award-title">Phi Beta Kappa</h4>
+                                    <p className="award-desc">Elected as one of the University of Rochester's top 2025 graduates</p>
+                                </div>
+                            </div>
+                            <div className="award-item">
+                                <Icon name="trophy-outline" className="award-mark" />
+                                <div>
+                                    <h4 className="award-title">Excellence in Undergraduate Research Award</h4>
+                                    <p className="award-desc">For research publications and conference presentations</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <dl className="award-more">
+                            {[
+                                ['Undergraduate Research Grant', 'Funded publication of my IEEE paper on detecting AI-generated images'],
+                                ['Xerox Technology Scholarship', 'For excellence and passion in computer science and information technology'],
+                                ["Dean's List", 'All eight semesters'],
+                            ].map(([title, desc]) => (
+                                <div key={title}>
+                                    <dt>{title}</dt>
+                                    <dd>{desc}</dd>
+                                </div>
+                            ))}
+                        </dl>
+                    </div>
+                </div>
+            </section>
 
 
             {/* ── OUTSIDE THE CLASSROOM ────────────────────────────── */}

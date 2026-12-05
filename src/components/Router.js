@@ -4,6 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 
 import useWindow from "../hooks/useWindow";
 import "./Router.css";
+import Icon from './Icon.js';
 
 const LINKS = [
     { to: '/', label: 'Home' },
@@ -68,7 +69,7 @@ function Router({ pageIndex }) {
                             aria-expanded={isDropped}
                             onClick={() => setIsDropped(d => !d)}
                         >
-                            <ion-icon name={isDropped ? "close-outline" : "menu-outline"} />
+                            <Icon name={isDropped ? "close-outline" : "menu-outline"} />
                         </button>
                         {/* Catches outside taps, so closing the menu doesn't also open what's underneath */}
                         {isDropped && <div className="menu-backdrop" aria-hidden="true" onClick={() => setIsDropped(false)} />}

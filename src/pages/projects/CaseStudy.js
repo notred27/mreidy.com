@@ -1,3 +1,5 @@
+import SkeletonImg from '../../components/SkeletonImg.js';
+
 // The longer write-up some projects have, from the caseStudy field in ProjectData.
 // Every part is optional, and a part with nothing in it isn't shown
 function CaseStudy({ glance = [], goal, contributionsTitle = 'My contributions', contributions = [], outcome, reflection }) {
@@ -35,7 +37,7 @@ function CaseStudy({ glance = [], goal, contributionsTitle = 'My contributions',
 							<p className="pp-description">{c.text}</p>
 							{c.image && (
 								<figure className="cs-figure">
-									<img src={c.image} alt={c.imageAlt ?? ''} loading="lazy" />
+									<SkeletonImg src={c.image} alt={c.imageAlt ?? ''} loading="lazy" />
 									{c.caption && <figcaption className="meta">{c.caption}</figcaption>}
 								</figure>
 							)}

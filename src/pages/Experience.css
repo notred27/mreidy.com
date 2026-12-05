@@ -9,11 +9,16 @@
 .timeline-entry { grid-column: 2; min-width: 0; }
 .timeline-title { margin: 8px 0 0; font-size: 1.25rem; }
 .timeline-title .company { display: block; font-size: 0.9375rem; font-weight: 400; color: var(--accent); }
-.timeline-description { max-width: 660px; margin: 12px 0 0; font-size: 0.875rem; line-height: 1.7; color: var(--text-2); }
+.timeline-description { max-width: 54ch; margin: 12px 0 0; font-size: 0.875rem; line-height: 1.7; color: var(--text-2); }
+.timeline-description p, .timeline-description ul { margin: 0; }
+.timeline-description > :is(p, ul) + :is(p, ul) { margin-top: 12px; }
+.timeline-description ul { padding-left: 18px; }
+.timeline-description li + li { margin-top: 4px; }
+.timeline-description li::marker { color: var(--accent); }
 .timeline-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; }
 .timeline-link { display: inline-flex; align-items: center; gap: 8px; min-width: 0; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text); text-decoration-color: var(--accent); text-underline-offset: 3px; }
 .timeline-link:hover { color: var(--accent); }
-.timeline-link ion-icon { flex-shrink: 0; font-size: 1rem; }
+.timeline-link .icon { flex-shrink: 0; font-size: 1rem; }
 .timeline-tags { margin-top: 16px; }
 
 @media (max-width: 640px) {

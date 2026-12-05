@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import './experience-snapshot.css';
+import Icon from '../../components/Icon.js';
 
 const EXPERIENCES = [
     {
@@ -46,7 +47,7 @@ function ExperienceSnapshot() {
 
             <Link to="/experience" className="btn exp-more">
                 Full work history
-                <ion-icon name="arrow-forward-outline" />
+                <Icon name="arrow-forward-outline" />
             </Link>
         </section>
     );

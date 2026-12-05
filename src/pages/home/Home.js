@@ -17,6 +17,7 @@ import browserIcon from '../../assets/icons/browser.svg';
 import complexityHierarchyIcon from '../../assets/icons/complexity-hierarchy.svg';
 
 import './home.css';
+import Icon from '../../components/Icon.js';
 
 
 function Home() {
@@ -42,7 +43,7 @@ function Home() {
 
                     <div className="portrait">
                         <div className="portrait-box">
-                            <img src="/images/hero.webp" alt="Michael Reidy" className="portrait-img" fetchpriority="high" />
+                            <img src="/images/hero-1200.webp" alt="Michael Reidy" className="portrait-img" fetchpriority="high" />
                         </div>
                     </div>
                 </div>
@@ -122,7 +123,7 @@ function Home() {
                     <p className="contact-band-sub">Open to research collaborations, side projects and good conversations</p>
                     <Link to="/contact" className="btn btn-primary contact-band-btn">
                         Get in touch
-                        <ion-icon name="arrow-forward-outline" />
+                        <Icon name="arrow-forward-outline" />
                     </Link>
                 </div>
                 <MosaicPhoto

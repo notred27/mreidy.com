@@ -4,8 +4,10 @@ import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { ALL_PROJECTS, CATEGORIES } from './projectList.js';
 import Layout from '../../components/Layout.js';
 import FeaturedProjects from '../../components/FeaturedProjects.js';
+import SkeletonImg from '../../components/SkeletonImg.js';
 
 import "./Projects.css";
+import Icon from '../../components/Icon.js';
 
 // ── TAG FILTERING ─────────────────────────────────────────────
 
@@ -47,7 +49,7 @@ function ProjectRow({ path, title, image, thumb = image, summary, year, github, 
         <li className="proj-row">
             <span className="proj-row-year meta">{year}</span>
             {/* Decorative: the title beside it already names the project */}
-            <img src={thumb} alt="" className="proj-row-thumb" loading="lazy" />
+            <SkeletonImg src={thumb} alt="" className="proj-row-thumb" loading="lazy" />
             <div className="proj-row-main">
                 {/* The title link stretches over the whole row */}
                 <h3 className="proj-row-title">
@@ -63,13 +65,13 @@ function ProjectRow({ path, title, image, thumb = image, summary, year, github, 
             <div className="proj-row-actions">
                 {live && (
                     <a href={live} target="_blank" rel="noopener noreferrer" className="project-link" aria-label={`${liveLabel}: ${title}`}>
-                        <ion-icon name="open-outline" />
+                        <Icon name="open-outline" />
                         {liveLabel}
                     </a>
                 )}
                 {github && (
                     <a href={github} target="_blank" rel="noopener noreferrer" className="project-link" aria-label={`GitHub: ${title}`}>
-                        <ion-icon name="logo-github" />
+                        <Icon name="logo-github" />
                         GitHub
                     </a>
                 )}
@@ -113,10 +115,9 @@ function TagFilter({ selectedTags, setSelectedTags }) {
                 {selectedTags.length > 0 && (
                     <span className="tag-filter-count">{selectedTags.length}</span>
                 )}
-                <ion-icon
+                <Icon
                     name="chevron-down-outline"
-                    className={`tag-filter-chevron ${isOpen ? 'is-open' : ''}`}
-                />
+                    className={`tag-filter-chevron ${isOpen ? 'is-open' : ''}`} />
             </button>
 
             {isOpen && (

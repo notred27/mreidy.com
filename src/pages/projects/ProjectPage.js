@@ -1,6 +1,7 @@
 import { useParams, useLocation, useNavigate, Link } from "react-router-dom";
 
 import Layout from '../../components/Layout.js';
+import SkeletonImg from '../../components/SkeletonImg.js';
 import ErrorPage from "../errors/ErrorPage.js";
 import CaseStudy from './CaseStudy.js';
 
@@ -8,6 +9,7 @@ import { applications, websites } from './ProjectData.js';
 import { LIST_ORDER } from './projectList.js';
 
 import './ProjectPage.css';
+import Icon from '../../components/Icon.js';
 
 function getCategory(project) {
 	if (applications.find(p => p.path === project.path)) return { label: 'Applications', anchor: 'applications' };
@@ -33,6 +35,9 @@ function ProjectPage() {
 		navigate(-listDepth);
 	};
 
+	// Clips wait for the play button when the visitor asks for less motion
+	const reducesMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
 	const category = getCategory(project);
 	const prev = LIST_ORDER[idx - 1] ?? null;
 	const next = LIST_ORDER[idx + 1] ?? null;
@@ -44,7 +49,7 @@ function ProjectPage() {
 				{/* ── HERO ───────────────────────────────────────── */}
 				<header className="pp-header">
 					<Link to="/projects" className="pp-back-link" onClick={handleBack}>
-						<ion-icon name="arrow-back-outline" />
+						<Icon name="arrow-back-outline" />
 						Back to projects
 					</Link>
 					<h1 className="page-title">{project.title}</h1>
@@ -52,7 +57,23 @@ function ProjectPage() {
 				</header>
 
 				<div className="pp-hero">
-					<img src={project.image} alt={project.title} className="pp-hero-img" />
+					{project.clip ? (
+						<video
+							key={project.path} // a new element per project, so previous/next loads the new clip
+							src={project.clip}
+							poster={project.image}
+							className="pp-hero-img"
+							aria-label={`${project.title} animated title screen`}
+							autoPlay={!reducesMotion}
+							preload={reducesMotion ? 'none' : 'auto'}
+							controls
+							loop
+							muted
+							playsInline
+						/>
+					) : (
+						<SkeletonImg src={project.image} alt={project.title} className="pp-hero-img" />
+					)}
 				</div>
 
 				{/* ── BODY ───────────────────────────────────────── */}
@@ -96,7 +117,7 @@ function ProjectPage() {
 										rel="noopener noreferrer"
 										className="pp-link-btn pp-link-github"
 									>
-										<ion-icon name="logo-github" />
+										<Icon name="logo-github" />
 										View on GitHub
 									</a>
 								)}
@@ -107,7 +128,7 @@ function ProjectPage() {
 										rel="noopener noreferrer"
 										className="pp-link-btn pp-link-live"
 									>
-										<ion-icon name="open-outline" />
+										<Icon name="open-outline" />
 										{project.liveLabel ?? 'Live demo'}
 									</a>
 								)}
@@ -118,7 +139,7 @@ function ProjectPage() {
 										rel="noopener noreferrer"
 										className="pp-link-btn"
 									>
-										<ion-icon name="logo-youtube" />
+										<Icon name="logo-youtube" />
 										Watch playthrough
 									</a>
 								)}

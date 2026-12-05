@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { FEATURED_PROJECTS } from '../pages/projects/projectList.js';
 
 import './FeaturedProjects.css';
+import SkeletonImg from './SkeletonImg.js';
+import Icon from './Icon.js';
 
 function FeaturedProject({ slug, tag, title, image, imageAlt, desc, techs, github, live, liveLabel = 'Live demo', linkState }) {
     const href = `/projects/${slug}`;
@@ -11,7 +13,7 @@ function FeaturedProject({ slug, tag, title, image, imageAlt, desc, techs, githu
         <article className="project-card">
             {/* The title below links to the same page, so keyboard users skip this one */}
             <Link to={href} state={linkState} className="project-image" tabIndex={-1}>
-                <img src={image} alt={imageAlt} width="800" height="600" loading="lazy" />
+                <SkeletonImg src={image} alt={imageAlt} width="800" height="600" loading="lazy" />
             </Link>
             <span className="meta">{tag}</span>
             <h3 className="project-title"><Link to={href} state={linkState}>{title}</Link></h3>
@@ -23,17 +25,17 @@ function FeaturedProject({ slug, tag, title, image, imageAlt, desc, techs, githu
             <div className="project-card-actions">
                 <Link to={href} state={linkState} className="project-link">
                     Details
-                    <ion-icon name="arrow-forward-outline" />
+                    <Icon name="arrow-forward-outline" />
                 </Link>
                 {live && (
                     <a href={live} target="_blank" rel="noopener noreferrer" className="project-link">
-                        <ion-icon name="open-outline" />
+                        <Icon name="open-outline" />
                         {liveLabel}
                     </a>
                 )}
                 {github && (
                     <a href={github} target="_blank" rel="noopener noreferrer" className="project-link">
-                        <ion-icon name="logo-github" />
+                        <Icon name="logo-github" />
                         GitHub
                     </a>
                 )}

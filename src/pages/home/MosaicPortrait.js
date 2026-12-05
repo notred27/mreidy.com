@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { toBayer } from '../../assets/toBayer';
+import '../../components/SkeletonImg.css';
 
 // The photo is shown in a 3:4 frame. The square inspection window covers SIZE of
 // the frame's width, and is sampled at CELLS x CELLS
@@ -21,6 +22,7 @@ export default function MosaicPortrait({ src, alt }) {
     const canvasRef = useRef(null);
     const boxRef = useRef(null);
     const grabRef = useRef({ x: 0, y: 0 });
+    const pointerRef = useRef(null); // the one pointer that is dragging
     const [pos, setPos] = useState({ x: 0.38, y: 0.3 });
     const [isReady, setIsReady] = useState(false);
 
@@ -54,6 +56,9 @@ export default function MosaicPortrait({ src, alt }) {
 
     // Remember where the window was grabbed, so it doesn't jump to center on the pointer
     const grab = e => {
+        // A second finger or another mouse button doesn't take over a drag
+        if (pointerRef.current !== null || e.button !== 0) return;
+        pointerRef.current = e.pointerId;
         e.currentTarget.setPointerCapture(e.pointerId);
         const point = toFraction(e);
         grabRef.current = { x: point.x - pos.x, y: point.y - pos.y };
@@ -62,6 +67,10 @@ export default function MosaicPortrait({ src, alt }) {
     const moveTo = e => {
         const point = toFraction(e);
         setPos({ x: clampX(point.x - grabRef.current.x), y: clampY(point.y - grabRef.current.y) });
+    };
+
+    const release = e => {
+        if (pointerRef.current === e.pointerId) pointerRef.current = null;
     };
 
     const handleKeyDown = e => {
@@ -81,7 +90,7 @@ export default function MosaicPortrait({ src, alt }) {
                     ref={imgRef}
                     src={src}
                     alt={alt}
-                    className="sensor-img"
+                    className={`sensor-img${isReady ? '' : ' img-skeleton'}`}
                     onLoad={() => setIsReady(true)}
                 />
                 <button
@@ -90,7 +99,9 @@ export default function MosaicPortrait({ src, alt }) {
                     aria-label="Sensor view. Drag or use the arrow keys to move it"
                     style={{ left: `${pos.x * 100}%`, top: `${pos.y * 100}%`, width: `${SIZE * 100}%` }}
                     onPointerDown={grab}
-                    onPointerMove={e => e.currentTarget.hasPointerCapture(e.pointerId) && moveTo(e)}
+                    onPointerMove={e => pointerRef.current === e.pointerId && moveTo(e)}
+                    // Fires after a release and after a cancelled gesture alike
+                    onLostPointerCapture={release}
                     onKeyDown={handleKeyDown}
                 >
                     <canvas ref={canvasRef} width={CELLS} height={CELLS} />
