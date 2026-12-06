@@ -8,15 +8,23 @@ import aigcFeatures from '../../assets/caseStudy/aigc-features.webp';
 import aigcRoc from '../../assets/caseStudy/aigc-roc.webp';
 import urready from '../../assets/projectPreview/urready.png';
 import fileshare from '../../assets/projectPreview/fileshare.PNG';
+import fileshareUi from '../../assets/caseStudy/fileshare-ui.webp'
 import graph from '../../assets/projectPreview/graph.png';
 import percPhases from '../../assets/caseStudy/perc-phases.webp';
 import percEstimates from '../../assets/caseStudy/perc-estimates.webp';
 import percCube from '../../assets/caseStudy/perc-cube.webp';
 
 import fone from '../../assets/projectPreview/fone.png';
+import foneClient from '../../assets/caseStudy/fone-client.webp';
+import foneControls from '../../assets/caseStudy/fone-controls.webp';
+import foneHome from '../../assets/caseStudy/fone-home.webp';
 import maggle from '../../assets/projectPreview/maggle.png';
+import maggleGame from '../../assets/caseStudy/maggle-game.webp';
+import maggleGameover from '../../assets/caseStudy/maggle-gameover.webp';
 import wrapped from '../../assets/projectPreview/wrapped.png';
 import mreidy from '../../assets/projectPreview/mreidy.png';
+import mreidyHome from '../../assets/caseStudy/mreidy-home.webp';
+import mreidyFilter from '../../assets/caseStudy/mreidy-filter.webp';
 
 import coremera from '../../assets/projectPreview/coremera.png';
 import flame from '../../assets/stills/flame.webp';
@@ -36,6 +44,8 @@ import oosSky from '../../assets/caseStudy/oos-sky.webp';
 import outOfSignalThumb from '../../assets/thumbs/out-of-signal.webp';
 import revolution from '../../assets/projectPreview/revolution.png';
 import revolutionThumb from '../../assets/thumbs/revolution.webp';
+import revPlates from '../../assets/caseStudy/rev-plates.webp';
+import revRecharge from '../../assets/caseStudy/rev-recharge.webp';
 import underPressure from '../../assets/stills/under-pressure.webp';
 import underPressureClip from '../../assets/clips/under-pressure.mp4';
 import upCockpit from '../../assets/caseStudy/up-cockpit.webp';
@@ -48,15 +58,23 @@ import trisScreens from '../../assets/caseStudy/tris-screens.webp';
 import catan from '../../assets/projectPreview/catan.png';
 
 import mmash from '../../assets/projectPreview/movie-mash.png'
+import mmashSearch from '../../assets/caseStudy/mmash-search.webp';
+import mmashClub from '../../assets/caseStudy/mmash-club.webp';
 import nw from '../../assets/projectPreview/nw.png'
 import nwWelcome from '../../assets/caseStudy/nw-welcome.webp'
 import nwChoices from '../../assets/caseStudy/nw-choices.webp'
 import nwInterior from '../../assets/caseStudy/nw-interior.webp'
 import tir from '../../assets/projectPreview/tir.png'
 import sts2 from '../../assets/projectPreview/sts2.png'
+import sts2Combat from '../../assets/caseStudy/sts2-combat.webp'
 import mtg from '../../assets/projectPreview/mtg-bot.png'
 import invoice from '../../assets/projectPreview/invoice.png'
+import invoiceForm from '../../assets/caseStudy/invoice-form.webp';
+import invoicePdf from '../../assets/caseStudy/invoice-pdf.webp';
 import mandel from '../../assets/projectPreview/mandel.png'
+import mandelFull from '../../assets/caseStudy/mandel-full.webp';
+import mandelZoom from '../../assets/caseStudy/mandel-zoom.webp';
+import mandelStart from '../../assets/caseStudy/mandel-start.webp';
 import notes from '../../assets/projectPreview/notes.png'
 
 
@@ -177,30 +195,103 @@ export const applications = [
         github: 'https://github.com/notred27/MTG-Ranking-Bot',
         live: null,
         description:
-            'Discord bot for tracking Commander (Magic: The Gathering) match history, player placements, and ELO-style rankings. Backed by a persistent SQLite database and containerized with Docker for easy self-hosting.',
+            'Discord bot for tracking Commander (Magic: The Gathering) match history, player placements, and rankings by average placement. Backed by a persistent SQLite database and containerized with Docker for easy self-hosting.',
         highlights: [
             'Tracks full Commander match history and player rankings',
             'Persistent SQLite backend with Docker deployment',
             'Discord slash command interface',
         ],
         tags: ['Python', 'Discord', 'SQLite', 'Docker'],
+        caseStudy: {
+            glance: [
+                { label: 'Role', value: 'Creator' },
+                { label: 'Built with', value: 'Python and discord.py' },
+                { label: 'Database', value: 'SQLite, with a schema I designed' },
+                { label: 'Deployment', value: 'Docker Compose' },
+                { label: 'Starting point', value: 'kkrypt0nn’s Python Discord bot template' },
+            ],
+            goal:
+                'Give a playgroup one place to record Commander games and look back at them: who played, which decks they used, where they placed and how each player is doing, all from inside Discord.',
+            contributions: [
+                {
+                    title: 'Database design',
+                    text:
+                        'I designed a small SQLite schema with tables for players, decks, matches and match participants. The participants table ties a player, their deck and their placement to a match, so one game can hold a whole table of players and a deck can be left unknown.',
+                },
+                {
+                    title: 'Logging a match',
+                    text:
+                        'The match command opens a builder inside Discord: pick a player, one of their decks and a placement, add them, then repeat. The same player can’t be added twice, and a game needs at least two players before it is saved.',
+                },
+                {
+                    title: 'Adding decks',
+                    text:
+                        'Commander names autocomplete from the Scryfall card database, limited to legendary creatures. The search waits for a pause in typing, so it doesn’t send a request on every keystroke.',
+                },
+                {
+                    title: 'Stats and history',
+                    text:
+                        'Players are ranked in SQL by average placement, and each has a stats view with games played, ranking and a table of their decks. Match history is paged, with every commander linked to Scryfall.',
+                },
+                {
+                    title: 'Managing the data',
+                    text:
+                        'I also wrote a command-line tool for inspecting and editing the database outside Discord.',
+                },
+            ],
+            outcome:
+                'The bot is on GitHub and can be self-hosted with Docker Compose, which keeps the database outside the container.',
+        },
     },
     {
         path: 'fileshare',
         title: 'Simple Fileshare',
-        summary: 'File sharing over a local network, built on Python sockets',
+        summary: 'File sharing over a local network, through a Python server',
         image: fileshare,
         year: 2024,
         github: "https://github.com/notred27/SimpleFileshare",
         live: null,
         description:
-            'Lightweight peer-to-peer file sharing tool built with Python TCP/IP sockets and a browser-based frontend. Designed for local network transfers without third-party services.',
+            'Lightweight file sharing tool built on Python’s HTTP server, with a browser-based frontend. Designed for local network transfers without third-party services.',
         highlights: [
-            'Raw TCP/IP socket implementation — no third-party transfer libraries',
+            'Served over HTTPS using Python’s standard library',
             'Browser-based UI served from a local Python server',
             'Designed in Figma before implementation',
         ],
         tags: ['Python', 'HTML/CSS', 'TCP/IP Sockets', 'Figma'],
+        caseStudy: {
+            glance: [
+                { label: 'Role', value: 'Creator' },
+                { label: 'Built with', value: 'Python’s standard HTTP server, HTML and CSS' },
+                { label: 'Design', value: 'Figma' },
+                { label: 'Runs on', value: 'A Windows host, reached from any browser on the network' },
+                { label: 'Status', value: 'Proof of concept' },
+            ],
+            goal:
+                'Move files between devices on a local network, with only a browser needed on the other end and no third-party service in between.',
+            contributions: [
+                {
+                    title: 'Browsing and transferring files',
+                    text:
+                        'I extended Python’s built-in request handler to show the host’s Desktop folder as a page of directories and files, with each file’s type and size. A click downloads a file, an upload form sends one back, and requests to browse outside that folder are refused.',
+                    image: fileshareUi,
+                    imageAlt: 'The file server page with an upload form above lists of directories and files, their names blurred',
+                    caption: 'The main page, with names blurred',
+                },
+                {
+                    title: 'Connecting a device',
+                    text:
+                        'The server runs over HTTPS with a self-signed certificate that a setup script generates. On start, the terminal prints a QR code of the server’s address, so a phone can connect without typing it.',
+                },
+                {
+                    title: 'Login and interface',
+                    text:
+                        'I designed the interface in Figma before building it, including a login page with a logout option. The login details are read from a local environment file.',
+                },
+            ],
+            outcome:
+                'A working proof of concept, published on GitHub. A production version would call for a more complete web framework and stronger security.',
+        },
     },
     {
         path: 'invoice',
@@ -211,12 +302,36 @@ export const applications = [
         github: "https://github.com/notred27/Invoice-Constructor",
         live: null,
         description:
-            'React + TypeScript tool for generating and exporting professional invoices. Built with Vite for fast local development, with a clean UI for adding line items, client details, and totals.',
-        highlights: [
-            'Generates printable/exportable invoices from a form UI',
-            'TypeScript for type-safe form state management',
-            'Built with Vite for fast dev and optimized builds',
-        ],
+            'A browser-based invoice generator with a live PDF preview and download, built to learn TypeScript.',
+        caseStudy: {
+            glance: [
+                { label: 'Role', value: 'Solo developer' },
+                { label: 'Built with', value: 'React, TypeScript and Vite' },
+                { label: 'PDF', value: '@react-pdf/renderer' },
+                { label: 'Type', value: 'Personal project' },
+            ],
+            goal: 'Learn TypeScript by building something practical: a tool that turns a simple form into an invoice you can download.',
+            contributions: [
+                {
+                    title: 'A form for the whole invoice',
+                    text: 'The form collects the invoice number and dates, the sender and recipient, any number of line items and a closing note.',
+                    image: invoiceForm,
+                    imageAlt: 'A dark form with invoice dates and number, sender and recipient fields, three line items and a notes box',
+                    caption: 'The form filled in with sample data',
+                },
+                {
+                    title: 'One typed model',
+                    text: 'A single Invoice type describes the details, both parties, the line items and the tax rate. Each part of the form is its own component that receives its slice of that data and reports changes back.',
+                },
+                {
+                    title: 'Preview and download',
+                    text: 'The invoice is laid out as a PDF document in React. The preview follows the form, works out the subtotal, 6.25% sales tax and balance due, and can be downloaded from the browser.',
+                    image: invoicePdf,
+                    imageAlt: 'A finished invoice with purple headings, sender and recipient blocks, three line items and the balance due',
+                    caption: 'An example invoice made with the app',
+                },
+            ],
+        },
         tags: ['TypeScript', 'React', 'Vite', 'HTML/CSS'],
     },
     {
@@ -292,15 +407,42 @@ export const applications = [
         title: 'Mandelbrot Visualizer',
         summary: 'Pan and zoom explorer for the Mandelbrot set, in Java Swing',
         image: mandel,
-        year: 2022,
+        year: 2023,
         github: "https://github.com/notred27/mandel",
         live: null,
         description:
-            'Interactive Mandelbrot set explorer built with Java Swing. Supports panning and zooming into the fractal with real-time rendering.',
-        highlights: [
-            'Real-time Mandelbrot rendering with configurable iteration depth',
-            'Pan and zoom navigation via slider inputs',
-        ],
+            'An explorer for the Mandelbrot set, written in Java Swing, with sliders for moving, zooming and changing the starting point of the calculation.',
+        caseStudy: {
+            glance: [
+                { label: 'Role', value: 'Solo developer' },
+                { label: 'Built with', value: 'Java and Swing' },
+                { label: 'Rendering', value: 'Pixel by pixel into a 1200 × 900 image' },
+            ],
+            goal: 'Draw the Mandelbrot set from scratch and explore it interactively.',
+            contributions: [
+                {
+                    title: 'Computing the set',
+                    text: 'I wrote a small complex number class and used it to iterate each pixel up to 150 times, stopping once the value escapes. Points that stay bounded are black, and the rest are shaded by how quickly they escape.',
+                    image: mandelFull,
+                    imageAlt: 'The whole Mandelbrot set in black on gray, with a small red dot marking the origin',
+                    caption: 'The full set, with the origin marked in red',
+                },
+                {
+                    title: 'Panning and zooming',
+                    text: 'Sliders set the horizontal offset, vertical offset and zoom, and the fractal is recalculated as they move.',
+                    image: mandelZoom,
+                    imageAlt: 'A zoomed view of a narrow gray valley in the fractal, edged with spirals and starburst shapes',
+                    caption: 'Spirals along the edge, zoomed in',
+                },
+                {
+                    title: 'Changing the starting point',
+                    text: 'The calculation normally starts at zero. Two more sliders set the real and imaginary parts of that starting value, which warps the shape of the set.',
+                    image: mandelStart,
+                    imageAlt: 'A lopsided version of the Mandelbrot set produced by a nonzero starting value',
+                    caption: 'Starting at 0.4 + 0.2i',
+                },
+            ],
+        },
         tags: ['Java', 'Swing'],
     },
     {
@@ -394,28 +536,95 @@ export const websites = [
         github: "https://github.com/notred27/MovieMash",
         live: null,
         description:
-            'Movie browsing and rating web app built with PHP and MySQL. Users can search for films, view details, and save ratings to a persistent database.',
-        highlights: [
-            'Server-side rendering with PHP and a MySQL relational database',
-            'Designed in Figma with a cinematic visual style',
-        ],
+            'A movie review site built with PHP and MySQL, where users search for films, rate them, follow each other and run polls in clubs.',
+        caseStudy: {
+            glance: [
+                { label: 'Role', value: 'Solo developer' },
+                { label: 'Built with', value: 'PHP, MySQL and JavaScript' },
+                { label: 'Setup', value: 'Docker Compose' },
+                { label: 'Type', value: 'Class project' },
+            ],
+            goal: 'Build a social movie review site on a relational database, with reviews, followers and clubs.',
+            contributions: [
+                {
+                    title: 'Database design',
+                    text: 'The MySQL schema covers movies and genres, users and follows, reviews, clubs and memberships, and polls. Keying votes by user and poll limits each person to one vote per poll.',
+                },
+                {
+                    title: 'Search',
+                    text: 'Movies can be searched by title and release year, sorted by date, title or average rating, and browsed 20 to a page. Clubs and users are searchable from the same screen.',
+                    image: mmashSearch,
+                    imageAlt: 'Movie Mash search page with movie, club and user search fields above a grid of film results with posters and star ratings',
+                    caption: 'Movie results sorted by highest rating',
+                },
+                {
+                    title: 'Clubs and polls',
+                    text: 'Users can start or join clubs, post reviews to them and create polls with up to four options. Owners and admins get a menu for managing members, the description and topics.',
+                    image: mmashClub,
+                    imageAlt: 'A club page for Studio Ghibli fans showing members, topics and four polls with vote percentages',
+                    caption: 'Polls inside a club',
+                },
+                {
+                    title: 'Reviews and following',
+                    text: 'Signed-in users rate and review films and follow other people. The home page gathers popular movies, recent reviews from people they follow and new polls.',
+                },
+                {
+                    title: 'Demo data and setup',
+                    text: 'Python scripts shape public movie and review datasets into sample data, and Docker Compose starts the PHP and MySQL containers together.',
+                },
+            ],
+            outcome: 'I finished the class build in April 2025, then moved it to Docker and improved the interface in March 2026.',
+        },
         tags: ['PHP', 'MySQL', 'JavaScript', 'HTML/CSS', 'Figma', 'Docker'],
     },
     {
         path: 'fone',
         title: 'Fone',
-        summary: "Social music feed where friends post what they're listening to",
+        summary: "Real-time fake text conversations for films and pranks",
         image: fone,
-        year: 2023,
+        year: 2024,
         github: "https://github.com/notred27/Fone",
         live: "https://main.dtrjhr0w2mwu1.amplifyapp.com/",
         description:
-            'Social music sharing app built with React and Firebase. Users can sign in with Google, post what they\'re listening to, and browse friends\' recent tracks in a real-time feed.',
-        highlights: [
-            'Real-time feed with Google Auth and Firebase backend',
-            'Designed end-to-end in Figma before implementation',
-        ],
-        tags: ['React', 'Firebase', 'Google Auth', 'JavaScript', 'HTML/CSS', 'Figma'],
+            'A real-time chat app for staging text conversations, with themes modeled on popular messaging apps and full control over what appears on screen.',
+        caseStudy: {
+            glance: [
+                { label: 'Role', value: 'Solo developer' },
+                { label: 'Built with', value: 'React and React Router' },
+                { label: 'Backend', value: 'Firebase: Firestore, Storage and Google sign-in' },
+                { label: 'Design', value: 'Figma' },
+                { label: 'Format', value: 'Website and installable web app' },
+            ],
+            goal: 'A friend wanted custom phone conversations for their films but couldn’t change the display settings they needed, so they asked me to build something that could.',
+            contributions: [
+                {
+                    title: 'Directing a conversation',
+                    text: 'Tapping the video call icon opens a hidden control panel. From it you can add messages from either side, images and timestamps, set the read receipt, rename the contact and change their picture, and hide or remove earlier messages.',
+                    image: foneControls,
+                    imageAlt: 'A dark Google Messages style chat beside a control panel for adding messages, timestamps, receipts and images',
+                    caption: 'The control panel open beside a chat',
+                },
+                {
+                    title: 'Themes and conversations',
+                    text: 'A conversation can look like iMessage, SMS, Google Messages or WhatsApp. Each one has a card on the home screen where it can be renamed, restyled or deleted.',
+                    image: foneHome,
+                    imageAlt: 'The Fone home screen with a new conversation button, two conversation cards and a menu for renaming, theming or deleting',
+                    caption: 'The conversation list',
+                },
+                {
+                    title: 'Real-time sync between devices',
+                    text: 'Messages are stored in Firestore and images in Firebase Storage, so changes show up live. One person can hold the phone on camera while another runs the scene from a desktop.',
+                },
+                {
+                    title: 'Passing for a real phone',
+                    text: 'Fone is a Progressive Web App. Installed on a phone, it opens without browser controls, which matters when the whole screen is being filmed.',
+                    image: foneClient,
+                    imageAlt: 'The same chat with the control panel closed, showing only the contact header, messages, timestamp, read receipt and text box',
+                    caption: 'The same chat outside editing mode',
+                },
+            ],
+        },
+        tags: ['React', 'Firebase', 'Google Auth', 'PWA', 'JavaScript', 'HTML/CSS', 'Figma'],
     },
     {
         path: 'maggle',
@@ -431,7 +640,48 @@ export const websites = [
             'OAuth Spotify integration for personalized experiences',
             'Designed in Figma with a music-forward visual style',
         ],
-        tags: ['React', 'Spotify API', 'JavaScript', 'HTML/CSS', 'Figma'],
+        tags: ['React', 'Spotify API', 'Deezer API', 'AWS Amplify', 'JavaScript', 'HTML/CSS', 'Figma'],
+        caseStudy: {
+            glance: [
+                { label: 'Role', value: 'Creator' },
+                { label: 'Built with', value: 'React, with AWS Amplify and Lambda' },
+                { label: 'Playlists', value: 'Spotify API' },
+                { label: 'Audio', value: 'Deezer song previews' },
+                { label: 'Design', value: 'Figma' },
+            ],
+            goal:
+                'Bring the format of the late Heardle to your own music: pick a song from your public Spotify playlists and guess it, hearing a little more of it with each try.',
+            contributions: [
+                {
+                    title: 'The guessing game',
+                    text:
+                        'You get five guesses. The clip starts at one second and doubles after each wrong guess or skip, up to 16 seconds, and a search box suggests songs from the loaded playlists. You can draw from every playlist or just one, and your current and best streaks are tracked.',
+                    image: maggleGame,
+                    imageAlt: 'Two wrong guesses and a skip listed above the audio bar, search box, and skip and submit buttons',
+                    caption: 'A round after three tries',
+                },
+                {
+                    title: 'The reveal',
+                    text:
+                        'The end screen plays more of the song and shows its cover, who added it and which playlist it came from, with links to both.',
+                    image: maggleGameover,
+                    imageAlt: 'End screen with album art, a message about a first-try win, and links to the person and playlist',
+                    caption: 'After a correct first guess',
+                },
+                {
+                    title: 'Working around API changes',
+                    text:
+                        'When Spotify deprecated part of the API the game depended on, I kept Spotify for the playlists and moved the audio to Deezer. Searches go through an AWS Lambda proxy to get past browser cross-origin limits, and a song is skipped if it has no preview or the best match has a different title.',
+                },
+                {
+                    title: 'Signing in or playing as a guest',
+                    text:
+                        'Players can sign in with Spotify using the PKCE flow, currently a closed beta, or play as a guest, where a second Lambda supplies the access token and any profile ID loads its public playlists. Large libraries are read page by page, waiting whenever Spotify’s rate limit asks for it.',
+                },
+            ],
+            outcome:
+                'The game is deployed on AWS Amplify with a guest mode and five color themes.',
+        },
     },
 
     {
@@ -444,13 +694,47 @@ export const websites = [
         github: null,
         live: 'https://www.mreidy.com',
         description:
-            'This portfolio site! Built with React and deployed on AWS Amplify. Designed in Figma with a focus on clean typography, dark-mode aesthetics, and smooth navigation.',
-        highlights: [
-            'Designed in Figma before implementation',
-            'Deployed on AWS Amplify with CI/CD from GitHub',
-            'Custom lazy-loading image system and responsive layout',
-        ],
-        tags: ['React', 'AWS Amplify', 'JavaScript', 'HTML/CSS', 'Figma'],
+            'This portfolio site: a React single-page app, designed in Figma and deployed on AWS Amplify, with a page for each project.',
+        caseStudy: {
+            glance: [
+                { label: 'Role', value: 'Solo developer' },
+                { label: 'Built with', value: 'React, React Router and Vite' },
+                { label: 'Hosting', value: 'AWS Amplify' },
+                { label: 'Contact form', value: 'Formspree' },
+                { label: 'Design', value: 'Figma' },
+            ],
+            goal: 'Give my projects, research and experience one home, where each project has room to explain itself.',
+            contributionsTitle: 'How it works',
+            contributions: [
+                {
+                    title: 'A color theme for each page',
+                    text: 'Shared styles are written in plain CSS, and each page swaps in its own background, accent and shapes. On narrow screens the navigation folds into a menu button.',
+                    image: mreidyHome,
+                    imageAlt: 'The mreidy.com home page with a portrait, name, short introduction, three highlights and profile links',
+                    caption: 'The home page',
+                },
+                {
+                    title: 'Projects as data',
+                    text: 'Projects and papers live in data files that the pages read. A new project is a new entry, and it can add a case study, a video clip or a playthrough link without new page code.',
+                },
+                {
+                    title: 'Finding a project',
+                    text: 'Featured work comes first, followed by compact lists of applications, websites and games. Several tags can be filtered at once, and the selection stays in the address so it can be shared.',
+                    image: mreidyFilter,
+                    imageAlt: 'The projects page filtered by the React tag, listing matching projects with years, summaries and links',
+                    caption: 'Projects filtered by the React tag',
+                },
+                {
+                    title: 'Loading and access',
+                    text: 'Content images show a placeholder shimmer until they arrive, which stays still for visitors who prefer reduced motion. Decorative icons are hidden from screen readers.',
+                },
+                {
+                    title: 'Moving to Vite',
+                    text: 'The site started on Create React App and now builds with Vite, using React Router for its pages.',
+                },
+            ],
+        },
+        tags: ['React', 'Vite', 'AWS Amplify', 'JavaScript', 'HTML/CSS', 'Figma'],
     },
 ];
 
@@ -531,7 +815,48 @@ export const games = [
             'Four mini-games that restore energy, with one harder hidden puzzle',
             'Made for GMTK Game Jam 2026, playable on Windows and macOS',
         ],
-        tags: ['Godot'],
+        tags: ['Godot', 'GDScript'],
+        caseStudy: {
+            glance: [
+                { label: 'Role', value: 'Lead programmer' },
+                { label: 'Team', value: '2 programmers, 2 artists and 1 on story and sound' },
+                { label: 'Engine', value: 'Godot, with GDScript' },
+                { label: 'Event', value: 'GMTK Game Jam 2026' },
+                { label: 'Platforms', value: 'Windows and macOS' },
+            ],
+            goal:
+                'You are a small robot responsible for all the light in the world. Four giant gears each hold a mini-game that restores some of it, and you have to recover the light before your own energy runs out.',
+            contributions: [
+                {
+                    title: 'Interaction system',
+                    text:
+                        'I built a hold-to-interact system with a ring that fills while the key is held. What happens next is a separate action object, so switches and pressure plates can add energy, spend it or power a puzzle without new interaction code.',
+                    image: revPlates,
+                    imageAlt: 'The robot standing on a giant gear among yellow cubes and pink pressure plates',
+                    caption: 'Cubes and pressure plates on one of the gears',
+                },
+                {
+                    title: 'Energy and light',
+                    text:
+                        'Energy drains the whole time you play. I tied the lighting to it, so the spotlight around the robot narrows and dims as energy runs low, and the player can see how long is left.',
+                },
+                {
+                    title: 'Gear puzzle',
+                    text:
+                        'Players push loose gears into place to connect a powered gear to an output. The game checks which gears are close enough to mesh, then walks outward from the powered one, setting each gear’s direction and its speed from the tooth ratio. The puzzle is solved once that chain reaches the output.',
+                },
+                {
+                    title: 'Recharging skill check',
+                    text:
+                        'A marker sweeps along a bar and the player has to stop it inside the target three times in a row. The target shrinks with each hit, and a miss starts the streak over.',
+                    image: revRecharge,
+                    imageAlt: 'A panel titled Recharging with a marker moving along a bar towards a green target',
+                    caption: 'The recharging skill check',
+                },
+            ],
+            outcome:
+                'We released the game on itch.io for Windows and macOS as our entry to GMTK Game Jam 2026.',
+        },
     },
   
     
@@ -628,7 +953,7 @@ export const games = [
         title: 'Slay The Spire 2 Mod',
         summary: 'Live damage tracker for you and your teammates',
         image: sts2,
-        year: 2025,
+        year: 2026,
         github: "https://github.com/notred27/sts2_damage_tracker",
         live: null,
         description:
@@ -638,6 +963,40 @@ export const games = [
             'Compatible with multiplayer (as of v0.101.0-beta).',
         ],
         tags: ['Godot', 'C#', 'Harmony', '.NET'],
+        caseStudy: {
+            glance: [
+                { label: 'Role', value: 'Developer of the tracker' },
+                { label: 'Built with', value: 'C#, Harmony and Godot UI' },
+                { label: 'Starting point', value: 'lamali292’s Slay the Spire 2 mod template' },
+                { label: 'Multiplayer', value: 'Compatible as of v0.101.0-beta' },
+            ],
+            goal:
+                'Show how much damage you and each teammate have dealt, and how many kills you have, without leaving the fight. The mod leaves gameplay alone, so the rest of a multiplayer lobby doesn’t need to install it.',
+            contributions: [
+                {
+                    title: 'Hooking into combat',
+                    text:
+                        'The game records each attack in a combat history. I used Harmony to run my own code whenever an attack entry is created, and read the damage, the overkill and whether the target died from each result.',
+                },
+                {
+                    title: 'Crediting the right player',
+                    text:
+                        'Each hit is passed on as a damage event tagged with a player’s ID, and damage dealt by a pet counts towards its owner. A player gets a row the first time they deal damage, with their character icon and Steam name.',
+                },
+                {
+                    title: 'The in-game table',
+                    text:
+                        'I built the table from Godot UI nodes and attached it to the running game. Tab shows and hides it, and overkill is listed in brackets beside each player’s damage.',
+                    image: sts2Combat,
+                    imageAlt: 'A multiplayer fight in Slay the Spire 2 with a table of each player’s damage and kills in the lower left',
+                    caption: 'The tracker during a three-player fight',
+                },
+            ],
+            outcome:
+                'The code is public on GitHub, with instructions for building and installing the mod.',
+            reflection:
+                'This was my first time making a mod for an existing game, and it was cool to learn how modding libraries work.',
+        },
     },
     {
         path: 'coremera',
@@ -654,6 +1013,26 @@ export const games = [
             'Original 3D models and animations from Blender',
         ],
         tags: ['Godot', 'C#', 'Blender', "GDScript"],
+        caseStudy: {
+            glance: [
+                { label: 'Genre', value: 'Auto-battler' },
+                { label: 'Made as', value: 'A game proposal for a local grant' },
+                { label: 'My part', value: 'Component swapping for units' },
+                { label: 'Engine', value: 'Godot' },
+                { label: 'Status', value: 'Prototype' },
+            ],
+            goal:
+                'Coremera is an auto-battler, put together as a game proposal for a local grant.',
+            contributions: [
+                {
+                    title: 'Component swapping',
+                    text:
+                        'I created the logic that swaps components on the game’s different units.',
+                },
+            ],
+            outcome:
+                'The project ended as a prototype.',
+        },
     },
     {
         path: 'flames-legacy',
