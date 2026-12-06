@@ -1,36 +1,29 @@
 import Layout from '../../components/Layout.jsx';
 import SkeletonImg from '../../components/SkeletonImg.jsx';
+import { Link } from 'react-router-dom';
+import PaperAuthors from './PaperAuthors.jsx';
 import { PaperData } from './data';
+import { thumbFor, isPublished, hasPage } from './paperList.js';
 
 import './Paper.css'
-
-// Every thumbnail's URL, so a paper only has to name its file
-const thumbs = import.meta.glob('../../assets/paper_thumbs/*', { eager: true, import: 'default' });
 
 import ieee from '../../assets/logos/ieee.png';
 import arxiv from '../../assets/logos/arxiv.png';
 
+// Tells a paper's page how far back this list is
+const FROM_LIST = { listDepth: 1 };
+
 
 function Papers() {
 
-    function makeAuthors(key, authors) {
-        return authors.map((name, idx) => (
-            <span
-                key={`${key}_${idx}`}
-                style={{ fontWeight: name.includes('Reidy') ? '700' : '400' }}
-            >
-                {idx ? ', ' : ''}{name}
-            </span>
-        ));
-    }
-
-    function makePaper({ slug, image, title, authors, link, location }) {
+    function makePaper(paper) {
+        const { slug, title, authors, link, location } = paper;
         return (
             <div className="Paper" key={slug}>
                 <SkeletonImg
                     className='PaperImg'
                     alt=''
-                    src={thumbs['../../assets/paper_thumbs/' + image]}
+                    src={thumbFor(paper)}
                     width="320"
                     height="414"
                     loading="lazy"
@@ -39,9 +32,14 @@ function Papers() {
                 <div className='PaperInfo'>
                     <h3>{title}</h3>
 
-                    <p className="paper-authors">{makeAuthors(slug, authors)}</p>
+                    <p className="paper-authors"><PaperAuthors authors={authors} /></p>
 
                     <div className='paperBtnContainer'>
+                        {hasPage(paper) && (
+                            <Link className='learnMoreBtn' to={`/papers/${slug}`} state={FROM_LIST} aria-label={`Details: ${title}`}>
+                                Details
+                            </Link>
+                        )}
                         <a className='learnMoreBtn' href={link} target="_blank" rel="noopener noreferrer">
                             Read at <img src={location === "ieee" ? ieee : arxiv} alt={location === "ieee" ? 'IEEE' : 'arXiv'} style={{ height: '11px' }} />
                         </a>
@@ -50,8 +48,6 @@ function Papers() {
             </div>
         );
     }
-
-    const isPublished = p => p.location !== "";
 
     // The first four entries are deep-learning work, the rest COMSOC
     const deepLearning = PaperData.slice(0, 4).filter(isPublished);
@@ -134,8 +130,12 @@ function Papers() {
                 <ul className='progressList'>
                     {inProgress.map(p => (
                         <li key={p.slug}>
-                            <h3>{p.title}</h3>
-                            <p>{makeAuthors(p.slug, p.authors)}</p>
+                            <h3>
+                                {hasPage(p)
+                                    ? <Link to={`/papers/${p.slug}`} state={FROM_LIST}>{p.title}</Link>
+                                    : p.title}
+                            </h3>
+                            <p><PaperAuthors authors={p.authors} /></p>
                         </li>
                     ))}
                 </ul>

@@ -26,3 +26,11 @@
   .PaperImg { width: 56px; height: 72px; }
 }
 .learnMoreBtn img { filter: brightness(0) invert(1); }
+.progressList h3 a { text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.progressList h3 a:hover { color: var(--accent); }
+
+/* ── Paper page ─────────────────────────────────────── */
+.pp-header .paper-title { max-width: 28ch; font-size: clamp(1.5rem, 4vw, 2.25rem); line-height: 1.2; }
+.paper-byline { max-width: 54ch; margin: 12px 0 8px; color: var(--text-2); }
+.paper-points { max-width: 54ch; gap: 12px; line-height: 1.7; }
+.paper-page-thumb { width: 100%; max-width: 260px; height: auto; aspect-ratio: 320 / 414; object-fit: cover; object-position: top; border-radius: 8px; background: #fff; }

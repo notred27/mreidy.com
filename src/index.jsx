@@ -8,11 +8,11 @@ import Contact from './pages/contact/Contact.jsx';
 import About from './pages/about/About';
 import Experience from './pages/Experience';
 import Papers from './pages/papers/Papers';
+import PaperPage from './pages/papers/PaperPage.jsx';
 import Projects from './pages/projects/Projects';
 import ProjectPage from './pages/projects/ProjectPage.jsx';
 import ErrorPage from './pages/errors/ErrorPage';
 
-import UnderConstructionPage from './pages/errors/UnderConstructionPage.jsx';
 
 
 
@@ -69,12 +69,10 @@ const router = createBrowserRouter([
       {
         path: "/projects/:slug",
         element: <ProjectPage />,
-        // element: <UnderConstructionPage />,
-
       },
       {
         path: "/papers/:slug",
-        element: <UnderConstructionPage />,
+        element: <PaperPage />,
       },
     ],
   },
