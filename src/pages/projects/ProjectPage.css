@@ -5,8 +5,8 @@
 .pp-back-link:hover { color: var(--accent); }
 .pp-header .page-title { display: block; }
 
-.pp-hero { margin-bottom: 48px; padding: 16px; background: #000; border: 1px solid var(--hairline); border-radius: 16px; }
-.pp-hero-img { display: block; width: 100%; height: clamp(220px, 44vw, 480px); object-fit: contain; }
+.pp-hero { width: fit-content; max-width: 100%; margin: 0 0 48px; overflow: hidden; background: var(--surface); border: 1px solid var(--hairline); border-radius: 16px; }
+.pp-hero-img { display: block; width: auto; max-width: 100%; height: auto; max-height: 480px; min-height: 200px; object-fit: contain; }
 
 .pp-body { display: grid; grid-template-columns: 1fr 260px; gap: 48px; align-items: start; }
 .pp-main { min-width: 0; }
@@ -51,7 +51,7 @@
   .pp-body { grid-template-columns: 1fr; gap: 32px; }
   .cs-glance div { grid-template-columns: 1fr; }
   .pp-sidebar { position: static; }
-  .pp-hero { padding: 8px; border-radius: 12px; }
+  .pp-hero { border-radius: 12px; }
   .pp-pagination { grid-template-columns: 1fr; }
   .pp-page-next { text-align: left; }
 }
