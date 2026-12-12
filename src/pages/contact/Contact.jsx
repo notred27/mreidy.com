@@ -3,7 +3,6 @@ import Layout from '../../components/Layout.jsx';
 import LazyImg from '../../components/LazyImg.jsx';
 import './Contact.css';
 
-import orcid from './../../assets/logos/ORCID.png';
 import Icon from '../../components/Icon.jsx';
 
 const REASONS = [
@@ -124,7 +123,7 @@ export default function Contact() {
                     <div className="contact-page-header">
                         <div>
                             <h1 className="page-title">Contact</h1>
-                            <p className="page-sub">Reach out if you have a project in mind or want to connect</p>
+                            <p className="page-sub">Reach out about a project or just to connect</p>
                         </div>
                         <LazyImg imageKey="snowman" className="contact-hero-photo" alt="Me building a snowman" skeleton={false} />
                     </div>
@@ -133,116 +132,121 @@ export default function Contact() {
                 {/* ── BODY ── */}
                 <div className="section contact-body">
 
-                    {/* Form */}
-                    <div className="contact-form-wrap">
-                        <h2 className="section-title">Send a message</h2>
-
-                        <div role="status">
-                          {submitted && (
-                            <div className="form-success">
-                                <Icon name="checkmark-circle-outline" className="form-success-icon" />
-                                <h3>Message sent</h3>
-                                <p>Thanks for reaching out, {form.name.trim().split(/\s+/)[0]}. I'll get back to you as soon as I can.</p>
-                            </div>
-                          )}
-                        </div>
-
-                        {!submitted && (
-                            <form onSubmit={handleSubmit} noValidate>
-                                <div className="form-row">
-                                    <div className="form-field">
-                                        <label htmlFor="name">Name</label>
-                                        <input
-                                            {...fieldProps("name")}
-                                            type="text"
-                                            autoComplete="name"
-                                            maxLength={100}
-                                            placeholder="Jane Smith"
-                                        />
-                                        <FieldError name="name" message={fieldErrors.name} />
-                                    </div>
-                                    <div className="form-field">
-                                        <label htmlFor="email">Email</label>
-                                        <input
-                                            {...fieldProps("email")}
-                                            type="email"
-                                            autoComplete="email"
-                                            maxLength={254}
-                                            placeholder="jane@example.com"
-                                        />
-                                        <FieldError name="email" message={fieldErrors.email} />
-                                    </div>
-                                </div>
-
-                                <div className="form-field">
-                                    <label htmlFor="reason">Reason for reaching out</label>
-                                    <select id="reason" name="reason" value={form.reason} onChange={handleChange}>
-                                        <option value="">Select one…</option>
-                                        {REASONS.map((r) => <option key={r} value={r}>{r}</option>)}
-                                    </select>
-                                </div>
-
-                                <div className="form-field">
-                                    <label htmlFor="message">Message</label>
-                                    <textarea
-                                        {...fieldProps("message")}
-                                        maxLength={5000}
-                                        placeholder="Tell me what's on your mind…"
-                                    />
-                                    <FieldError name="message" message={fieldErrors.message} />
-                                </div>
-
-                                {error && <p className="form-error" role="alert">{error}</p>}
-
-                                <button
-                                    type="submit"
-                                    className="btn btn-primary submit-btn"
-                                    disabled={loading}
-                                >
-                                    {loading ? "Sending…" : "Send message"}
-                                </button>
-                            </form>
-                        )}
-                    </div>
-
-                    {/* Sidebar */}
-                    <aside className="contact-sidebar">
-                        <div className="sidebar-card">
-                            <h2 className="sidebar-card-title">Find me online</h2>
-
-                            <a href="https://www.linkedin.com/in/michael-p-reidy/" className="contact-link-row" target="_blank" rel="noreferrer">
-                                <div className="contact-link-icon"><Icon name="logo-linkedin" /></div>
-                                <div className="contact-link-info">
+                    {/* Links */}
+                    <section className="contact-group" aria-labelledby="find-me">
+                        <h2 id="find-me" className="contact-group-label">Find me</h2>
+                        <ul className="contact-links">
+                            <li>
+                                <a href="https://www.linkedin.com/in/michael-p-reidy/" className="contact-link-row" target="_blank" rel="noreferrer">
+                                    <Icon name="logo-linkedin" className="contact-link-icon" />
                                     <span className="contact-link-label">LinkedIn</span>
                                     <span className="contact-link-handle">michael-p-reidy</span>
-                                </div>
-                            </a>
-
-                            <a href="https://github.com/notred27" className="contact-link-row" target="_blank" rel="noreferrer">
-                                <div className="contact-link-icon"><Icon name="logo-github" /></div>
-                                <div className="contact-link-info">
+                                    <Icon name="open-outline" className="contact-link-arrow" />
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://github.com/notred27" className="contact-link-row" target="_blank" rel="noreferrer">
+                                    <Icon name="logo-github" className="contact-link-icon" />
                                     <span className="contact-link-label">GitHub</span>
                                     <span className="contact-link-handle">notred27</span>
-                                </div>
-                            </a>
+                                    <Icon name="open-outline" className="contact-link-arrow" />
+                                </a>
+                            </li>
+                            <li className="contact-link-row contact-papers">
+                                <Icon name="document-text-outline" className="contact-link-icon" />
+                                <span className="contact-link-label">Papers</span>
+                                <span className="contact-link-handle">
+                                    <a className="text-link" href="https://arxiv.org/search/cs?searchtype=author&query=Reidy%2C+M" target="_blank" rel="noreferrer">arXiv</a>
+                                    {" · "}
+                                    <a className="text-link" href="https://orcid.org/0009-0002-6850-032X" target="_blank" rel="noreferrer">ORCID</a>
+                                </span>
+                            </li>
+                        </ul>
+                    </section>
 
-                            <a href="https://arxiv.org/search/cs?searchtype=author&query=Reidy%2C+M" className="contact-link-row" target="_blank" rel="noreferrer">
-                                <div className="contact-link-icon"><Icon name="document-text-outline" /></div>
-                                <div className="contact-link-info">
-                                    <span className="contact-link-label">arXiv</span>
-                                    <span className="contact-link-handle">Michael Reidy</span>
-                                </div>
-                            </a>
+                    {/* Form */}
+                    <section className="contact-group" aria-labelledby="send-message">
+                        <h2 id="send-message" className="contact-group-label">Message</h2>
+                        <div className="contact-form-wrap">
 
-                            <a href="https://orcid.org/0009-0002-6850-032X" className="contact-link-row" target="_blank" rel="noreferrer">
-                                <div className="contact-link-icon"><img src={orcid} alt="" /></div>
-                                <div className="contact-link-info">
-                                    <span className="contact-link-label">ORCID</span>
-                                    <span className="contact-link-handle">0009-0002-6850-032X</span>
+                            <div role="status">
+                              {submitted && (
+                                <div className="form-success">
+                                    <Icon name="checkmark-circle-outline" className="form-success-icon" />
+                                    <h3>Message sent</h3>
+                                    <p>Thanks for reaching out, {form.name.trim().split(/\s+/)[0]}. I'll get back to you as soon as I can.</p>
                                 </div>
-                            </a>
+                              )}
+                            </div>
+
+                            {!submitted && (
+                                <form onSubmit={handleSubmit} noValidate>
+                                    <div className="form-row">
+                                        <div className="form-field">
+                                            <label htmlFor="name">Name</label>
+                                            <input
+                                                {...fieldProps("name")}
+                                                type="text"
+                                                autoComplete="name"
+                                                maxLength={100}
+                                                placeholder="Jane Smith"
+                                            />
+                                            <FieldError name="name" message={fieldErrors.name} />
+                                        </div>
+                                        <div className="form-field">
+                                            <label htmlFor="email">Email</label>
+                                            <input
+                                                {...fieldProps("email")}
+                                                type="email"
+                                                autoComplete="email"
+                                                maxLength={254}
+                                                placeholder="jane@example.com"
+                                            />
+                                            <FieldError name="email" message={fieldErrors.email} />
+                                        </div>
+                                    </div>
+
+                                    <fieldset className="form-field reason-field">
+                                        <legend>Reason <span className="meta">optional</span></legend>
+                                        <div className="reason-chips">
+                                            {REASONS.map((r) => (
+                                                <label key={r} className="reason-chip">
+                                                    <input
+                                                        type="radio"
+                                                        name="reason"
+                                                        value={r}
+                                                        checked={form.reason === r}
+                                                        onChange={handleChange}
+                                                    />
+                                                    <span>{r}</span>
+                                                </label>
+                                            ))}
+                                        </div>
+                                    </fieldset>
+
+                                    <div className="form-field">
+                                        <label htmlFor="message">Message</label>
+                                        <textarea
+                                            {...fieldProps("message")}
+                                            maxLength={5000}
+                                            placeholder="Tell me what's on your mind"
+                                        />
+                                        <FieldError name="message" message={fieldErrors.message} />
+                                    </div>
+
+                                    {error && <p className="form-error" role="alert">{error}</p>}
+
+                                    <button
+                                        type="submit"
+                                        className="btn btn-primary submit-btn"
+                                        disabled={loading}
+                                    >
+                                        {loading ? "Sending…" : "Send message"}
+                                    </button>
+                                </form>
+                            )}
                         </div>
-                    </aside>
+                    </section>
                 </div>
             </div>
         </Layout>
