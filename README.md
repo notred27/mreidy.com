@@ -57,7 +57,7 @@ Most of the site's content lives in data files, so this is how I add things:
 
 ## Contact form
 
-The form on `/contact` posts straight to [Formspree](https://formspree.io) from the browser, so there's no backend. If you run your own copy of this site, please change the endpoint in `src/pages/contact/Contact.jsx` to your own Formspree form, otherwise messages will come to me.
+The form on `/contact` posts straight to [Formspree](https://formspree.io) from the browser, so there's no backend.
 
 ## Deployment
 
