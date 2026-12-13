@@ -1,8 +1,8 @@
 # mreidy.com
 
-The source for [mreidy.com](https://www.mreidy.com), Michael Reidy's portfolio: software projects, games, research papers and work experience.
+This is the source for [mreidy.com](https://www.mreidy.com), my personal portfolio. It's where I show my software projects, games, research papers and work experience.
 
-Built with React 18, React Router 7 and Vite, styled with plain CSS, and deployed on AWS Amplify.
+I built it with React 18, React Router 7 and Vite, styled it with plain CSS, and deploy it on AWS Amplify.
 
 ## Getting started
 
@@ -21,7 +21,7 @@ npm start
 | `npm run build` | Builds the site into `build/` |
 | `npm run preview` | Serves that build locally |
 
-There are no tests or linter.
+I haven't set up tests or a linter.
 
 ## Pages
 
@@ -49,14 +49,16 @@ public/         copied into the build as is
 
 ## Editing content
 
+Most of the site's content lives in data files, so this is how I add things:
+
 - **Projects:** add an entry to `src/pages/projects/ProjectData.js`, including a one-line `summary`. It gets its own page at `/projects/<path>`. Featured projects are chosen in `projectList.js`.
 - **Papers:** add an entry to `src/pages/papers/data.js`. A paper gets its own page if it has a description or a case study.
-- **Sitemap:** `public/sitemap.xml` is written by hand, so add new pages to it.
+- **Sitemap:** I write `public/sitemap.xml` by hand, so new pages need adding there too.
 
 ## Contact form
 
-The form on `/contact` posts straight to [Formspree](https://formspree.io) from the browser. There is no backend. To run a copy of this site, change the endpoint in `src/pages/contact/Contact.jsx` to your own.
+The form on `/contact` posts straight to [Formspree](https://formspree.io) from the browser, so there's no backend. If you run your own copy of this site, please change the endpoint in `src/pages/contact/Contact.jsx` to your own Formspree form, otherwise messages will come to me.
 
 ## Deployment
 
-AWS Amplify builds the site using `amplify.yml`: Node 22, `npm ci`, `npm run build`, then serves `build/`.
+I deploy with AWS Amplify, which builds the site using `amplify.yml`: Node 22, `npm ci`, `npm run build`, then serves `build/`.
