@@ -17,6 +17,12 @@ export default function SocialLinks({ withResume = false, withRiftingWrapped = f
             <a href="https://orcid.org/0009-0002-6850-032X" className="social-link" aria-label="ORCID">
                 <img src={orcid} alt="" />
             </a>
+            <a href="https://devpost.com/notred27" className="social-link" aria-label="Devpost">
+                <Icon name="logo-devpost" />
+            </a>
+            <a href="https://notred27.itch.io" className="social-link" aria-label="itch.io">
+                <Icon name="logo-itchio" />
+            </a>
             {withRiftingWrapped && (
                 <a href="https://www.riftingwrapped.com/" className="social-link" aria-label="Rifting Wrapped" title="Rifting Wrapped">
                     <img src={riftingWrapped} alt="" />

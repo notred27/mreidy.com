@@ -152,6 +152,22 @@ export default function Contact() {
                                     <Icon name="open-outline" className="contact-link-arrow" />
                                 </a>
                             </li>
+                            <li>
+                                <a href="https://devpost.com/notred27" className="contact-link-row" target="_blank" rel="noreferrer">
+                                    <Icon name="logo-devpost" className="contact-link-icon" />
+                                    <span className="contact-link-label">Devpost</span>
+                                    <span className="contact-link-handle">notred27</span>
+                                    <Icon name="open-outline" className="contact-link-arrow" />
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://notred27.itch.io" className="contact-link-row" target="_blank" rel="noreferrer">
+                                    <Icon name="logo-itchio" className="contact-link-icon" />
+                                    <span className="contact-link-label">itch.io</span>
+                                    <span className="contact-link-handle">notred27</span>
+                                    <Icon name="open-outline" className="contact-link-arrow" />
+                                </a>
+                            </li>
                             <li className="contact-link-row contact-papers">
                                 <Icon name="document-text-outline" className="contact-link-icon" />
                                 <span className="contact-link-label">Papers</span>

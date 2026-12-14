@@ -11,6 +11,9 @@ import TrophyOutline from '../assets/icons/ion/trophy-outline.svg?react';
 import MenuOutline from '../assets/icons/ion/menu-outline.svg?react';
 import CloseOutline from '../assets/icons/ion/close-outline.svg?react';
 import ChevronDownOutline from '../assets/icons/ion/chevron-down-outline.svg?react';
+// Brand marks from Simple Icons (CC0)
+import LogoDevpost from '../assets/icons/brand/logo-devpost.svg?react';
+import LogoItchio from '../assets/icons/brand/logo-itchio.svg?react';
 
 import './Icon.css';
 
@@ -29,6 +32,8 @@ const ICONS = {
     'menu-outline': MenuOutline,
     'close-outline': CloseOutline,
     'chevron-down-outline': ChevronDownOutline,
+    'logo-devpost': LogoDevpost,
+    'logo-itchio': LogoItchio,
 };
 
 /** A decorative icon, sized by font-size. Give an icon-only control its own aria-label */
