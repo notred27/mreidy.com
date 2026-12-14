@@ -1,6 +1,6 @@
 # mreidy.com
 
-This is the source for [mreidy.com](https://www.mreidy.com), my personal portfolio. It's where I show my software projects, games, research papers and work experience.
+This is the source for [mreidy.com](https://mreidy.com), my personal portfolio. It's where I show my software projects, games, research papers and work experience.
 
 I built it with React 18, React Router 7 and Vite, styled it with plain CSS, and deploy it on AWS Amplify.
 
