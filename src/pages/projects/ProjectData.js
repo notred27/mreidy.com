@@ -692,7 +692,7 @@ export const websites = [
         thumb: mreidyThumb,
         year: 2024,
         github: null,
-        live: 'https://www.mreidy.com',
+        live: 'https://mreidy.com',
         description:
             'This portfolio site: a React single-page app, designed in Figma and deployed on AWS Amplify, with a page for each project.',
         caseStudy: {
