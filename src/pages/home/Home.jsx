@@ -35,7 +35,7 @@ function Home() {
                         <dl className="hero-stats">
                             <div><dt>IEEE BigData paper</dt><dd>1st author</dd></div>
                             <div><dt>Hackathon wins</dt><dd>4</dd></div>
-                            <div><dt>App sign-ups</dt><dd>6.2k+</dd></div>
+                            <div><dt>App users</dt><dd>35.9k+</dd></div>
                         </dl>
 
                         <SocialLinks withRiftingWrapped withResume />

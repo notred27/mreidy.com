@@ -13,7 +13,7 @@ export const FEATURED_PROJECTS = [
         title: 'Rifting Wrapped',
         image: riftingWrappedImg,
         imageAlt: 'Rifting Wrapped home page with a Riot ID search form',
-        desc: 'See your League of Legends stats and trends. Riot-approved, with 6.2k+ sign-ups.',
+        desc: 'See your League of Legends stats and trends. Riot-approved, with 35.9k+ users.',
         techs: ['React', 'MongoDB', 'Render'],
         github: 'https://github.com/notred27/RiftingWrapped',
         live: 'https://www.riftingwrapped.com',

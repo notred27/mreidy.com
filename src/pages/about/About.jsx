@@ -41,7 +41,7 @@ function About() {
                     I got into computer science as a kid, through video games and LEGO robotics. I still love making
                     things people can play with, and I started{' '}
                     <Link className="text-link" to="/projects/rifting-wrapped">Rifting Wrapped</Link> as a side project
-                    for friends. It has passed <strong>6.2k sign-ups</strong>.
+                    for friends. It has passed <strong>35.9k users</strong>.
                 </p>
             </section>
 

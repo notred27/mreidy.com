@@ -470,7 +470,7 @@ export const websites = [
     {
         path: 'rifting-wrapped',
         title: 'Rifting Wrapped',
-        summary: 'League of Legends stats and trends, with 6.2k+ sign-ups',
+        summary: 'League of Legends stats and trends, with 35.9k+ users',
         image: wrapped,
         year: 2024,
         yearLabel: '2024 – present',
@@ -479,7 +479,7 @@ export const websites = [
         description:
             'A League of Legends year in review. Enter a Riot ID to see your champions, hours played, best and worst games and where you got kills and died, for the whole year or just this week.',
         highlights: [
-            '6.2k+ sign-ups — Riot Games approved',
+            '35.9k+ users — Riot Games approved',
             'Automated match scraping pipeline via GitHub Actions cron jobs',
             'Interactive heatmaps, champion stats, and performance breakdowns',
         ],
@@ -488,7 +488,7 @@ export const websites = [
             glance: [
                 { label: 'Role', value: 'Solo developer' },
                 { label: 'Timeline', value: '2024 – present' },
-                { label: 'Players', value: '6.2k+ sign-ups' },
+                { label: 'Players', value: '35.9k+ users' },
                 { label: 'Hosting', value: 'React on AWS Amplify, a Flask API on Render and MongoDB Atlas' },
                 { label: 'Riot API', value: 'Site reviewed and approved for a key, with a production key pending' },
             ],
@@ -524,7 +524,7 @@ export const websites = [
                     caption: 'The last slide and its link preview',
                 },
             ],
-            outcome: 'Rifting Wrapped grew slowly to 2,000 users, then went viral and gained more than 4,000 overnight. It is still growing.',
+            outcome: 'Rifting Wrapped grew slowly to 2,000 users, then went viral and gained more than 4,000 overnight. It has since passed 35,900 users and is still growing.',
         },
     },
 	  {
