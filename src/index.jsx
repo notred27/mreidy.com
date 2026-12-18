@@ -13,6 +13,8 @@ import Projects from './pages/projects/Projects';
 import ProjectPage from './pages/projects/ProjectPage.jsx';
 import ErrorPage from './pages/errors/ErrorPage';
 
+import './analytics.js';
+
 
 
 
